@@ -189,6 +189,14 @@ html = swap(html, "https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/worl
 html = swap(html, "https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js", "d3.min.js");
 // Android (Capacitor 8, SystemBars "native"): bez viewport-fit=cover sadržaj ne ulazi pod sistemske trake.
 html = html.replace(",viewport-fit=cover", "").replace(", viewport-fit=cover", "");
+// Slika Zemlje (satelitski globus) kao poseban fajl: kraći kod, brže pokretanje; učitava se tek kad zatreba
+var EARTH_JPG = null;
+{
+  const m = html.match(/const EARTH_SRC = "data:image\/jpeg;base64,([A-Za-z0-9+\/=]+)"/);
+  if (!m) throw new Error("EARTH_SRC nije pronađen");
+  EARTH_JPG = Buffer.from(m[1], "base64");
+  html = html.replace(m[0], 'const EARTH_SRC = "earth.jpg"');
+}
 // Fontovi su u paketu (rade bez interneta): Manrope i JetBrains Mono, OFL licenca
 html = html.replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\s*/g, "");
 html = html.replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2[^"]*">/g, `<style>
@@ -203,6 +211,7 @@ html = html.replace("</head>", scripts + "</head>");
 fs.rmSync(WWW, { recursive: true, force: true });
 fs.mkdirSync(WWW, { recursive: true });
 fs.writeFileSync(path.join(WWW, "index.html"), html);
+fs.writeFileSync(path.join(WWW, "earth.jpg"), EARTH_JPG);
 fs.copyFileSync(need(nm("jsvectormap/dist/maps/world.js"), "mape sveta"), path.join(WWW, "world.js"));
 fs.copyFileSync(need(nm("d3/dist/d3.min.js"), "d3"), path.join(WWW, "d3.min.js"));
 fs.mkdirSync(path.join(WWW, "fonts"), { recursive: true });
