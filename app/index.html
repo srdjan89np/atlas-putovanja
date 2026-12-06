@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Atlas putovanja – označi države koje si obišao i one koje želiš da posetiš.">
+<meta name="description" content="Atlas putovanja – označi obiđene države i one koje želiš da posetiš.">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -289,7 +289,7 @@ small .newc{margin-left:0;margin-right:6px}
 .qtime i{display:block;height:100%;background:var(--been);border-radius:4px}
 .qtime i.low{background:var(--want)}
 #qsec{font-family:var(--f-mono);font-size:12.5px;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
-.qrules{margin-top:14px}
+.qrules{margin-top:14px} .myq{margin:12px 0 4px;padding:14px 12px;border:1px solid var(--line);border-radius:18px;background:var(--surface)} .myq-t{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--muted);text-align:center} .myq .qstats small{display:block;font-size:12px;color:var(--muted)} .myq .qstats>div{text-align:center}
 .qof{color:var(--muted);font-size:14px}
 .qstats{display:flex;justify-content:center;gap:28px}
 .qstats b{display:block;font-family:var(--f-display);font-size:24px;font-variant-numeric:tabular-nums}
@@ -726,7 +726,7 @@ li.prow .flag{width:40px;height:40px;font-size:22px;border-radius:12px}
 li.prow .pname strong{font-size:15px}
 li.prow .pname small{font-size:12px;line-height:1.35}
 li.prow .prio{gap:0;padding:0}
-li.prow .pdot{width:26px;height:34px;min-width:0;min-height:0}
+li.prow .pdot{width:26px;height:34px;min-width:0;min-height:0} li.prow .pdot{min-width:32px!important} .nw{white-space:nowrap}
 li.prow .pdot svg{width:17px;height:17px}
 .pdot[aria-pressed="false"]{color:color-mix(in srgb,var(--muted) 45%,transparent)}
 li.prow > .btn{width:38px;height:38px;padding:0;justify-content:center}
@@ -831,7 +831,7 @@ html.has-native p.nat-only{display:flex!important}
 .yr-k{margin:0;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:rgb(255 255 255 / .75)}
 .yr-big{margin:0;font-size:min(34vw,150px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--pop,#7FEAF5)}
 .yr-num{font-size:min(30vw,130px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--pop,#7FEAF5)}
-.yr-num small{font-size:.35em;color:rgb(255 255 255 / .6)}
+.yr-num small{font-size:.32em;color:rgb(255 255 255 / .6);margin-left:.12em;letter-spacing:0;vertical-align:baseline}
 .yr-sub{margin:0;font-size:18px;font-weight:600;max-width:320px;line-height:1.35}
 .yr-flags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:30px;max-width:340px}
 .yr-flags em{font-size:16px;font-style:normal;font-weight:800;align-self:center}
@@ -945,7 +945,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 
     </div>
     <div class="legend">
-      <span><i class="lg b"></i><span data-i18n="been">Obišao</span></span><span><i class="lg w"></i><span data-i18n="want">Želim</span></span>
+      <span><i class="lg b"></i><span data-i18n="been">Obiđeno</span></span><span><i class="lg w"></i><span data-i18n="want">Želim</span></span>
       <span class="hint" id="maphint" data-i18n="hint">Dodirni državu na mapi da je označiš</span>
     </div>
     <div class="pick" id="pick" hidden></div>
@@ -1082,7 +1082,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 <div class="qp" id="qp" role="dialog" aria-modal="true" aria-labelledby="qpTitle" hidden>
   <div class="qp-card">
     <div class="qp-head">
-      <div class="qp-top"><div><h2 id="qpTitle" data-i18n="qpT">Gde si sve bio?</h2><p data-i18n="qpP">Dodirni države koje si posetio. Uvek možeš da dodaš još kasnije.</p></div>
+      <div class="qp-top"><div><h2 id="qpTitle" data-i18n="qpT">Koje države su već iza tebe?</h2><p data-i18n="qpP">Dodirni države koje želiš da označiš kao obiđene. Uvek možeš da dodaš još kasnije.</p></div>
         <button type="button" class="qp-x" id="qpClose" data-i18n-aria="qpClose" aria-label="Izađi">✕</button></div>
       <input class="search" id="qpQ" type="search" autocomplete="off" data-i18n-ph="qpSearch" placeholder="Pretraži državu" data-i18n-aria="qpSearch" aria-label="Pretraži državu">
       <div class="qp-conts" id="qpConts" role="group" data-i18n-aria="contsAria" aria-label="Kontinenti"></div>
@@ -1116,10 +1116,10 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 const T = {
  sr:{eyebrow:"195 država · ISO 3166", title:"Atlas putovanja", visited:"obiđeno", ofWorld:"država sveta", onWish:"na listi želja",
   worldMap:"Mapa sveta", mapAria:"Mapa sveta sa označenim državama", loadingMap:"Učitavanje mape…", mapFail:"Mapa trenutno ne može da se učita. Lista ispod radi normalno.",
-  zoomIn:"Uvećaj", zoomOut:"Umanji", zoomAll:"Cela mapa", been:"Obišao", want:"Želim", all:"Sve", hint:"Dodirni državu na mapi da je označiš", share:"Podeli mapu",
+  zoomIn:"Uvećaj", zoomOut:"Umanji", zoomAll:"Cela mapa", been:"Obiđeno", want:"Želim", all:"Sve", hint:"Dodirni državu na mapi da je označiš", share:"Podeli mapu",
   contsAria:"Napredak po kontinentima", ach:"Dostignuća", unlocked:"otključano", searchPh:"Pretraži državu ili kod (npr. JP)", searchAria:"Pretraga država", filterAria:"Filter po statusu",
   emptyWant:"Lista želja je prazna. Označi zvezdicom države koje želiš da posetiš.", emptyBeen:"Još nema obiđenih država. Označi kvačicom gde si već bio.", emptySearch:"Nijedna država ne odgovara pretrazi.",
-  moreInfo:"Više informacija", wantVisit:"Želim da posetim", visitedL:"Obišao",
+  moreInfo:"Više informacija", wantVisit:"Želim da posetim", visitedL:"Obiđeno",
   fCap:"Glavni grad", fPop:"Stanovništvo", fArea:"Površina", fDens:"Gustina", fCur:"Valuta", fLang:"Jezik", fTel:"Pozivni broj", fSide:"Saobraćaj",
   left:"vozi se levom stranom", right:"vozi se desnom stranom", perKm:"st./km²",
   myTrip:"Moja putovanja", year:"Godina", cities:"Gradovi", citiesPh:"npr. Rim, Firenca", note:"Beleška", notePh:"Šta pamtiš sa ovog putovanja?",
@@ -1145,10 +1145,10 @@ const T = {
   viewAria:"Prikaz mape", viewFlat:"Mapa", viewGlobe:"Globus", globeFail:"Globus trenutno ne može da se učita.", hintGlobe:"Okreni globus prstom, dodirni državu da je označiš",
   addTrip:"Dodaj putovanje", saveTrip:"Sačuvaj", tripSaved:"Sačuvano", delTrip:"Ukloni", sure:"Sigurno ukloniti?", fBest:"Najbolje vreme",
   jTitle:"Dnevnik putovanja", jEmpty:"Još nema upisanih putovanja. Izaberi državu iznad i dodaj prvo putovanje.", jEmptyOld:"Još nema upisanih putovanja. Označi državu kao obiđenu, pa joj preko dugmeta ⓘ dodaj godinu i gradove.", jNoYear:"Bez godine",
-  jTrips:"putovanja: {n}", jNew:"nove države: {n}", jNewTag:"prvi put", jMissing:"bez upisanog putovanja: {n}", jSum:"Putovanja: {t} · Države: {c}",
+  jTrips:"putovanja: {n}", jNew:"nove države: {n}", jNewTag:"prvi put", jMissing:"{n} {d} bez upisanog putovanja", jSum:"Putovanja: {t} · Države: {c}",
   pTitle:"Lista želja po prioritetu", pEmpty:"Lista želja je prazna. Označi zvezdicom države koje želiš da posetiš.", prio:"Prioritet", pNext:"sledeće",
-  sTitle:"Predlozi", sText:"Države koje još nisi obišao, a blizu su onih u kojima si bio.", sNear:"Blizu", sEmpty:"Predlozi se pojavljuju kad označiš bar jednu obiđenu državu.",
-  sNoMap:"Predlozi su dostupni kad se učita mapa.", sNone:"Nema predloga: obišao si sve države u blizini.", onWishShort:"na listi želja", addWish:"Dodaj na listu želja",
+  sTitle:"Predlozi", sText:"Neobiđene države blizu onih koje su već na tvojoj mapi.", sNear:"Blizu", sEmpty:"Predlozi se pojavljuju kad označiš bar jednu obiđenu državu.",
+  sNoMap:"Predlozi su dostupni kad se učita mapa.", sNone:"Nema predloga: sve države u blizini su već obiđene.", onWishShort:"na listi želja", addWish:"Dodaj na listu želja",
   qTitle:"Kviz", qIntro:"Deset pitanja, 15 sekundi za svako. Izaberi vrstu kviza.", qFlags:"Zastave", qCaps:"Glavni gradovi", qMix:"Mešano", qShapes:"Oblik države", qShape:"Koja je ovo država?", qShapeAria:"Obris države", qFlag:"Čija je ovo zastava?", qFlagAria:"Zastava",
   toTop:"Na vrh", grpAria:"Prikaži države: {c}", sortLbl:"Redosled", sortAz:"Abecedno", sortYear:"Po godini posete", sortPrio:"Po prioritetu",
   remind:"Dodato je 10 novih oznaka. Sačuvaj rezervnu kopiju podataka.", remindBtn:"Sačuvaj kopiju",
@@ -1156,21 +1156,21 @@ const T = {
   yShare:"Podeli godinu", yEyebrow:"MOJA GODINA PUTOVANJA", yCountries:"država", yTrips:"putovanja", yCities:"gradova", yNew:"novih država", yFile:"moja-godina", yMore:"i još {n}",
   dTitle:"Dnevni izazov", dText:"Ista pitanja za sve danas: zastave, glavni gradovi i oblici.", dPlay:"Igraj", dDone:"Danas: {s} poena", dStreak:"Niz: {n}", dBest:"Najduži niz: {n}", dTomorrow:"Novi izazov sutra.", dDays1:"dan", dDays:"dana",
   rateT:"Sviđa ti se Atlas putovanja?", rateP:"Oceni aplikaciju na Google Play-u. Tako je lakše pronalaze i drugi putnici.", rateYes:"Oceni", rateLater:"Kasnije", rateLink:"Oceni aplikaciju", supLink:"Podrška autoru: pogledaj reklamu", supLoading:"Učitavam reklamu…", supThanks:"Hvala na podršci! Ovo ti je {n}. put.", supThanks1:"Hvala na podršci!", supFail:"Reklama trenutno nije dostupna. Probaj malo kasnije.", supSkip:"Reklama je prekinuta pre kraja, pa se ne računa.", supTimes:" · hvala, {n}×",
-  jAddTitle:"Dodaj putovanje", jPickPh:"Izaberi državu", navMap:"Mapa", gStyleT:"Izgled globusa", gStyleSat:"Satelitski", gStyleFlat:"Klasični", demoT:"Demo prikaz", demoS:"primer podataka, ništa se ne čuva", demoExit:"Izađi", demoBtn:"Prikaži primer sa 30 država", demoHint:"Za upoznavanje aplikacije. Tvoji podaci ostaju netaknuti.", demoChip:"Pogledaj demo", jClose:"Zatvori", tideT:"Kada je najlepše", tideNow:"sada: idealno", tideNot:"sada: van sezone", navMe:"Ja", setTitle:"Podešavanja", setTheme:"Tema", setLang:"Jezik", thAutoS:"Kao telefon", thLightS:"Svetla", thDarkS:"Tamna", planTitle:"Plan puta", jEmpty2:"Prvo označi države koje si obišao, pa ovde upiši putovanja.", jGoList:"Označi obiđene države",
+  jAddTitle:"Dodaj putovanje", jPickPh:"Izaberi državu", navMap:"Mapa", gStyleT:"Izgled globusa", gStyleSat:"Satelitski", gStyleFlat:"Klasični", demoT:"Demo prikaz", demoS:"primer podataka, ništa se ne čuva", demoExit:"Izađi", demoBtn:"Prikaži primer sa 30 država", demoHint:"Za upoznavanje aplikacije. Tvoji podaci ostaju netaknuti.", demoChip:"Pogledaj demo", jClose:"Zatvori", tideT:"Kada je najlepše", tideNow:"sada: idealno", tideNot:"sada: van sezone", navMe:"Ja", setTitle:"Podešavanja", setTheme:"Tema", setLang:"Jezik", thAutoS:"Kao telefon", thLightS:"Svetla", thDarkS:"Tamna", planTitle:"Plan puta", jEmpty2:"Prvo označi obiđene države, pa ovde upiši putovanja.", jGoList:"Označi obiđene države",
   cmpTitle:"Uporedi sa prijateljem", cmpText:"Pošalji prijatelju link ili QR kod. Kad ga otvori, vidi poređenje vaših mapa; njegov kod možeš i da nalepiš ovde.", cmpName:"Tvoje ime (neobavezno)", cmpNamePh:"npr. Marko",
   cmpMine:"Moj kod", cmpShare:"Podeli", cmpCopy:"Kopiraj", cmpCopied:"Kod je kopiran. Nalepi ga u poruku prijatelju.", cmpPaste:"Prijateljev kod", cmpPastePh:"Nalepi kod ili celu poruku", cmpGo:"Uporedi",
   cmpBad:"Ovo nije ispravan kod iz Atlasa putovanja.", cmpFriend:"prijatelj", cmpBoth:"obišli ste oboje", cmpMe:"samo ti", cmpThem:"samo {f}", cmpWish:"Želite oboje", cmpVs:"Ti i {f}",
   cmpMsg:"Uporedi svoja putovanja sa mnom u aplikaciji Atlas putovanja! Otvori link: {l}",
-  cmpQr:"QR kod", cmpJump:"Uporedi", shareBtn:"Podeli", shareMenuAria:"Šta želiš da podeliš?", shareFlatS:"ravna mapa sveta, slika za objavu", shareGlobeS:"globus kako ga sada vidiš", shareStoryS:"9:16 za Instagram ili WhatsApp status", qpT:"Gde si sve bio?", natOnly:"Radi u Android aplikaciji.", meTabs:"Delovi stranice Ja", meStats:"Statistika", cmpInvite:"Pozovi prijatelja", cmpMore:"Imaš kod od prijatelja ili ti treba tvoj kod?", jEmptyT:"Ovako izgleda tvoj dnevnik", a11yMap:"Mapa sveta: obišao si {b} od 195 država ({p}%), na listi želja je {w}.", a11yList:"Obiđene: {c}.", a11yMore:" i još {n}", a11yHow:"Države možeš da označiš i preko liste ispod mape ili dugmeta Brzo označi države.", yrOpenT:"Tvoja {y}", yrOpenS:"Godišnji pregled tvojih putovanja", yrHello:"Godišnji pregled", yrIntro:"Ovako je izgledala tvoja godina na putu. Dodirni desno za dalje.", yrCountriesK:"Države koje si obišao", yrFresh:"od toga {n} prvi put", yrNoFresh:"sve su ti već bile poznate", yrTripsK:"Putovanja", yrCities:"i {n} gradova", yrContsK:"Kontinenti", yrTotal:"Ukupno si obišao {n} država, {p}% sveta.", yrQuizK:"Dana u kvizu", yrQuizS:"Znanje o svetu raste.", yrMapK:"Tvoja mapa {y}.", yrShare:"Podeli kao priču", yrStoryK:"MOJA GODINA NA PUTU", yrStC:"država", yrStN:"novih", yrStT:"putovanja", yrStG:"gradova", yrFile:"moja-{y}-putovanja.png", wishT:"Predlog sa liste želja", wishHint:"Prvog u mesecu javi koje države sa liste želja je tada najlepše posetiti.", wishTitle:"Gde ovog meseca? 🌍", wishBody:"Sada je idealno vreme za: {c}.", wishMore:" i još {n}", wishSet:"Predlog sa liste želja je uključen.", qpP:"Dodirni države koje si posetio. Uvek možeš da dodaš još kasnije.", qpSearch:"Pretraži državu", qpDone:"Gotovo", qpClose:"Izađi", qpOpen:"Brzo označi države", qpCount:"Obiđeno: {n}", qpNone:"Nema takve države.", cmpQrHint:"Neka prijatelj skenira kod kamerom telefona.", cmpOpened:"Prijateljeva mapa je otvorena — pogledaj poređenje.", cmpMapAria:"Mapa poređenja", cmpLegBoth:"oboje", cmpLegMe:"samo ti", cmpLegThem:"samo {f}",
+  cmpQr:"QR kod", cmpJump:"Uporedi", shareBtn:"Podeli", shareMenuAria:"Šta želiš da podeliš?", shareFlatS:"ravna mapa sveta, slika za objavu", shareGlobeS:"globus kako ga sada vidiš", shareStoryS:"9:16 za Instagram ili WhatsApp status", qpT:"Koje države su već iza tebe?", natOnly:"Radi u Android aplikaciji.", meTabs:"Delovi stranice Ja", meStats:"Statistika", cmpInvite:"Pozovi prijatelja", cmpMore:"Imaš kod od prijatelja ili ti treba tvoj kod?", jEmptyT:"Ovako izgleda tvoj dnevnik", a11yMap:"Mapa sveta: obiđeno {b} od 195 država ({p}%), na listi želja je {w}.", a11yList:"Obiđene: {c}.", a11yMore:" i još {n}", a11yHow:"Države možeš da označiš i preko liste ispod mape ili dugmeta Brzo označi države.", yrOpenT:"Tvoja {y}", yrOpenS:"Godišnji pregled tvojih putovanja", yrHello:"Godišnji pregled", yrIntro:"Ovako je izgledala tvoja godina na putu. Dodirni desno za dalje.", yrCountriesK:"Obiđene države", yrFresh:"od toga {n} prvi put", yrNoFresh:"sve su ti već bile poznate", yrTripsK:"Putovanja", yrCities:"i {n} gradova", yrContsK:"Kontinenti", yrTotal:"Ukupno obiđeno: {n} država, {p}% sveta.", yrQuizK:"Dana u kvizu", yrQuizS:"Znanje o svetu raste.", yrMapK:"Tvoja mapa {y}.", yrShare:"Podeli kao priču", yrStoryK:"MOJA GODINA NA PUTU", yrStC:"država", yrStN:"novih", yrStT:"putovanja", yrStG:"gradova", yrFile:"moja-{y}-putovanja.png", wishT:"Predlog sa liste želja", wishHint:"Prvog u mesecu javi koje države sa liste želja je tada najlepše posetiti.", wishTitle:"Gde ovog meseca? 🌍", wishBody:"Sada je idealno vreme za: {c}.", wishMore:" i još {n}", wishSet:"Predlog sa liste želja je uključen.", qpP:"Dodirni države koje želiš da označiš kao obiđene. Uvek možeš da dodaš još kasnije.", qpSearch:"Pretraži državu", qpDone:"Gotovo", qpClose:"Izađi", qpOpen:"Brzo označi države", qpCount:"Obiđeno: {n}", qpNone:"Nema takve države.", cmpQrHint:"Neka prijatelj skenira kod kamerom telefona.", cmpOpened:"Prijateljeva mapa je otvorena — pogledaj poređenje.", cmpMapAria:"Mapa poređenja", cmpLegBoth:"oboje", cmpLegMe:"samo ti", cmpLegThem:"samo {f}",
   remT:"Podsetnik za dnevni kviz", remOff:"Isključen", remOn:"Uključen", remAt:"u", remHint:"Svakog dana te podseti na novi izazov i da ne prekineš niz.", remDenied:"Obaveštenja su isključena za aplikaciju. Uključi ih u podešavanjima telefona.", remSet:"Podsetnik je uključen u {t}.", remTitle:"Dnevni izazov te čeka", remStreak:"Niz od {n} dana je u opasnosti — odigraj današnji kviz!", remNew:"10 pitanja, 15 sekundi za svako. Koliko znaš danas?",
   autoBk:"Automatska rezervna kopija je uključena: Android je čuva na tvom Google nalogu i vraća je kad instaliraš aplikaciju na novom telefonu.", autoRestored:"Podaci su vraćeni iz automatske rezervne kopije.", cmpClear:"Ukloni poređenje",
   stCaps:"prestonica", stCityList:"Gradovi", stCityNone:"Upiši gradove u Dnevnik i ovde će se pojaviti.",
   wDanger:"Ne putovati (savet za putovanja)", wRisk:"Preispitajte putovanje (savet za putovanja)", wNote:"Predlozi ne obuhvataju države sa upozorenjem za putovanja (stanje: novembar 2026).",
   mTitle:"Ovog meseca", mText:"Države sa tvoje liste želja kojima je ovo najbolje vreme za posetu.", mNone:"Nijednoj državi sa tvoje liste želja ovo nije najbolje vreme za posetu.", mOther:"Još država kojima je ovo najbolje vreme", privacy:"Politika privatnosti",
   qCap:"Koji je glavni grad ove države?", qCapRev:"Kojoj državi je ovo glavni grad?", qRight:"Tačno.", qWrong:"Netačno. Tačan odgovor: {a}", qNext:"Dalje", qFinish:"Rezultat",
-  qScore:"Tačnih odgovora: {s} od {n}", qBest:"Najbolji rezultat: {s} poena", qNoBest:"Još nije igrano", qAgain:"Igraj ponovo", qOther:"Druga vrsta kviza", qProg:"Pitanje {i} od {n}", qQuit:"Prekini",
+  qScore:"Tačnih odgovora: {s} od {n}", qMyT:"Tvoji rezultati", qStStreak:"dana zaredom", qStLong:"najduži niz", qStBest:"najviše poena", qBest:"Najbolji rezultat: {s} poena", qNoBest:"Još nije igrano", qAgain:"Igraj ponovo", qOther:"Druga vrsta kviza", qProg:"Pitanje {i} od {n}", qQuit:"Prekini",
   howTo:"Kako radi", adLabel:"Reklama · 320×50", adAria:"Reklama", skip:"Preskoči", back:"Nazad", next:"Dalje", start:"Počni",
-  o1t:"Dobrodošao u Atlas putovanja", o1p:"Vodi evidenciju o svim državama koje si obišao i onima koje tek želiš da vidiš. Svih 195 država na jednom mestu.",
+  o1t:"Dobro došli u Atlas putovanja", o1p:"Vodi evidenciju o svim obiđenim državama i onima koje tek želiš da vidiš. Svih 195 država na jednom mestu.",
   o2t:"Označi države", o2p:"Zvezdica znači da želiš da posetiš državu, a kvačica da si već bio tamo. Ponovni dodir briše oznaku.",
   o3t:"Mapa i globus", o3p:"Na stranici Mapa dodirni državu da je označiš. Dugme Mapa / Globus menja prikaz, a ⓘ otvara podatke o državi. Gore biraš jezik.",
   o4t:"Dnevnik i Plan", o4p:"U donjem meniju, Dnevnik čuva tvoja putovanja po godinama, sa gradovima i beleškama. Plan ređa listu želja po prioritetu i predlaže gde je najlepše ovog meseca.",
@@ -1207,7 +1207,7 @@ const T = {
   viewAria:"Map view", viewFlat:"Map", viewGlobe:"Globe", globeFail:"The globe can't load right now.", hintGlobe:"Drag to rotate, tap a country to mark it",
   addTrip:"Add a trip", saveTrip:"Save", tripSaved:"Saved", delTrip:"Remove", sure:"Remove for sure?", fBest:"Best time",
   jTitle:"Travel journal", jEmpty:"No trips yet. Choose a country above and add your first trip.", jEmptyOld:"No trips yet. Mark a country as visited, then add the year and cities with the ⓘ button.", jNoYear:"No year",
-  jTrips:"trips: {n}", jNew:"new countries: {n}", jNewTag:"first time", jMissing:"no trip details: {n}", jSum:"Trips: {t} · Countries: {c}",
+  jTrips:"trips: {n}", jNew:"new countries: {n}", jNewTag:"first time", jMissing:"{n} {d} with no trip logged", jSum:"Trips: {t} · Countries: {c}",
   pTitle:"Wish list by priority", pEmpty:"Your wish list is empty. Star the countries you want to visit.", prio:"Priority", pNext:"next",
   sTitle:"Suggestions", sText:"Countries you haven't visited that are close to ones you have.", sNear:"Near", sEmpty:"Suggestions appear once you mark at least one visited country.",
   sNoMap:"Suggestions are available once the map loads.", sNone:"No suggestions: you've visited every country nearby.", onWishShort:"on the wish list", addWish:"Add to wish list",
@@ -1230,7 +1230,7 @@ const T = {
   wDanger:"Do not travel (travel advisory)", wRisk:"Reconsider travel (travel advisory)", wNote:"Suggestions leave out countries with a travel warning (as of November 2026).",
   mTitle:"This month", mText:"Countries on your wish list that are best to visit right now.", mNone:"None of the countries on your wish list are at their best this month.", mOther:"More countries at their best right now", privacy:"Privacy policy",
   qCap:"What is the capital of this country?", qCapRev:"Which country has this capital?", qRight:"Correct.", qWrong:"Not quite. Correct answer: {a}", qNext:"Next", qFinish:"See result",
-  qScore:"Correct answers: {s} of {n}", qBest:"Best score: {s} points", qNoBest:"Not played yet", qAgain:"Play again", qOther:"Change quiz type", qProg:"Question {i} of {n}", qQuit:"Quit",
+  qScore:"Correct answers: {s} of {n}", qMyT:"Your results", qStStreak:"day streak", qStLong:"longest streak", qStBest:"best score", qBest:"Best score: {s} points", qNoBest:"Not played yet", qAgain:"Play again", qOther:"Change quiz type", qProg:"Question {i} of {n}", qQuit:"Quit",
   howTo:"How it works", adLabel:"Ad · 320×50", adAria:"Advertisement", skip:"Skip", back:"Back", next:"Next", start:"Get started",
   o1t:"Welcome to Travel Atlas", o1p:"Keep track of every country you've visited and the ones you still want to see. All 195 countries in one place.",
   o2t:"Mark countries", o2p:"A star means you want to go, a tick means you've been there. Tap again to clear the mark.",
@@ -1730,7 +1730,7 @@ function renderJournal(){
   html += `<div class="jadd"><select id="jPick" aria-label="${t("jPickPh")}"><option value="">${t("jPickPh")}</option>${sorted.map(c=>`<option value="${c.code}" ${jStart===c.code ? "selected" : ""}>${c.flag} ${c.name}</option>`).join("")}</select><button type="button" class="savebtn primary" data-jstart>+ ${t("jAddTitle")}</button></div>`;
   if(jStart && isBeen(jStart)) html += `<div class="jnew">${journalHTML(jStart, "n")}</div>`;
   if(!entries.length){ box.innerHTML = html + (jStart ? "" : `<p class="emptyp">${t("jEmpty")}</p>`); return; }
-  html += `<p class="secp">${fill(t("jSum"), {t:entries.length, c:new Set(entries.map(e=>e.c.code)).size})}${missing ? " · " + fill(t("jMissing"), {n:missing}) : ""}</p>`;
+  html += `<p class="secp">${fill(t("jSum"), {t:entries.length, c:new Set(entries.map(e=>e.c.code)).size})}${missing ? " · " + fill(t("jMissing"), {n:missing, d: lang==="en" ? (missing===1 ? "country" : "countries") : srPl(missing, "država", "države", "država")}) : ""}</p>`;
   const years = [...new Set(entries.map(e=>e.tr.year || ""))].sort((a,b)=> a==="" ? 1 : b==="" ? -1 : b.localeCompare(a));
   for(const y of years){
     const es = entries.filter(e=>(e.tr.year||"")===y), fresh = y ? Object.values(first).filter(v=>v===y).length : 0;
@@ -1751,19 +1751,19 @@ function renderPlan(){
   const now = wish.filter(c=>bestIn(c.code, mon));
   html += `<p class="secp">${now.length ? t("mText") : t("mNone")}</p>`;
   if(now.length) html += `<ul class="list plist">` + now.map(c=>`<li class="prow">
-      <button type="button" class="pname" data-goto="${c.code}"><span class="flag" aria-hidden="true">${c.flag}</span><span><strong>${c.name}</strong><small>${t("fBest")}: ${bestTxt(c.code)}</small>${warnHTML(c.code)}</span></button>${prioHTML(c.code)}</li>`).join("") + `</ul>`;
+      <button type="button" class="pname" data-goto="${c.code}"><span class="flag" aria-hidden="true">${c.flag}</span><span><strong>${c.name}</strong><small>${t("fBest")}: <span class="nw">${bestTxt(c.code)}</span></small>${warnHTML(c.code)}</span></button>${prioHTML(c.code)}</li>`).join("") + `</ul>`;
   // još nekoliko država kojima je ovo dobar mesec: stalan izbor za mesec, bez obiđenih i onih sa liste želja
   const hash = code => ((code.charCodeAt(0)*31 + code.charCodeAt(1)) * (mon+7)) % 101;
   const more = COUNTRIES.filter(c=>!marks[c.code] && !unsafe(c.code) && bestIn(c.code, mon)).sort((a,b)=>hash(a.code)-hash(b.code)).slice(0, now.length ? 4 : 6);
   if(more.length) html += `<p class="secp msub">${t("mOther")}</p><ul class="list plist">` + more.map(c=>`<li class="prow">
-      <button type="button" class="pname" data-goto="${c.code}"><span class="flag" aria-hidden="true">${c.flag}</span><span><strong>${c.name}</strong><small>${t("fBest")}: ${bestTxt(c.code)}</small></span></button>
+      <button type="button" class="pname" data-goto="${c.code}"><span class="flag" aria-hidden="true">${c.flag}</span><span><strong>${c.name}</strong><small>${t("fBest")}: <span class="nw">${bestTxt(c.code)}</span></small></span></button>
       <button class="btn want" type="button" data-code="${c.code}" data-set="want" aria-pressed="false" aria-label="${t("addWish")}: ${c.name}">${ICON.want}<span class="lbl">${t("want")}</span></button></li>`).join("") + `</ul>`;
   html += `<h2 class="sech">${t("pTitle")}</h2>`;
   if(!wish.length) html += `<p class="emptyp">${t("pEmpty")}</p>`;
   else{
     const top = prio[wish[0].code] ? wish[0].code : null;
     html += `<ul class="list plist">` + wish.map(c=>`<li class="prow${c.code===top ? " top" : ""}">
-      <button type="button" class="pname" data-goto="${c.code}"><span class="flag" aria-hidden="true">${c.flag}</span><span><strong>${c.name}</strong><small>${c.code===top ? `<em class="newc">${t("pNext")}</em>` : ""}${t("fBest")}: ${bestTxt(c.code)}</small>${warnHTML(c.code)}</span></button>${prioHTML(c.code)}</li>`).join("") + `</ul>`;
+      <button type="button" class="pname" data-goto="${c.code}"><span class="flag" aria-hidden="true">${c.flag}</span><span><strong>${c.name}</strong><small>${c.code===top ? `<em class="newc">${t("pNext")}</em>` : ""}${t("fBest")}: <span class="nw">${bestTxt(c.code)}</span></small>${warnHTML(c.code)}</span></button>${prioHTML(c.code)}</li>`).join("") + `</ul>`;
   }
   html += `<h2 class="sech">${t("sTitle")}</h2><p class="secp">${t("sText")}</p>`;
   const visited = new Set(COUNTRIES.filter(c=>isBeen(c.code)).map(c=>c.code));
@@ -1774,7 +1774,7 @@ function renderPlan(){
     const sug = COUNTRIES.filter(c=>!visited.has(c.code) && !unsafe(c.code) && adj[c.code]).map(c=>{ const near = [...adj[c.code]].filter(x=>visited.has(x)); return {c, near, score: near.length + (isWant(c.code) ? .5 : 0)}; })
       .filter(x=>x.near.length).sort((a,b)=>b.score-a.score).slice(0,6);
     html += sug.length ? `<ul class="list plist">` + sug.map(({c, near})=>`<li class="prow">
-      <button type="button" class="pname" data-goto="${c.code}"><span class="flag" aria-hidden="true">${c.flag}</span><span><strong>${c.name}</strong><small>${t("sNear")}: ${near.slice(0,4).map(x=>BY_CODE[x].name).join(", ")}${near.length>4 ? "…" : ""}</small><small>${t("fBest")}: ${bestTxt(c.code)}</small></span></button>
+      <button type="button" class="pname" data-goto="${c.code}"><span class="flag" aria-hidden="true">${c.flag}</span><span><strong>${c.name}</strong><small>${t("sNear")}: ${near.slice(0,4).map(x=>BY_CODE[x].name).join(", ")}${near.length>4 ? "…" : ""}</small><small>${t("fBest")}: <span class="nw">${bestTxt(c.code)}</span></small></span></button>
       ${isWant(c.code) ? `<span class="onwish">${t("onWishShort")}</span>` : `<button class="btn want" type="button" data-code="${c.code}" data-set="want" aria-pressed="false" aria-label="${t("addWish")}: ${c.name}">${ICON.want}<span class="lbl">${t("want")}</span></button>`}</li>`).join("") + `</ul>` : `<p class="emptyp">${t("sNone")}</p>`;
   }
   html += `<p class="secp wnote">${t("wNote")}</p>`;
@@ -1933,6 +1933,11 @@ function startQuiz(mode){
   });
   renderQuiz();
 }
+function myQuizHTML(){
+  const best = Math.max(0, ...["flags","caps","shape","mix","daily"].map(m=>quizBest(m)));
+  const v = n => n ? nf.format(n) : "–";
+  return `<div class="myq"><p class="myq-t">${t("qMyT")}</p><div class="qstats"><div><b>${v(dailyStreak())}</b><small>${t("qStStreak")}</small></div><div><b>${v(dailyBest())}</b><small>${t("qStLong")}</small></div><div><b>${v(best)}</b><small>${t("qStBest")}</small></div></div></div>`;
+}
 function renderQuiz(){
   const box = $("tab-quiz"), max = 10*(Q_BASE+Q_BONUS);
   if(!quiz.mode){
@@ -1943,7 +1948,7 @@ function renderQuiz(){
     const daily = `<div class="daily"><div class="drow"><strong>${t("dTitle")} · ${esc(dayTxt)}</strong>${stTxt ? `<small>${esc(stTxt)}</small>` : ""}</div>
       ${dd!=null ? `<div class="drow"><span class="dres">${fill(t("dDone"), {s:nf.format(dd)})}</span><small>${t("dTomorrow")}</small></div>`
         : `<small>${t("dText")}</small><div class="drow"><span></span><button type="button" class="onb-next" data-daily>${t("dPlay")}</button></div>`}</div>`;
-    box.innerHTML = `<h2 class="sech">${t("qTitle")}</h2>${daily}<p class="secp">${t("qIntro")}</p><div class="qmodes">` +
+    box.innerHTML = `<h2 class="sech">${t("qTitle")}</h2>${daily}${myQuizHTML()}<p class="secp">${t("qIntro")}</p><div class="qmodes">` +
       modes.map(([m,l])=>{ const b = quizBest(m); return `<button type="button" class="qmode" data-qmode="${m}"><strong>${l}</strong><small>${b ? fill(t("qBest"), {s:nf.format(b)}) : t("qNoBest")}</small></button>`; }).join("") +
       `</div><p class="secp qrules">${fill(t("qRules"), {b:Q_BASE, x:Q_BONUS, s:Q_LIMIT/1000})}</p>`;
     return;
@@ -3788,7 +3793,7 @@ $("adPrivacyBtn").addEventListener("click", ()=>{ if(window.__adPrivacy) window.
   render();
   setSync(false,"syncLocal");
   let seen = false; try{ seen = localStorage.getItem("atlas-onboarded")==="1"; }catch(e){}
-  if(!seen && !Object.keys(marks).length) openOnb();
+  if(!seen && !Object.keys(marks).length && !DEMO_URL) openOnb();
   try{ if(/AP1\./.test(location.hash)) setTimeout(()=>{ if(openFriendLink(location.hash)) history.replaceState(null, "", location.pathname + location.search); }, 600); }catch(e){}
   if(!window.claude || !window.claude.use){
     // samostalna verzija (GitHub Pages, mobilna aplikacija): deljenje preko sistema ili preuzimanje
@@ -3810,9 +3815,10 @@ $("adPrivacyBtn").addEventListener("click", ()=>{ if(window.__adPrivacy) window.
       return {status:"saved"};
     }};
     $("maptools").hidden = false;
+    if(typeof yrUpdateEntry==="function") setTimeout(yrUpdateEntry, 0);
     return;
   }
-  claude.use("downloads").then(d=>{ downloads = d; $("maptools").hidden = !d; }).catch(()=>{});
+  claude.use("downloads").then(d=>{ downloads = d; $("maptools").hidden = !d; if(typeof yrUpdateEntry==="function") yrUpdateEntry(); }).catch(()=>{});
   (async()=>{
     const [db,user] = await Promise.all([claude.use("db"), claude.use("user")]);
     if(!db || !user) return;
