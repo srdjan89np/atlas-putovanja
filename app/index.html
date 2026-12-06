@@ -1678,7 +1678,7 @@ function normNotes(raw){            // prihvata i stari oblik {year, cities, not
       if(x.year) o.year = String(x.year).replace(/\D/g,"").slice(0,4);
       if(x.cities) o.cities = String(x.cities).slice(0,300);
       if(x.note) o.note = String(x.note).slice(0,5000);
-      if(tripFilled(o)) trips.push(o);
+      if(tripFilled(o)){ if(+x.t > 0) o.t = Math.round(+x.t); trips.push(o); }
     }
     if(trips.length) out[k] = {trips};
   }
@@ -3149,8 +3149,14 @@ document.addEventListener("click", e=>{
   if(b.dataset.goto){ gotoCountry(b.dataset.goto); return; }
   if(b.dataset.savetrip){
     const code = b.dataset.savetrip, tr = tripsOf(code)[+b.dataset.i];
+    const prevN = savedNotes[code] ? savedNotes[code].trips.length : 0;
     for(const k of [...editing]) if(k.startsWith(code+":")) editing.delete(k);
-    if(notes[code]){ notes[code].trips = notes[code].trips.filter(tripFilled); if(!notes[code].trips.length) delete notes[code]; }
+    if(notes[code]){
+      // redosled: novije godine prvo; u istoj godini poslednje dodato putovanje prvo
+      notes[code].trips.forEach((x, k)=>{ if(!x.t) x.t = k < prevN ? k + 1 : Date.now() + k; });
+      notes[code].trips = notes[code].trips.filter(tripFilled).sort((a, b)=>((+b.year||0) - (+a.year||0)) || (b.t - a.t));
+      if(!notes[code].trips.length) delete notes[code];
+    }
     if(notes[code]) savedNotes[code] = cloneNotes(notes[code]); else delete savedNotes[code];
     if(jStart===code) jStart = null;
     const at = tr ? tripsOf(code).indexOf(tr) : -1;
