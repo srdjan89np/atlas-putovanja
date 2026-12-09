@@ -56,6 +56,7 @@ const bridge = `<script>
   var LN = P.LocalNotifications || (reg ? reg("LocalNotifications") : null);
   var PR = P.Preferences || (reg ? reg("Preferences") : null);
   var RV = P.InAppReview || (reg ? reg("InAppReview") : null);
+  var UP = P.AppUpdate || (reg ? reg("AppUpdate") : null);
   var ready = function (fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else setTimeout(fn, 0); };
 
   // Podsetnik za dnevni kviz (lokalna obaveštenja, bez servera)
@@ -94,6 +95,19 @@ const bridge = `<script>
   }
   // Ocena aplikacije u Google Play (prozor prikazuje Google, najviše par puta godišnje)
   if (RV) window.__nativeReview = function () { return RV.requestReview(); };
+
+  // Nova verzija na Google Play-u (Play In-App Updates): provera i pokretanje ažuriranja.
+  if (UP) window.__nativeUpdate = {
+    check: function () {
+      return UP.getAppUpdateInfo().then(function (i) {
+        return { available: !!i && i.updateAvailability === 2, code: i && i.availableVersionCode, immediate: !!(i && i.immediateUpdateAllowed) };
+      });
+    },
+    start: function (immediate) {
+      var go = immediate && UP.performImmediateUpdate ? UP.performImmediateUpdate() : UP.openAppStore();
+      return Promise.resolve(go).catch(function () { return UP.openAppStore(); });
+    }
+  };
 
   // Rezervna kopija i slika mape: datoteka se upiše u keš aplikacije i otvori se Android „Deli“.
   if (FS && SH) {

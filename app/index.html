@@ -1077,6 +1077,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 </nav>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="rate" id="rate" role="dialog" aria-labelledby="rateT" hidden><strong id="rateT"></strong><p id="rateP"></p><div class="rrow"><button type="button" class="onb-back" data-rate="later" id="rateLater"></button><button type="button" class="onb-next" data-rate="yes" id="rateYes"></button></div></div>
+<div class="rate upd" id="upd" role="dialog" aria-labelledby="updT" hidden><strong id="updT" data-i18n="updT">Nova verzija je izašla</strong><p data-i18n="updP">Ažuriraj Atlas putovanja da dobiješ najnovije ispravke i poboljšanja.</p><div class="rrow"><button type="button" class="onb-back" id="updLater" data-i18n="updLater">Kasnije</button><button type="button" class="onb-next" id="updYes" data-i18n="updYes">Ažuriraj</button></div></div>
 <button class="totop" id="toTop" type="button" data-i18n-aria="toTop" aria-label="Na vrh" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button>
 
 <div class="adbar" role="complementary" data-i18n-aria="adAria" aria-label="Reklama">
@@ -1167,7 +1168,7 @@ const T = {
   stTitle:"Statistika", stArea:"površine sveta", stPop:"stanovništva sveta", stConts:"kontinenata", stTrips:"putovanja", stCities:"gradova", stFirst:"prvo putovanje", stTop:"najviše putovanja", stByYear:"Putovanja po godinama", stNoTrips:"Upiši putovanja u Dnevnik i ovde će se pojaviti godine.",
   yShare:"Podeli godinu", yEyebrow:"MOJA GODINA PUTOVANJA", yCountries:"država", yTrips:"putovanja", yCities:"gradova", yNew:"novih država", yFile:"moja-godina", yMore:"i još {n}",
   dTitle:"Dnevni izazov", dText:"Ista pitanja za sve danas: zastave, glavni gradovi i oblici.", dPlay:"Igraj", dDone:"Danas: {s} poena", dStreak:"Niz: {n}", dBest:"Najduži niz: {n}", dTomorrow:"Novi izazov sutra.", dDays1:"dan", dDays:"dana",
-  rateT:"Sviđa ti se Atlas putovanja?", rateP:"Oceni aplikaciju na Google Play-u. Tako je lakše pronalaze i drugi putnici.", rateYes:"Oceni", rateLater:"Kasnije", rateLink:"Oceni aplikaciju", supLink:"Podrška autoru: pogledaj reklamu", supCardT:"Podrži Atlas putovanja", supCardP:"Aplikacija je besplatna. Ocena ili jedna kratka reklama mnogo pomažu.", supCardRate:"Oceni", supCardAd:"Pogledaj reklamu", supLoading:"Učitavam reklamu…", supThanks:"Hvala na podršci! Ovo ti je {n}. put.", supThanks1:"Hvala na podršci!", supFail:"Reklama trenutno nije dostupna. Probaj malo kasnije.", supSkip:"Reklama je prekinuta pre kraja, pa se ne računa.", supTimes:" · hvala, {n}×",
+  rateT:"Sviđa ti se Atlas putovanja?", rateP:"Oceni aplikaciju na Google Play-u. Tako je lakše pronalaze i drugi putnici.", rateYes:"Oceni", rateLater:"Kasnije", rateLink:"Oceni aplikaciju", updT:"Nova verzija je izašla", updP:"Ažuriraj Atlas putovanja da dobiješ najnovije ispravke i poboljšanja.", updLater:"Kasnije", updYes:"Ažuriraj", supLink:"Podrška autoru: pogledaj reklamu", supCardT:"Podrži Atlas putovanja", supCardP:"Aplikacija je besplatna. Ocena ili jedna kratka reklama mnogo pomažu.", supCardRate:"Oceni", supCardAd:"Pogledaj reklamu", supLoading:"Učitavam reklamu…", supThanks:"Hvala na podršci! Ovo ti je {n}. put.", supThanks1:"Hvala na podršci!", supFail:"Reklama trenutno nije dostupna. Probaj malo kasnije.", supSkip:"Reklama je prekinuta pre kraja, pa se ne računa.", supTimes:" · hvala, {n}×",
   jAddTitle:"Dodaj putovanje", jPickPh:"Izaberi državu", navMap:"Mapa", gStyleT:"Izgled globusa", gStyleSat:"Satelitski", gStyleFlat:"Klasični", demoT:"Demo prikaz", demoS:"primer podataka, ništa se ne čuva", demoExit:"Izađi", demoBtn:"Prikaži primer sa 30 država", demoHint:"Za upoznavanje aplikacije. Tvoji podaci ostaju netaknuti.", demoChip:"Pogledaj demo", jClose:"Zatvori", tideT:"Kada je najlepše", tideNow:"sada: idealno", tideNot:"sada: van sezone", navMe:"Ja", setTitle:"Podešavanja", setTheme:"Tema", setLang:"Jezik", thAutoS:"Kao telefon", thLightS:"Svetla", thDarkS:"Tamna", planTitle:"Plan puta", jEmpty2:"Prvo označi obiđene države, pa ovde upiši putovanja.", jGoList:"Označi obiđene države",
   cmpTitle:"Uporedi sa prijateljem", cmpText:"Pošalji prijatelju link ili QR kod. Kad ga otvori, vidi poređenje vaših mapa; njegov kod možeš i da nalepiš ovde.", cmpName:"Tvoje ime (neobavezno)", cmpNamePh:"npr. Marko",
   cmpMine:"Moj kod", cmpShare:"Podeli", cmpCopy:"Kopiraj", cmpCopied:"Kod je kopiran. Nalepi ga u poruku prijatelju.", cmpPaste:"Prijateljev kod", cmpPastePh:"Nalepi kod ili celu poruku", cmpGo:"Uporedi",
@@ -1229,7 +1230,7 @@ const T = {
   stTitle:"Statistics", stArea:"of the world's area", stPop:"of the world's population", stConts:"continents", stTrips:"trips", stCities:"cities", stFirst:"first trip", stTop:"most trips", stByYear:"Trips by year", stNoTrips:"Add trips to the Journal and the years will show up here.",
   yShare:"Share this year", yEyebrow:"MY YEAR OF TRAVEL", yCountries:"countries", yTrips:"trips", yCities:"cities", yNew:"new countries", yFile:"my-travel-year", yMore:"and {n} more",
   dTitle:"Daily challenge", dText:"The same questions for everyone today: flags, capitals and shapes.", dPlay:"Play", dDone:"Today: {s} points", dStreak:"Streak: {n}", dBest:"Longest streak: {n}", dTomorrow:"New challenge tomorrow.", dDays1:"day", dDays:"days",
-  rateT:"Enjoying Travel Atlas?", rateP:"Rate the app on Google Play. It helps other travellers find it.", rateYes:"Rate", rateLater:"Later", rateLink:"Rate the app", supLink:"Support the author: watch an ad", supCardT:"Support Travel Atlas", supCardP:"The app is free. A rating or one short ad helps a lot.", supCardRate:"Rate", supCardAd:"Watch an ad", supLoading:"Loading the ad…", supThanks:"Thanks for your support! That's time number {n}.", supThanks1:"Thanks for your support!", supFail:"No ad is available right now. Try again a bit later.", supSkip:"The ad was closed before the end, so it doesn't count.", supTimes:" · thanks, {n}×",
+  rateT:"Enjoying Travel Atlas?", rateP:"Rate the app on Google Play. It helps other travellers find it.", rateYes:"Rate", rateLater:"Later", rateLink:"Rate the app", updT:"A new version is out", updP:"Update Travel Atlas to get the latest fixes and improvements.", updLater:"Later", updYes:"Update", supLink:"Support the author: watch an ad", supCardT:"Support Travel Atlas", supCardP:"The app is free. A rating or one short ad helps a lot.", supCardRate:"Rate", supCardAd:"Watch an ad", supLoading:"Loading the ad…", supThanks:"Thanks for your support! That's time number {n}.", supThanks1:"Thanks for your support!", supFail:"No ad is available right now. Try again a bit later.", supSkip:"The ad was closed before the end, so it doesn't count.", supTimes:" · thanks, {n}×",
   jAddTitle:"Add a trip", jPickPh:"Choose a country", navMap:"Map", gStyleT:"Globe style", gStyleSat:"Satellite", gStyleFlat:"Classic", demoT:"Demo", demoS:"sample data, nothing is saved", demoExit:"Exit", demoBtn:"Show a sample with 30 countries", demoHint:"To get to know the app. Your own data stays untouched.", demoChip:"See a demo", jClose:"Close", tideT:"Best time to go", tideNow:"now: ideal", tideNot:"now: off season", navMe:"Me", setTitle:"Settings", setTheme:"Theme", setLang:"Language", thAutoS:"Like phone", thLightS:"Light", thDarkS:"Dark", planTitle:"Trip plan", jEmpty2:"First mark the countries you've visited, then add your trips here.", jGoList:"Mark visited countries",
   cmpTitle:"Compare with a friend", cmpText:"Send your friend a link or QR code. When they open it, they see your maps compared; you can also paste their code here.", cmpName:"Your name (optional)", cmpNamePh:"e.g. Mark",
   cmpMine:"My code", cmpShare:"Share", cmpCopy:"Copy", cmpCopied:"Code copied. Paste it in a message to your friend.", cmpPaste:"Friend's code", cmpPastePh:"Paste the code or the whole message", cmpGo:"Compare",
@@ -2075,7 +2076,7 @@ function maybeAskRate(){
   if(st.later && Date.now() - st.later < 7*864e5) return;
   rateSave({...st, asks:(st.asks||0)+1});
   $("rateT").textContent = t("rateT"); $("rateP").textContent = t("rateP"); $("rateYes").textContent = t("rateYes"); $("rateLater").textContent = t("rateLater");
-  $("toast").hidden = true; $("rate").hidden = false; $("rateYes").focus({preventScroll:true});
+  if(!$("upd").hidden) return; $("toast").hidden = true; $("rate").hidden = false; $("rateYes").focus({preventScroll:true});
 }
 function rateAnswer(a){
   $("rate").hidden = true;
@@ -2083,6 +2084,33 @@ function rateAnswer(a){
   else rateSave({...rateState(), later:Date.now()});
 }
 addEventListener("load", ()=>{ document.getElementById("rateBtn").hidden = !isNative(); });
+
+/* ---------- nova verzija na Google Play-u ---------- */
+// Android aplikacija pita Google Play da li postoji novija verzija; ako postoji, ponudi ažuriranje.
+// "Kasnije" sakriva ponudu za tu verziju na 3 dana.
+const UPD_KEY = "atlas-upd-later";
+let updInfo = null;
+async function updCheck(){
+  const U = window.__nativeUpdate; if(!U || !$("upd").hidden) return;
+  try{
+    const i = await U.check(); if(!i || !i.available) return;
+    let s = {}; try{ s = JSON.parse(localStorage.getItem(UPD_KEY) || "{}"); }catch(e){}
+    if(s.code === i.code && Date.now() - (s.t||0) < 3*864e5) return;
+    if(!$("rate").hidden || !$("onb").hidden) return;
+    updInfo = i; $("toast").hidden = true; $("upd").hidden = false;
+  }catch(e){}
+}
+document.getElementById("updLater").addEventListener("click", ()=>{
+  $("upd").hidden = true;
+  try{ localStorage.setItem(UPD_KEY, JSON.stringify({code: updInfo && updInfo.code, t: Date.now()})); }catch(e){}
+});
+document.getElementById("updYes").addEventListener("click", ()=>{
+  $("upd").hidden = true;
+  const U = window.__nativeUpdate;
+  if(U) U.start(updInfo && updInfo.immediate).catch(()=>{ location.href = PLAY_URL; }); else location.href = PLAY_URL;
+});
+addEventListener("nativeready", ()=>setTimeout(updCheck, 2500));
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) setTimeout(updCheck, 1500); });
 
 /* ---------- uporedi sa prijateljem ---------- */
 // Kod: "AP1." + 2 bita po državi (obišao, želim) redom po ISO kodu + "." + ime; sve base64url.
