@@ -815,6 +815,11 @@ html.has-native p.nat-only{display:flex!important}
 /* Godišnji pregled */
 .yrbtn{display:flex;align-items:center;gap:14px;width:100%;margin:4px 0 14px;padding:14px 16px;border:0;border-radius:22px;background:linear-gradient(120deg,#1B2E5C,#0A1430 60%,#3B1F5C);color:#fff;font:inherit;text-align:left;box-shadow:0 10px 30px rgb(10 20 48 / .25)}
 .yrbtn .yrb-k{font-size:28px}
+.supcard{margin:12px 0 14px;padding:16px;border-radius:22px;background:linear-gradient(135deg,var(--pop-halo,rgb(80 200 230 / .14)),transparent 70%),var(--surface,#fff);border:1.5px solid var(--pop,#22b8cf);box-shadow:0 10px 28px rgb(10 20 48 / .12)}
+.supcard-t{margin:0 0 12px;display:flex;flex-direction:column;gap:4px}.supcard-t b{font-size:16px}.supcard-t small{font-size:13px;color:var(--muted);line-height:1.35}
+.supcard-b{display:flex;gap:10px}.supc-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 12px;border-radius:14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:1.5px solid var(--pop,#22b8cf);white-space:nowrap}
+.supc-btn svg{width:18px;height:18px;flex:none}.supc-btn.supc-rate{flex:0 0 auto;padding:10px 18px;background:var(--pop,#22b8cf);color:var(--pop-ink,#06222a)}.supc-btn.supc-ad{background:transparent;color:var(--ink,inherit)}.supc-btn.supc-ad svg{color:#ff5a7a}
+.supc-btn[hidden]{display:none}
 .yrbtn b{display:block;font-size:18px}
 .yrbtn small{display:block;color:rgb(255 255 255 / .75);font-size:13px;margin-top:2px}
 .yrbtn svg{width:18px;height:18px;margin-left:auto;flex:none}
@@ -989,6 +994,13 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     <button type="button" role="tab" id="mt-ach" data-metab="ach" aria-selected="false" data-i18n="ach">Dostignuća</button>
     <button type="button" role="tab" id="mt-set" data-metab="set" aria-selected="false" data-i18n="setTitle">Podešavanja</button>
   </div>
+  <div class="supcard" id="supCard" hidden>
+    <p class="supcard-t"><b data-i18n="supCardT">Podrži Atlas putovanja</b><small data-i18n="supCardP">Aplikacija je besplatna. Ocena ili jedna kratka reklama mnogo pomažu.</small></p>
+    <div class="supcard-b">
+      <button type="button" class="supc-btn supc-rate" id="supCardRate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.5 6 .9-4.35 4.2 1 6-5.35-2.8-5.35 2.8 1-6L3.3 9.6l6-.9z" fill="currentColor"/></svg><span data-i18n="supCardRate">Oceni</span></button>
+      <button type="button" class="supc-btn supc-ad" id="supCardAd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z" fill="currentColor"/></svg><span data-i18n="supCardAd">Pogledaj reklamu</span></button>
+    </div>
+  </div>
   <section class="ach" id="statsec" data-mt="stats" data-i18n-aria="stTitle" aria-label="Statistika"></section>
   <section class="backup cmp" id="cmpSec" data-mt="stats" data-i18n-aria="cmpTitle" aria-label="Uporedi sa prijateljem">
     <h3 data-i18n="cmpTitle">Uporedi sa prijateljem</h3>
@@ -1155,7 +1167,7 @@ const T = {
   stTitle:"Statistika", stArea:"površine sveta", stPop:"stanovništva sveta", stConts:"kontinenata", stTrips:"putovanja", stCities:"gradova", stFirst:"prvo putovanje", stTop:"najviše putovanja", stByYear:"Putovanja po godinama", stNoTrips:"Upiši putovanja u Dnevnik i ovde će se pojaviti godine.",
   yShare:"Podeli godinu", yEyebrow:"MOJA GODINA PUTOVANJA", yCountries:"država", yTrips:"putovanja", yCities:"gradova", yNew:"novih država", yFile:"moja-godina", yMore:"i još {n}",
   dTitle:"Dnevni izazov", dText:"Ista pitanja za sve danas: zastave, glavni gradovi i oblici.", dPlay:"Igraj", dDone:"Danas: {s} poena", dStreak:"Niz: {n}", dBest:"Najduži niz: {n}", dTomorrow:"Novi izazov sutra.", dDays1:"dan", dDays:"dana",
-  rateT:"Sviđa ti se Atlas putovanja?", rateP:"Oceni aplikaciju na Google Play-u. Tako je lakše pronalaze i drugi putnici.", rateYes:"Oceni", rateLater:"Kasnije", rateLink:"Oceni aplikaciju", supLink:"Podrška autoru: pogledaj reklamu", supLoading:"Učitavam reklamu…", supThanks:"Hvala na podršci! Ovo ti je {n}. put.", supThanks1:"Hvala na podršci!", supFail:"Reklama trenutno nije dostupna. Probaj malo kasnije.", supSkip:"Reklama je prekinuta pre kraja, pa se ne računa.", supTimes:" · hvala, {n}×",
+  rateT:"Sviđa ti se Atlas putovanja?", rateP:"Oceni aplikaciju na Google Play-u. Tako je lakše pronalaze i drugi putnici.", rateYes:"Oceni", rateLater:"Kasnije", rateLink:"Oceni aplikaciju", supLink:"Podrška autoru: pogledaj reklamu", supCardT:"Podrži Atlas putovanja", supCardP:"Aplikacija je besplatna. Ocena ili jedna kratka reklama mnogo pomažu.", supCardRate:"Oceni", supCardAd:"Pogledaj reklamu", supLoading:"Učitavam reklamu…", supThanks:"Hvala na podršci! Ovo ti je {n}. put.", supThanks1:"Hvala na podršci!", supFail:"Reklama trenutno nije dostupna. Probaj malo kasnije.", supSkip:"Reklama je prekinuta pre kraja, pa se ne računa.", supTimes:" · hvala, {n}×",
   jAddTitle:"Dodaj putovanje", jPickPh:"Izaberi državu", navMap:"Mapa", gStyleT:"Izgled globusa", gStyleSat:"Satelitski", gStyleFlat:"Klasični", demoT:"Demo prikaz", demoS:"primer podataka, ništa se ne čuva", demoExit:"Izađi", demoBtn:"Prikaži primer sa 30 država", demoHint:"Za upoznavanje aplikacije. Tvoji podaci ostaju netaknuti.", demoChip:"Pogledaj demo", jClose:"Zatvori", tideT:"Kada je najlepše", tideNow:"sada: idealno", tideNot:"sada: van sezone", navMe:"Ja", setTitle:"Podešavanja", setTheme:"Tema", setLang:"Jezik", thAutoS:"Kao telefon", thLightS:"Svetla", thDarkS:"Tamna", planTitle:"Plan puta", jEmpty2:"Prvo označi obiđene države, pa ovde upiši putovanja.", jGoList:"Označi obiđene države",
   cmpTitle:"Uporedi sa prijateljem", cmpText:"Pošalji prijatelju link ili QR kod. Kad ga otvori, vidi poređenje vaših mapa; njegov kod možeš i da nalepiš ovde.", cmpName:"Tvoje ime (neobavezno)", cmpNamePh:"npr. Marko",
   cmpMine:"Moj kod", cmpShare:"Podeli", cmpCopy:"Kopiraj", cmpCopied:"Kod je kopiran. Nalepi ga u poruku prijatelju.", cmpPaste:"Prijateljev kod", cmpPastePh:"Nalepi kod ili celu poruku", cmpGo:"Uporedi",
@@ -1217,7 +1229,7 @@ const T = {
   stTitle:"Statistics", stArea:"of the world's area", stPop:"of the world's population", stConts:"continents", stTrips:"trips", stCities:"cities", stFirst:"first trip", stTop:"most trips", stByYear:"Trips by year", stNoTrips:"Add trips to the Journal and the years will show up here.",
   yShare:"Share this year", yEyebrow:"MY YEAR OF TRAVEL", yCountries:"countries", yTrips:"trips", yCities:"cities", yNew:"new countries", yFile:"my-travel-year", yMore:"and {n} more",
   dTitle:"Daily challenge", dText:"The same questions for everyone today: flags, capitals and shapes.", dPlay:"Play", dDone:"Today: {s} points", dStreak:"Streak: {n}", dBest:"Longest streak: {n}", dTomorrow:"New challenge tomorrow.", dDays1:"day", dDays:"days",
-  rateT:"Enjoying Travel Atlas?", rateP:"Rate the app on Google Play. It helps other travellers find it.", rateYes:"Rate", rateLater:"Later", rateLink:"Rate the app", supLink:"Support the author: watch an ad", supLoading:"Loading the ad…", supThanks:"Thanks for your support! That's time number {n}.", supThanks1:"Thanks for your support!", supFail:"No ad is available right now. Try again a bit later.", supSkip:"The ad was closed before the end, so it doesn't count.", supTimes:" · thanks, {n}×",
+  rateT:"Enjoying Travel Atlas?", rateP:"Rate the app on Google Play. It helps other travellers find it.", rateYes:"Rate", rateLater:"Later", rateLink:"Rate the app", supLink:"Support the author: watch an ad", supCardT:"Support Travel Atlas", supCardP:"The app is free. A rating or one short ad helps a lot.", supCardRate:"Rate", supCardAd:"Watch an ad", supLoading:"Loading the ad…", supThanks:"Thanks for your support! That's time number {n}.", supThanks1:"Thanks for your support!", supFail:"No ad is available right now. Try again a bit later.", supSkip:"The ad was closed before the end, so it doesn't count.", supTimes:" · thanks, {n}×",
   jAddTitle:"Add a trip", jPickPh:"Choose a country", navMap:"Map", gStyleT:"Globe style", gStyleSat:"Satellite", gStyleFlat:"Classic", demoT:"Demo", demoS:"sample data, nothing is saved", demoExit:"Exit", demoBtn:"Show a sample with 30 countries", demoHint:"To get to know the app. Your own data stays untouched.", demoChip:"See a demo", jClose:"Close", tideT:"Best time to go", tideNow:"now: ideal", tideNot:"now: off season", navMe:"Me", setTitle:"Settings", setTheme:"Theme", setLang:"Language", thAutoS:"Like phone", thLightS:"Light", thDarkS:"Dark", planTitle:"Trip plan", jEmpty2:"First mark the countries you've visited, then add your trips here.", jGoList:"Mark visited countries",
   cmpTitle:"Compare with a friend", cmpText:"Send your friend a link or QR code. When they open it, they see your maps compared; you can also paste their code here.", cmpName:"Your name (optional)", cmpNamePh:"e.g. Mark",
   cmpMine:"My code", cmpShare:"Share", cmpCopy:"Copy", cmpCopied:"Code copied. Paste it in a message to your friend.", cmpPaste:"Friend's code", cmpPastePh:"Paste the code or the whole message", cmpGo:"Compare",
@@ -3868,6 +3880,15 @@ function supRefresh(){
   $("supportBtn").hidden = !window.__nativeReward;
   const n = supCountGet(); $("supCount").textContent = n ? t("supTimes").replace("{n}", n) : "";
 }
+// Istaknuta kartica na stranici Ja prati vidljivost dugmadi u podnožju (dostupna samo u Android aplikaciji).
+function supCardSync(){
+  const a = !$("supportBtn").hidden, r = !$("rateBtn").hidden;
+  $("supCardAd").hidden = !a; $("supCardRate").hidden = !r; $("supCard").hidden = !(a || r);
+}
+try{ const mo = new MutationObserver(supCardSync); for(const id of ["supportBtn","rateBtn"]) mo.observe($(id), {attributes:true, attributeFilter:["hidden"]}); }catch(e){}
+$("supCardAd").addEventListener("click", ()=>$("supportBtn").click());
+$("supCardRate").addEventListener("click", ()=>$("rateBtn").click());
+supCardSync();
 let supBusy = false;
 $("supportBtn").addEventListener("click", async ()=>{
   if(supBusy || !window.__nativeReward) return;
