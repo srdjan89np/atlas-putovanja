@@ -213,7 +213,14 @@ fs.mkdirSync(WWW, { recursive: true });
 fs.writeFileSync(path.join(WWW, "index.html"), html);
 fs.writeFileSync(path.join(WWW, "earth.jpg"), EARTH_JPG);
 fs.copyFileSync(need(nm("jsvectormap/dist/maps/world.js"), "mape sveta"), path.join(WWW, "world.js"));
-fs.copyFileSync(need(nm("d3/dist/d3.min.js"), "d3"), path.join(WWW, "d3.min.js"));
+// Globus koristi samo d3-geo (i d3-array koji mu treba): oko 60 KB umesto 276 KB celog d3. Ako ih nema, ide ceo d3.
+{
+  const geo = nm("d3-geo/dist/d3-geo.min.js"), arr = nm("d3-array/dist/d3-array.min.js");
+  if (fs.existsSync(geo) && fs.existsSync(arr)) {
+    fs.writeFileSync(path.join(WWW, "d3.min.js"), fs.readFileSync(arr, "utf8") + "\n" + fs.readFileSync(geo, "utf8"));
+    console.log("d3: samo d3-array + d3-geo");
+  } else fs.copyFileSync(need(nm("d3/dist/d3.min.js"), "d3"), path.join(WWW, "d3.min.js"));
+}
 fs.mkdirSync(path.join(WWW, "fonts"), { recursive: true });
 for (const f of ["manrope.woff", "jetbrainsmono.woff", "OFL-Manrope.txt", "OFL-JetBrainsMono.txt"]) fs.copyFileSync(path.join(ROOT, "fonts", f), path.join(WWW, "fonts", f));
 console.log(`www/ spreman: index.html ${(html.length / 1024).toFixed(0)} KB, AdMob baner: ${TESTING ? "probni (Google test)" : "pravi"}, nagrada: ${REAL_REWARD && !TESTING ? "prava" : TESTING ? "probna" : "isključena (nema rewardId)"}`);

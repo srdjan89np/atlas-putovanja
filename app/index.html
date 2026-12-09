@@ -2502,28 +2502,65 @@ function paintEarth(ctx, proj, q){
   const D = Math.max(8, Math.min(1600, Math.round(2*r*q)));
   const off = paintEarth.c || (paintEarth.c = document.createElement("canvas"));
   if(off.width!==D){ off.width = D; off.height = D; }
-  const oc = off.getContext("2d"), img = oc.createImageData(D, D), out = img.data;
-  const L = rot[0]*Math.PI/180, P = rot[1]*Math.PI/180, cp = Math.cos(P), sp = Math.sin(P);
+  const oc = off.getContext("2d");
+  let img = paintEarth.img; if(!img || img.width!==D) img = paintEarth.img = oc.createImageData(D, D);
+  const out = img.data;
+  const P = rot[1]*Math.PI/180, cp = Math.cos(P), sp = Math.sin(P);
   const W = EARTH.w, H = EARTH.h, T = EARTH.d, TAU = Math.PI*2;
-  // Bilinearno uzorkovanje teksture + meka ivica diska (bez stepenica i mutnih blokova).
   const half = D/2;
-  for(let j=0;j<D;j++){
-    const sy = 1 - (j+0.5)/D*2;
-    for(let i=0;i<D;i++){
-      const sx = (i+0.5)/D*2 - 1, rr = sx*sx + sy*sy; if(rr>1) continue;
-      const X = Math.sqrt(1-rr);
-      const lon = Math.atan2(sx, X*cp + sy*sp) - L, lat = Math.asin(sy*cp - X*sp);
-      let u = (lon/TAU + 0.5) % 1; if(u<0) u += 1;
-      const fx = u*W - 0.5, fy = Math.max(0, Math.min(H-1.001, (0.5 - lat/Math.PI)*H - 0.5));
-      let x0 = Math.floor(fx); const ax = fx - x0; if(x0<0) x0 += W; const x1 = x0+1 >= W ? 0 : x0+1;
-      const y0 = fy|0, ay = fy - y0, y1 = y0+1;
-      const a = (y0*W+x0)*4, b = (y0*W+x1)*4, c = (y1*W+x0)*4, d = (y1*W+x1)*4;
-      const w00 = (1-ax)*(1-ay), w10 = ax*(1-ay), w01 = (1-ax)*ay, w11 = ax*ay;
-      const sh = 0.62 + 0.38*X, o = (j*D+i)*4;
-      out[o]   = (T[a]*w00 + T[b]*w10 + T[c]*w01 + T[d]*w11)*sh;
-      out[o+1] = (T[a+1]*w00 + T[b+1]*w10 + T[c+1]*w01 + T[d+1]*w11)*sh;
-      out[o+2] = (T[a+2]*w00 + T[b+2]*w10 + T[c+2]*w01 + T[d+2]*w11)*sh;
-      out[o+3] = Math.min(255, (1 - Math.sqrt(rr))*half*255*1.2);
+  // Geometrija diska (geografska širina/dužina, senka, ivica) zavisi samo od veličine i nagiba globusa,
+  // pa se pri okretanju računa jednom i čuva; po kadru se pomera samo geografska dužina. Za velike slike
+  // (globus u mirovanju, slika za deljenje) računa se direktno, bez keša, da ne zauzima memoriju.
+  let lut = paintEarth.lut;
+  if(D <= 760 && !(lut && lut.D===D && lut.P===P && lut.T===T)){
+    const n0 = Math.ceil(Math.PI*half*half) + 4*D;
+    const o = new Int32Array(n0), u = new Float32Array(n0), row = new Int32Array(n0), ay = new Float32Array(n0), sh = new Float32Array(n0), al = new Uint8ClampedArray(n0);
+    let n = 0;
+    for(let j=0;j<D;j++){
+      const sy = 1 - (j+0.5)/D*2;
+      for(let i=0;i<D;i++){
+        const sx = (i+0.5)/D*2 - 1, rr = sx*sx + sy*sy; if(rr>1) continue;
+        const X = Math.sqrt(1-rr);
+        const lon = Math.atan2(sx, X*cp + sy*sp), lat = Math.asin(sy*cp - X*sp);
+        const fy = Math.max(0, Math.min(H-1.001, (0.5 - lat/Math.PI)*H - 0.5)), y0 = fy|0;
+        o[n] = (j*D+i)*4; u[n] = lon/TAU + 0.5; row[n] = y0*W; ay[n] = fy - y0; sh[n] = 0.62 + 0.38*X; al[n] = (1 - Math.sqrt(rr))*half*255*1.2; n++;
+      }
+    }
+    out.fill(0);
+    lut = paintEarth.lut = {D, P, T, n, o, u, row, ay, sh, al};
+  }
+  if(D <= 760){
+    const {n, o, u, row, ay, sh, al} = lut, shift = rot[0]/360;
+    for(let k=0;k<n;k++){
+      let v = u[k] - shift; v -= Math.floor(v);
+      const fx = v*W - 0.5; let x0 = Math.floor(fx); const ax = fx - x0; if(x0<0) x0 += W; const x1 = x0+1 >= W ? 0 : x0+1;
+      const r0 = row[k], a = (r0+x0)*4, b = (r0+x1)*4, c = (r0+W+x0)*4, d = (r0+W+x1)*4, yy = ay[k], s = sh[k];
+      const w00 = (1-ax)*(1-yy)*s, w10 = ax*(1-yy)*s, w01 = (1-ax)*yy*s, w11 = ax*yy*s, q4 = o[k];
+      out[q4]   = T[a]*w00 + T[b]*w10 + T[c]*w01 + T[d]*w11;
+      out[q4+1] = T[a+1]*w00 + T[b+1]*w10 + T[c+1]*w01 + T[d+1]*w11;
+      out[q4+2] = T[a+2]*w00 + T[b+2]*w10 + T[c+2]*w01 + T[d+2]*w11;
+      out[q4+3] = al[k];
+    }
+  } else {
+    const L = rot[0]*Math.PI/180;
+    out.fill(0);
+    for(let j=0;j<D;j++){
+      const sy = 1 - (j+0.5)/D*2;
+      for(let i=0;i<D;i++){
+        const sx = (i+0.5)/D*2 - 1, rr = sx*sx + sy*sy; if(rr>1) continue;
+        const X = Math.sqrt(1-rr);
+        const lon = Math.atan2(sx, X*cp + sy*sp) - L, lat = Math.asin(sy*cp - X*sp);
+        let uu = (lon/TAU + 0.5) % 1; if(uu<0) uu += 1;
+        const fx = uu*W - 0.5, fy = Math.max(0, Math.min(H-1.001, (0.5 - lat/Math.PI)*H - 0.5));
+        let x0 = Math.floor(fx); const ax = fx - x0; if(x0<0) x0 += W; const x1 = x0+1 >= W ? 0 : x0+1;
+        const y0 = fy|0, yy = fy - y0, y1 = y0+1;
+        const a = (y0*W+x0)*4, b = (y0*W+x1)*4, c = (y1*W+x0)*4, d = (y1*W+x1)*4;
+        const s = 0.62 + 0.38*X, w00 = (1-ax)*(1-yy)*s, w10 = ax*(1-yy)*s, w01 = (1-ax)*yy*s, w11 = ax*yy*s, q4 = (j*D+i)*4;
+        out[q4]   = T[a]*w00 + T[b]*w10 + T[c]*w01 + T[d]*w11;
+        out[q4+1] = T[a+1]*w00 + T[b+1]*w10 + T[c+1]*w01 + T[d+1]*w11;
+        out[q4+2] = T[a+2]*w00 + T[b+2]*w10 + T[c+2]*w01 + T[d+2]*w11;
+        out[q4+3] = Math.min(255, (1 - Math.sqrt(rr))*half*255*1.2);
+      }
     }
   }
   oc.putImageData(img, 0, 0);
@@ -2540,8 +2577,52 @@ function drawGlobe(){
   G.earthQ = null;
   clearTimeout(G.fullT); if(moving && globeStyle==="sat") G.fullT = setTimeout(()=>{ G.lastDraw = 0; drawGlobe(); }, 160);
 }
+// Brzo crtanje država na globusu uživo: tačke se jednom pretvore u 3D, pa se po kadru samo rotiraju i projektuju
+// (umesto d3 sečenja i preračunavanja za svaku tačku). fill: skrivene tačke se spuštaju na ivicu diska; ivice: prekid.
+function gXYZ(f){
+  if(!f._xyz){
+    const rings = [], R = Math.PI/180;
+    const add = poly => { for(const ring of poly){ const a = new Float64Array(ring.length*3); ring.forEach((p, i)=>{ const l = p[0]*R, ph = p[1]*R, c = Math.cos(ph); a[i*3] = c*Math.cos(l); a[i*3+1] = c*Math.sin(l); a[i*3+2] = Math.sin(ph); }); rings.push(a); } };
+    const g = f.geometry; if(g.type==="Polygon") add(g.coordinates); else if(g.type==="MultiPolygon") g.coordinates.forEach(add);
+    f._xyz = rings;
+  }
+  return f._xyz;
+}
+function gFastPath(proj){
+  const [tx, ty] = proj.translate(), r = proj.scale(), rot = proj.rotate(), R = Math.PI/180;
+  const cl = Math.cos(rot[0]*R), sl = Math.sin(rot[0]*R), cp = Math.cos(rot[1]*R), sp = Math.sin(rot[1]*R), cg = Math.cos((rot[2]||0)*R), sg = Math.sin((rot[2]||0)*R);
+  let buf = new Float64Array(2048);
+  return (ctx, f, fill) => {
+    for(const a of gXYZ(f)){
+      const n = a.length/3; if(buf.length < n*3) buf = new Float64Array(n*3);
+      let vis = 0;
+      for(let i=0, j=0; i<a.length; i+=3, j+=3){
+        const X = a[i], Y = a[i+1], Z = a[i+2], x1 = X*cl - Y*sl, y1 = Y*cl + X*sl, d = x1*cp - Z*sp, k0 = Z*cp + x1*sp;
+        let y = y1*cg - k0*sg, k = k0*cg + y1*sg;
+        if(d < 0){ if(fill){ const L = Math.hypot(y, k) || 1; y /= L; k /= L; } } else vis++;
+        buf[j] = tx + r*y; buf[j+1] = ty - r*k; buf[j+2] = d;
+      }
+      if(!vis) continue;
+      let pen = false;
+      for(let j=0; j<n*3; j+=3){
+        if(!fill && buf[j+2] < 0){ pen = false; continue; }
+        if(pen) ctx.lineTo(buf[j], buf[j+1]); else { ctx.moveTo(buf[j], buf[j+1]); pen = true; }
+      }
+      if(fill) ctx.closePath();
+    }
+  };
+}
+// Da li deo države može da bude na vidljivoj polulopti (centroid + najveća udaljenost tačke od njega, računa se jednom).
+function gMaybeVisible(f, center){
+  if(f._gr == null){
+    const c = d3.geoCentroid(f.geometry); let m = 0;
+    const walk = a => { if(typeof a[0] === "number"){ const d = d3.geoDistance(c, a); if(d > m) m = d; } else for(const x of a) walk(x); };
+    walk(f.geometry.coordinates); f._gc = c; f._gr = isFinite(c[0]) && isFinite(c[1]) && isFinite(m) ? m : 9;
+  }
+  return d3.geoDistance(center, f._gc) < Math.PI/2 + f._gr + 0.02;
+}
 function paintGlobe(ctx, proj, path, W, H, hs, sel, k){     // k: uvećanje tačaka i linija (slika za deljenje)
-  const col = G.col, rot = proj.rotate();
+  const col = G.col, rot = proj.rotate(), vc = [-rot[0], -rot[1]], fp = ctx===G.ctx ? gFastPath(proj) : null;
   ctx.clearRect(0,0,W,H);
   const [cx, cy] = proj.translate(), r = proj.scale();
   const g = ctx.createRadialGradient(cx - r*0.35, cy - r*0.35, r*0.1, cx, cy, r);
@@ -2561,25 +2642,39 @@ function paintGlobe(ctx, proj, path, W, H, hs, sel, k){     // k: uvećanje tač
     const lc = L.getContext("2d"); lc.setTransform(1,0,0,1,0,0); lc.clearRect(0,0,L.width,L.height);
     lc.setTransform(ctx.getTransform()); lc.lineJoin = "round";
     const lpath = d3.geoPath(proj, lc), gap = Math.max(1, 0.55*r/(G.R0||r))*k;
-    for(const pass of [0,1]) for(const f of G.features){
-      if(!(f.code && ((marks[f.code] && !onlyHs) || (hs && hs.has(f.code))))) continue;
-      if(!!(hs && !hs.has(f.code)) !== !!pass) continue;
-      lc.globalAlpha = pass ? .4 : 1; lc.beginPath(); lpath(f.geometry);
-      lc.fillStyle = lc.strokeStyle = gFill(f.code, hs); lc.fill(); lc.lineWidth = f.code==="RS" ? gap*3.2 : gap; lc.stroke();
+    // Države iste boje crtaju se jednom putanjom (jedno popunjavanje i jedna ivica po boji umesto po državi).
+    for(const pass of [0,1]){
+      const groups = new Map();
+      for(const f of G.features){
+        if(!(f.code && ((marks[f.code] && !onlyHs) || (hs && hs.has(f.code))))) continue;
+        if(!!(hs && !hs.has(f.code)) !== !!pass) continue;
+        if(!gMaybeVisible(f, vc)) continue;
+        const key = (f.code==="RS" ? "RS|" : "") + gFill(f.code, hs);
+        (groups.get(key) || groups.set(key, []).get(key)).push(f);
+      }
+      lc.globalAlpha = pass ? .4 : 1;
+      for(const [key, fs] of groups){
+        lc.beginPath(); for(const f of fs){ if(fp) fp(lc, f, true); else lpath(f.geometry); }
+        lc.fillStyle = lc.strokeStyle = key.startsWith("RS|") ? key.slice(3) : key; lc.fill();
+        lc.lineWidth = key.startsWith("RS|") ? gap*3.2 : gap; lc.stroke();
+      }
     }
     ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha = .64; ctx.drawImage(L, 0, 0); ctx.restore();
-    ctx.globalAlpha = .38; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = .5*k;
+    // Granice jednom putanjom i jednim potezom.
+    ctx.globalAlpha = .5; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = .5*k; ctx.beginPath();
     for(const f of G.features){
       // Srbija (sa Kosovom) bez sopstvene ivice: spoljnu granicu crtaju susedi, pa nema linije prema Kosovu
-      if(f.code==="RS") continue;
-      ctx.beginPath(); path(f.geometry); ctx.stroke();
+      if(f.code==="RS" || !gMaybeVisible(f, vc)) continue;
+      if(fp) fp(ctx, f, false); else path(f.geometry);
     }
+    ctx.stroke();
     ctx.globalAlpha = 1;
   } else {
   ctx.beginPath(); path({type:"Sphere"}); ctx.fillStyle = g; ctx.fill();
   ctx.beginPath(); path(G.grat); ctx.strokeStyle = col.surface; ctx.globalAlpha = .18; ctx.lineWidth = .6*k; ctx.stroke(); ctx.globalAlpha = 1;
   for(const f of G.features){
-    ctx.beginPath(); path(f.geometry);
+    if(!gMaybeVisible(f, vc)) continue;
+    ctx.beginPath(); if(fp) fp(ctx, f, true); else path(f.geometry);
     ctx.globalAlpha = !f.code ? .6 : (hs && !hs.has(f.code) ? .35 : 1);
     ctx.fillStyle = f.code ? gFill(f.code, hs) : col.land; ctx.fill();
     ctx.strokeStyle = col.ocean; ctx.lineWidth = .7*k; ctx.stroke(); ctx.globalAlpha = 1;
@@ -2877,6 +2972,8 @@ function buildMap(data){
   if(view==="globe") setView("globe", true);
   if(ui.tab==="plan") renderPlan();
   if(ui.page==="quiz" && !quiz.mode) renderQuiz();
+  // Susedstva (za predloge u Planu) računaju se unapred kad je telefon besposlen, da prvo otvaranje Plana ne kasni.
+  (window.requestIdleCallback || (f=>setTimeout(f, 1500)))(()=>{ try{ computeAdj(); }catch(e){} }, {timeout: 5000});
 }
 
 (function loadMap(){
