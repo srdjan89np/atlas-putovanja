@@ -247,6 +247,9 @@ label.savebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 .yblock{margin-bottom:16px}
 .yhead{display:flex;align-items:baseline;gap:10px;padding:0 2px 6px}
+/* Delovi van ekrana se ne iscrtavaju dok se do njih ne skroluje (brže otvaranje Dnevnika, Ja i liste država). */
+.yblock, #page-ach section.ach{content-visibility:auto;contain-intrinsic-size:auto 480px}
+#list > li{content-visibility:auto;contain-intrinsic-size:auto 58px}
 .yhead b{font-family:var(--f-display);font-size:22px;font-variant-numeric:tabular-nums}
 .yhead span{font-size:12.5px;color:var(--muted)}
 .tl{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -2613,9 +2616,18 @@ function drawGlobe(){
   const now = performance.now(), moving = now - (G.lastDraw||0) < 120; G.lastDraw = now;
   // Ceo ekran u punoj oštrini kad miruje; pri samookretanju 1 piksel po CSS pikselu, pri prevlačenju malo manje.
   G.earthQ = moving ? (G.drag ? 0.75 : 1) : null;
-  paintGlobe(G.ctx, G.proj, G.path, G.W, G.H, G.hs, picked, 1);
+  const cv = G.ctx.canvas, dpr = cv.width / G.W, md = Math.min(dpr, G.drag ? 1.15 : 1.3);
+  if(moving && md < dpr - 0.05){
+    // U pokretu se ceo globus crta u manjoj rezoluciji pa se razvuče na ekran (oko upola manje piksela);
+    // čim stane, ponovo se iscrta u punoj oštrini.
+    const S = G.low || (G.low = document.createElement("canvas")), w = Math.round(G.W*md), h = Math.round(G.H*md);
+    if(S.width!==w || S.height!==h){ S.width = w; S.height = h; }
+    const sc = G.lowCtx || (G.lowCtx = S.getContext("2d")); sc.setTransform(md,0,0,md,0,0);
+    paintGlobe(sc, G.proj, G.path, G.W, G.H, G.hs, picked, 1);
+    const c = G.ctx; c.save(); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; c.drawImage(S, 0, 0, cv.width, cv.height); c.restore();
+  } else paintGlobe(G.ctx, G.proj, G.path, G.W, G.H, G.hs, picked, 1);
   G.earthQ = null;
-  clearTimeout(G.fullT); if(moving && globeStyle==="sat") G.fullT = setTimeout(()=>{ G.lastDraw = 0; drawGlobe(); }, 160);
+  clearTimeout(G.fullT); if(moving) G.fullT = setTimeout(()=>{ G.lastDraw = 0; drawGlobe(); }, 160);
 }
 // Brzo crtanje država na globusu uživo: tačke se jednom pretvore u 3D, pa se po kadru samo rotiraju i projektuju
 // (umesto d3 sečenja i preračunavanja za svaku tačku). fill: skrivene tačke se spuštaju na ivicu diska; ivice: prekid.
@@ -2662,7 +2674,7 @@ function gMaybeVisible(f, center){
   return d3.geoDistance(center, f._gc) < Math.PI/2 + f._gr + 0.02;
 }
 function paintGlobe(ctx, proj, path, W, H, hs, sel, k){     // k: uvećanje tačaka i linija (slika za deljenje)
-  const col = G.col, rot = proj.rotate(), vc = [-rot[0], -rot[1]], fp = ctx===G.ctx ? gFastPath(proj) : null;
+  const col = G.col, rot = proj.rotate(), vc = [-rot[0], -rot[1]], live = ctx===G.ctx || ctx===G.lowCtx, fp = live ? gFastPath(proj) : null;
   ctx.clearRect(0,0,W,H);
   const [cx, cy] = proj.translate(), r = proj.scale();
   const g = ctx.createRadialGradient(cx - r*0.35, cy - r*0.35, r*0.1, cx, cy, r);
@@ -2674,10 +2686,11 @@ function paintGlobe(ctx, proj, path, W, H, hs, sel, k){     // k: uvećanje tač
     const glow = ctx.createRadialGradient(cx, cy, r*0.96, cx, cy, r*1.1);
     glow.addColorStop(0, "rgba(150,205,255,.55)"); glow.addColorStop(1, "rgba(150,205,255,0)");
     ctx.beginPath(); ctx.arc(cx, cy, r*1.1, 0, 2*Math.PI); ctx.fillStyle = glow; ctx.fill();
-    paintEarth(ctx, proj, (G && G.earthQ && ctx===G.ctx) ? G.earthQ : Math.min(2.5, t));
+    paintEarth(ctx, proj, (G && G.earthQ && live) ? G.earthQ : Math.min(2.5, t));
     // Obojene države se crtaju u poseban sloj (puna boja + ivica iste boje koja popunjava praznine između
     // poligona, npr. Srbija–Kosovo), pa se sloj prelije preko satelitske slike odjednom.
-    const cv = ctx.canvas, L = paintGlobe.layer || (paintGlobe.layer = document.createElement("canvas"));
+    const cv = ctx.canvas, lk = cv===(G && G.low) ? "low" : "main", LS = paintGlobe.layers || (paintGlobe.layers = {});
+    const L = LS[lk] || (LS[lk] = document.createElement("canvas"));
     if(L.width!==cv.width || L.height!==cv.height){ L.width = cv.width; L.height = cv.height; }
     const lc = L.getContext("2d"); lc.setTransform(1,0,0,1,0,0); lc.clearRect(0,0,L.width,L.height);
     lc.setTransform(ctx.getTransform()); lc.lineJoin = "round";
