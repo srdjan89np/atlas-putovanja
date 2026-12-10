@@ -247,6 +247,19 @@ label.savebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 .yblock{margin-bottom:16px}
 .yhead{display:flex;align-items:baseline;gap:10px;padding:0 2px 6px}
+.nextc,.goalc{margin:4px 0 18px;padding:16px;border-radius:22px;background:linear-gradient(135deg,var(--pop-halo,rgb(80 200 230 / .14)),transparent 70%),var(--surface,#fff);border:1.5px solid var(--pop,#22b8cf);box-shadow:0 10px 28px rgb(10 20 48 / .12)}
+.nextc h3,.goalc h3{margin:0 0 6px;font-size:16px}.nextc p,.goalc p{margin:0 0 12px;font-size:14px;color:var(--muted);line-height:1.4}
+.nx-top{display:flex;align-items:center;gap:14px}.nx-flag{font-size:44px;line-height:1}.nx-txt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.nx-txt small{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}.nx-txt b{font-size:20px}.nx-txt span{font-size:13px;color:var(--muted)}
+.nx-cd{display:flex;flex-direction:column;align-items:center;min-width:72px;padding:8px 10px;border-radius:16px;background:var(--pop,#22b8cf);color:var(--pop-ink,#06222a)}
+.nx-cd b{font-size:30px;line-height:1;font-family:var(--f-display)}.nx-cd small{font-size:12px;font-weight:700}.nx-cd.word{max-width:110px}.nx-cd.word b{font-size:15px;line-height:1.2;text-align:center}
+.nxrow{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}.nxl{display:flex;flex-direction:column;gap:6px;margin:8px 0;font-size:13px;font-weight:600;color:var(--muted)}.nxl .cmpin{width:100%;box-sizing:border-box}
+.stat.nextchip{cursor:pointer;font:inherit;font-weight:700;color:inherit;font-size:14px}
+.gl-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.gl-num{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px}.gl-num b{font-size:34px;font-family:var(--f-display);line-height:1}.gl-num small{font-size:14px;color:var(--muted);font-weight:600}
+.gl-bar{height:12px;border-radius:99px;background:rgb(128 140 170 / .22);overflow:hidden}.gl-bar i{display:block;height:100%;border-radius:99px;background:var(--pop,#22b8cf);transition:width .6s}
+.gl-note{margin:10px 0 0!important;font-size:13px!important}.goalc.done{border-color:#f5b83d}.goalc.done .gl-bar i{background:linear-gradient(90deg,var(--pop,#22b8cf),#f5b83d)}
+.gl-step{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px 0}.gl-step b{display:flex;flex-direction:column;align-items:center;font-size:36px;font-family:var(--f-display);min-width:130px}.gl-step b small{font-size:13px;font-family:var(--f-body,inherit);color:var(--muted);font-weight:600}
+.gl-b{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--pop,#22b8cf);background:transparent;color:inherit;font-size:24px;font-weight:700;cursor:pointer}
 /* Delovi van ekrana se ne iscrtavaju dok se do njih ne skroluje (brže otvaranje Dnevnika, Ja i liste država). */
 .yblock, #page-ach section.ach{content-visibility:auto;contain-intrinsic-size:auto 480px}
 #list > li{content-visibility:auto;contain-intrinsic-size:auto 58px}
@@ -931,6 +944,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     <div class="stats">
       <div class="stat been"><b><span id="sBeen">0</span><small class="of195"> / 195</small></b><span><span data-i18n="visited">obiđeno</span> · <span id="sPct">0%</span> <span data-i18n="ofWorld">država sveta</span></span></div>
       <div class="stat want"><b id="sWant">0</b><span data-i18n="onWish">na listi želja</span></div>
+      <button type="button" class="stat nextchip" id="sNext" data-page="plan" hidden></button>
     </div>
   </header>
 
@@ -1171,7 +1185,7 @@ const T = {
   stTitle:"Statistika", stArea:"površine sveta", stPop:"stanovništva sveta", stConts:"kontinenata", stTrips:"putovanja", stCities:"gradova", stFirst:"prvo putovanje", stTop:"najviše putovanja", stByYear:"Putovanja po godinama", stNoTrips:"Upiši putovanja u Dnevnik i ovde će se pojaviti godine.",
   yShare:"Podeli godinu", yEyebrow:"MOJA GODINA PUTOVANJA", yCountries:"država", yTrips:"putovanja", yCities:"gradova", yNew:"novih država", yFile:"moja-godina", yMore:"i još {n}",
   dTitle:"Dnevni izazov", dText:"Ista pitanja za sve danas: zastave, glavni gradovi i oblici.", dPlay:"Igraj", dDone:"Danas: {s} poena", dStreak:"Niz: {n}", dBest:"Najduži niz: {n}", dTomorrow:"Novi izazov sutra.", dDays1:"dan", dDays:"dana",
-  rateT:"Sviđa ti se Atlas putovanja?", rateP:"Oceni aplikaciju na Google Play-u. Tako je lakše pronalaze i drugi putnici.", rateYes:"Oceni", rateLater:"Kasnije", rateLink:"Oceni aplikaciju", updT:"Nova verzija je izašla", updP:"Ažuriraj Atlas putovanja da dobiješ najnovije ispravke i poboljšanja.", updLater:"Kasnije", updYes:"Ažuriraj", supLink:"Podrška autoru: pogledaj reklamu", supCardT:"Podrži Atlas putovanja", supCardP:"Aplikacija je besplatna. Ocena ili jedna kratka reklama mnogo pomažu.", supCardRate:"Oceni", supCardAd:"Pogledaj reklamu", supLoading:"Učitavam reklamu…", supThanks:"Hvala na podršci! Ovo ti je {n}. put.", supThanks1:"Hvala na podršci!", supFail:"Reklama trenutno nije dostupna. Probaj malo kasnije.", supSkip:"Reklama je prekinuta pre kraja, pa se ne računa.", supTimes:" · hvala, {n}×",
+  rateT:"Sviđa ti se Atlas putovanja?", rateP:"Oceni aplikaciju na Google Play-u. Tako je lakše pronalaze i drugi putnici.", rateYes:"Oceni", rateLater:"Kasnije", rateLink:"Oceni aplikaciju", nxT:"Sledeće putovanje", nxEmptyP:"Upiši gde ideš i kada, pa prati odbrojavanje do polaska.", nxAdd:"Dodaj sledeće putovanje", nxCountry:"Država", nxDate:"Datum polaska", nxSave:"Sačuvaj", nxCancel:"Otkaži", nxEdit:"Izmeni", nxDel:"Ukloni", nxTomorrow:"Sutra!", nxToday:"Danas! Srećan put", nxHow:"Kako je bilo?", nxLog:"Upiši u dnevnik", nxWish:"Lista želja", nxAll:"Sve države", nxChip:"{c} za {n} {d}", nxChipTom:"{c} sutra", nxChipToday:"{c} danas", nxNeed:"Izaberi državu i datum.", nxRemT:"Sutra putuješ!", nxRemB:"{f} {c}: spakuj kofer, srećan put!", nxRemT0:"Danas putuješ", nxRemB0:"{f} {c}: srećan put!", glT:"Godišnji cilj", glAsk:"Koliko novih država želiš da obiđeš u {y}?", glSet:"Postavi cilj", glOf:"Cilj za {y}", glDone:"Cilj ostvaren! 🎉", glDoneToast:"Bravo, godišnji cilj je ostvaren! 🎉", glLeft:"Još {n} do cilja", glNote:"računaju se države čije je prvo putovanje u dnevniku iz {y}.",  updT:"Nova verzija je izašla", updP:"Ažuriraj Atlas putovanja da dobiješ najnovije ispravke i poboljšanja.", updLater:"Kasnije", updYes:"Ažuriraj", supLink:"Podrška autoru: pogledaj reklamu", supCardT:"Podrži Atlas putovanja", supCardP:"Aplikacija je besplatna. Ocena ili jedna kratka reklama mnogo pomažu.", supCardRate:"Oceni", supCardAd:"Pogledaj reklamu", supLoading:"Učitavam reklamu…", supThanks:"Hvala na podršci! Ovo ti je {n}. put.", supThanks1:"Hvala na podršci!", supFail:"Reklama trenutno nije dostupna. Probaj malo kasnije.", supSkip:"Reklama je prekinuta pre kraja, pa se ne računa.", supTimes:" · hvala, {n}×",
   jAddTitle:"Dodaj putovanje", jPickPh:"Izaberi državu", navMap:"Mapa", gStyleT:"Izgled globusa", gStyleSat:"Satelitski", gStyleFlat:"Klasični", demoT:"Demo prikaz", demoS:"primer podataka, ništa se ne čuva", demoExit:"Izađi", demoBtn:"Prikaži primer sa 30 država", demoHint:"Za upoznavanje aplikacije. Tvoji podaci ostaju netaknuti.", demoChip:"Pogledaj demo", jClose:"Zatvori", tideT:"Kada je najlepše", tideNow:"sada: idealno", tideNot:"sada: van sezone", navMe:"Ja", setTitle:"Podešavanja", setTheme:"Tema", setLang:"Jezik", thAutoS:"Kao telefon", thLightS:"Svetla", thDarkS:"Tamna", planTitle:"Plan puta", jEmpty2:"Prvo označi obiđene države, pa ovde upiši putovanja.", jGoList:"Označi obiđene države",
   cmpTitle:"Uporedi sa prijateljem", cmpText:"Pošalji prijatelju link ili QR kod. Kad ga otvori, vidi poređenje vaših mapa; njegov kod možeš i da nalepiš ovde.", cmpName:"Tvoje ime (neobavezno)", cmpNamePh:"npr. Marko",
   cmpMine:"Moj kod", cmpShare:"Podeli", cmpCopy:"Kopiraj", cmpCopied:"Kod je kopiran. Nalepi ga u poruku prijatelju.", cmpPaste:"Prijateljev kod", cmpPastePh:"Nalepi kod ili celu poruku", cmpGo:"Uporedi",
@@ -1233,7 +1247,7 @@ const T = {
   stTitle:"Statistics", stArea:"of the world's area", stPop:"of the world's population", stConts:"continents", stTrips:"trips", stCities:"cities", stFirst:"first trip", stTop:"most trips", stByYear:"Trips by year", stNoTrips:"Add trips to the Journal and the years will show up here.",
   yShare:"Share this year", yEyebrow:"MY YEAR OF TRAVEL", yCountries:"countries", yTrips:"trips", yCities:"cities", yNew:"new countries", yFile:"my-travel-year", yMore:"and {n} more",
   dTitle:"Daily challenge", dText:"The same questions for everyone today: flags, capitals and shapes.", dPlay:"Play", dDone:"Today: {s} points", dStreak:"Streak: {n}", dBest:"Longest streak: {n}", dTomorrow:"New challenge tomorrow.", dDays1:"day", dDays:"days",
-  rateT:"Enjoying Travel Atlas?", rateP:"Rate the app on Google Play. It helps other travellers find it.", rateYes:"Rate", rateLater:"Later", rateLink:"Rate the app", updT:"A new version is out", updP:"Update Travel Atlas to get the latest fixes and improvements.", updLater:"Later", updYes:"Update", supLink:"Support the author: watch an ad", supCardT:"Support Travel Atlas", supCardP:"The app is free. A rating or one short ad helps a lot.", supCardRate:"Rate", supCardAd:"Watch an ad", supLoading:"Loading the ad…", supThanks:"Thanks for your support! That's time number {n}.", supThanks1:"Thanks for your support!", supFail:"No ad is available right now. Try again a bit later.", supSkip:"The ad was closed before the end, so it doesn't count.", supTimes:" · thanks, {n}×",
+  rateT:"Enjoying Travel Atlas?", rateP:"Rate the app on Google Play. It helps other travellers find it.", rateYes:"Rate", rateLater:"Later", rateLink:"Rate the app", nxT:"Next trip", nxEmptyP:"Add where you are going and when, and follow the countdown.", nxAdd:"Add your next trip", nxCountry:"Country", nxDate:"Departure date", nxSave:"Save", nxCancel:"Cancel", nxEdit:"Edit", nxDel:"Remove", nxTomorrow:"Tomorrow!", nxToday:"Today! Have a great trip", nxHow:"How was it?", nxLog:"Add to journal", nxWish:"Wish list", nxAll:"All countries", nxChip:"{c} in {n} {d}", nxChipTom:"{c} tomorrow", nxChipToday:"{c} today", nxNeed:"Pick a country and a date.", nxRemT:"You travel tomorrow!", nxRemB:"{f} {c}: time to pack. Have a great trip!", nxRemT0:"Travel day", nxRemB0:"{f} {c}: have a great trip!", glT:"Yearly goal", glAsk:"How many new countries do you want to visit in {y}?", glSet:"Set goal", glOf:"Goal for {y}", glDone:"Goal reached! 🎉", glDoneToast:"Well done, you reached your yearly goal! 🎉", glLeft:"{n} to go", glNote:"counts countries whose first trip in your journal is from {y}.",  updT:"A new version is out", updP:"Update Travel Atlas to get the latest fixes and improvements.", updLater:"Later", updYes:"Update", supLink:"Support the author: watch an ad", supCardT:"Support Travel Atlas", supCardP:"The app is free. A rating or one short ad helps a lot.", supCardRate:"Rate", supCardAd:"Watch an ad", supLoading:"Loading the ad…", supThanks:"Thanks for your support! That's time number {n}.", supThanks1:"Thanks for your support!", supFail:"No ad is available right now. Try again a bit later.", supSkip:"The ad was closed before the end, so it doesn't count.", supTimes:" · thanks, {n}×",
   jAddTitle:"Add a trip", jPickPh:"Choose a country", navMap:"Map", gStyleT:"Globe style", gStyleSat:"Satellite", gStyleFlat:"Classic", demoT:"Demo", demoS:"sample data, nothing is saved", demoExit:"Exit", demoBtn:"Show a sample with 30 countries", demoHint:"To get to know the app. Your own data stays untouched.", demoChip:"See a demo", jClose:"Close", tideT:"Best time to go", tideNow:"now: ideal", tideNot:"now: off season", navMe:"Me", setTitle:"Settings", setTheme:"Theme", setLang:"Language", thAutoS:"Like phone", thLightS:"Light", thDarkS:"Dark", planTitle:"Trip plan", jEmpty2:"First mark the countries you've visited, then add your trips here.", jGoList:"Mark visited countries",
   cmpTitle:"Compare with a friend", cmpText:"Send your friend a link or QR code. When they open it, they see your maps compared; you can also paste their code here.", cmpName:"Your name (optional)", cmpNamePh:"e.g. Mark",
   cmpMine:"My code", cmpShare:"Share", cmpCopy:"Copy", cmpCopied:"Code copied. Paste it in a message to your friend.", cmpPaste:"Friend's code", cmpPastePh:"Paste the code or the whole message", cmpGo:"Compare",
@@ -1763,7 +1777,7 @@ function renderPlan(){
   const wish = COUNTRIES.filter(c=>isWant(c.code)).sort((a,b)=>(prio[b.code]||0)-(prio[a.code]||0));
   const mon = new Date().getMonth()+1;
   const monName = new Intl.DateTimeFormat(lang==="en" ? "en-GB" : "sr-Latn", {month:"long"}).format(new Date(2024, mon-1, 15));
-  let html = `<h1 class="ptitle">${t("planTitle")}</h1><h2 class="sech">${t("mTitle")} <span class="mname">· ${esc(monName)}</span></h2>`;
+  let html = `<h1 class="ptitle">${t("planTitle")}</h1>${nextCardHTML()}<h2 class="sech">${t("mTitle")} <span class="mname">· ${esc(monName)}</span></h2>`;
   const now = wish.filter(c=>bestIn(c.code, mon));
   html += `<p class="secp">${now.length ? t("mText") : t("mNone")}</p>`;
   if(now.length) html += `<ul class="list plist">` + now.map(c=>`<li class="prow">
@@ -2258,7 +2272,7 @@ function renderStatsPage(){
   const tiles = [[pctTxt(been.length)+"%", t("ofWorld")], [pct(a/A), t("stArea")], [pct(p/P), t("stPop")], [new Set(been.map(c=>c.cont)).size + "/6", t("stConts")], [nf.format(trips.length), t("stTrips")],
     [nf.format(vc.length), t("stCities")], [nf.format(vc.filter(x=>x.cap).length), t("stCaps")], [ys[0] || "–", t("stFirst")]];
   const shown = ys.slice().reverse(), mx = Math.max(1, ...shown.map(y=>perY[y]));
-  box.innerHTML = `<h2><span>${t("stTitle")}</span></h2><div class="stgrid">${tiles.map(([n,l])=>`<div class="st"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+  box.innerHTML = goalCardHTML() + `<h2><span>${t("stTitle")}</span></h2><div class="stgrid">${tiles.map(([n,l])=>`<div class="st"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
     <div class="yrs"><h3>${t("stByYear")}</h3>${shown.length ? shown.map(y=>`<div class="yr2"><b>${esc(y)}</b><span class="yb"><i style="width:${perY[y]/mx*100}%"></i></span><em>${perY[y]}</em></div>`).join("") : `<small class="secp" style="margin:0">${t("stNoTrips")}</small>`}</div>
     <div class="yrs"><h3>${t("stCityList")}${vc.length ? ` (${vc.length})` : ""}</h3>${vc.length ? `<div class="cities">${vc.slice().sort((x,y)=>(y.cap-x.cap) || x.name.localeCompare(y.name, lang==="en" ? "en" : "sr")).map(x=>`<span class="${x.cap ? "cap" : ""}" title="${esc(BY_CODE[x.code].name)}">${BY_CODE[x.code].flag} ${esc(x.name)}</span>`).join("")}</div>` : `<small class="secp" style="margin:0">${t("stCityNone")}</small>`}</div>`;
 }
@@ -3128,7 +3142,7 @@ function exitDemo(){
   if(demoPending){ const snap = demoPending; demoPending = null; if(snap.exists){ const d = snap.data(); marks={...(d.marks||{})}; setNotes(d.notes); prio=normPrio(d.prio); lsSet(); } }
   render(); setPage("home");
 }
-function render(){ renderStats(); renderAch(); renderChips(); renderList(); renderMap(); renderTab(); }
+function render(){ renderStats(); renderAch(); renderChips(); renderList(); renderMap(); renderTab(); try{ nextChipSync(); goalCheck(); }catch(e){} }
 
 /* ---------- Android: podsetnik za kviz, automatska kopija, ocena ---------- */
 // Podsetnik: 7 dana unapred u izabrano vreme; danas se preskače ako je izazov već odigran.
@@ -3170,7 +3184,7 @@ function autoBackup(){
   if(DEMO || !window.__nativeKV) return;
   clearTimeout(autoBkT);
   autoBkT = setTimeout(()=>{
-    const data = {app:"atlas-putovanja", version:3, exported:new Date().toISOString(), marks:{...marks}, notes:cleanNotes(), prio:{...prio}, quiz:quizData()};
+    const data = {app:"atlas-putovanja", version:3, exported:new Date().toISOString(), marks:{...marks}, notes:cleanNotes(), prio:{...prio}, quiz:quizData(), extra:extraGet()};
     window.__nativeKV.set("atlas-backup", JSON.stringify(data)).catch(()=>{});
   }, 1200);
 }
@@ -3181,6 +3195,7 @@ async function autoRestore(){
   const d = cleanBackup(raw);
   if(!d || (!Object.keys(d.marks).length && !Object.keys(d.notes).length)) return;
   marks = d.marks; setNotes(d.notes); prio = d.prio; mergeQuiz(d.quiz);
+  if(d.extra && Object.keys(d.extra).length){ try{ localStorage.setItem(XKEY, JSON.stringify(d.extra)); }catch(e){} }
   lsSet(); render(); toast(t("autoRestored"));
   try{ localStorage.setItem("atlas-onboarded", "1"); }catch(e){}
   if(!$("onb").hidden) closeOnb();
@@ -3775,6 +3790,116 @@ async function wishSet(on){
 }
 $("wishSeg").addEventListener("click", e=>{ const b = e.target.closest("[data-wish]"); if(b) wishSet(b.dataset.wish==="on"); });
 window.addEventListener("nativeready", ()=>{ wishUI(); scheduleWish(); });
+/* ---------- sledeće putovanje (odbrojavanje) i godišnji cilj ---------- */
+const XKEY = "atlas-putovanja-v1-extra", NX_IDS = [7301, 7302];
+let nxEdit = false, glEdit = false, glN = 5;
+function ymd(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function normExtra(x){
+  const o = {};
+  if(x && typeof x==="object"){
+    const n = x.next; if(n && BY_CODE[n.code] && /^\d{4}-\d\d-\d\d$/.test(n.date||"")) o.next = {code:n.code, date:n.date};
+    const g = x.goal; if(g && /^\d{4}$/.test(String(g.y)) && +g.n>=1 && +g.n<=60) o.goal = {y:String(g.y), n:Math.round(+g.n), done:!!g.done};
+  }
+  return o;
+}
+function extraGet(){
+  if(DEMO){ const w = COUNTRIES.find(c=>isWant(c.code) && !isBeen(c.code)), d = new Date(); d.setDate(d.getDate()+23);
+    return {next: w ? {code:w.code, date:ymd(d)} : undefined, goal:{y:String(new Date().getFullYear()), n:8, done:true}}; }
+  try{ return normExtra(JSON.parse(localStorage.getItem(XKEY) || "{}")); }catch(e){ return {}; }
+}
+function extraSet(x){ if(DEMO){ toast(t("demoS")); return; } try{ localStorage.setItem(XKEY, JSON.stringify(normExtra(x))); }catch(e){} autoBackup(); }
+function daysTo(date){ const [y,m,d] = date.split("-").map(Number), a = new Date(y, m-1, d), n = new Date(); n.setHours(0,0,0,0); return Math.round((a - n)/864e5); }
+const dayWord = n => lang==="en" ? (n===1 ? "day" : "days") : srPl(n, "dan", "dana", "dana");
+function nxDateTxt(date){ const [y,m,d] = date.split("-").map(Number); return new Intl.DateTimeFormat(lang==="en" ? "en-GB" : "sr-Latn", {weekday:"short", day:"numeric", month:"short", year:"numeric"}).format(new Date(y, m-1, d)); }
+function nextCardHTML(){
+  const x = extraGet(), n = x.next;
+  if(nxEdit){
+    const wish = COUNTRIES.filter(c=>isWant(c.code) && !isBeen(c.code)).sort((a,b)=>(prio[b.code]||0)-(prio[a.code]||0)), rest = COUNTRIES.filter(c=>!wish.includes(c)).sort((a,b)=>a.name.localeCompare(b.name, lang));
+    const opt = c => `<option value="${c.code}" ${n && n.code===c.code ? "selected" : ""}>${c.flag} ${esc(c.name)}</option>`;
+    const tm = new Date(); tm.setDate(tm.getDate()+1);
+    return `<section class="nextc edit"><h3>${t("nxT")}</h3>
+      <label class="nxl"><span>${t("nxCountry")}</span><select id="nxCode" class="cmpin">${wish.length ? `<optgroup label="${t("nxWish")}">${wish.map(opt).join("")}</optgroup>` : ""}<optgroup label="${t("nxAll")}">${rest.map(opt).join("")}</optgroup></select></label>
+      <label class="nxl"><span>${t("nxDate")}</span><input type="date" id="nxDate" class="cmpin" min="${ymd(new Date())}" value="${n ? n.date : ymd(tm)}"></label>
+      <div class="nxrow"><button type="button" class="onb-back" data-nx="cancel">${t("nxCancel")}</button><button type="button" class="onb-next" data-nx="save">${t("nxSave")}</button></div></section>`;
+  }
+  if(!n) return `<section class="nextc empty"><h3>${t("nxT")}</h3><p>${t("nxEmptyP")}</p><button type="button" class="savebtn primary" data-nx="edit">+ ${t("nxAdd")}</button></section>`;
+  const c = BY_CODE[n.code], d = daysTo(n.date);
+  const big = d>1 ? `<div class="nx-cd"><b>${d}</b><small>${dayWord(d)}</small></div>` : `<div class="nx-cd word"><b>${d===1 ? t("nxTomorrow") : d===0 ? t("nxToday") : t("nxHow")}</b></div>`;
+  const acts = d<0 ? `<button type="button" class="savebtn primary" data-nx="done">${t("nxLog")}</button><button type="button" class="savebtn" data-nx="del">${t("nxDel")}</button>`
+                   : `<button type="button" class="savebtn" data-nx="edit">${t("nxEdit")}</button><button type="button" class="savebtn" data-nx="del">${t("nxDel")}</button>`;
+  return `<section class="nextc"><div class="nx-top"><span class="nx-flag" aria-hidden="true">${c.flag}</span><div class="nx-txt"><small>${t("nxT")}</small><b>${esc(c.name)}</b><span>${esc(nxDateTxt(n.date))}</span></div>${big}</div><div class="nxrow">${acts}</div></section>`;
+}
+function nextChipSync(){
+  const el = $("sNext"); if(!el) return;
+  const n = extraGet().next, d = n ? daysTo(n.date) : -1;
+  if(!n || d<0){ el.hidden = true; return; }
+  const c = BY_CODE[n.code];
+  el.innerHTML = `<span aria-hidden="true">${c.flag}</span> ${esc(d===0 ? fill(t("nxChipToday"), {c:c.name}) : d===1 ? fill(t("nxChipTom"), {c:c.name}) : fill(t("nxChip"), {c:c.name, n:d, d:dayWord(d)}))}`;
+  el.hidden = false;
+}
+async function scheduleNext(ask){
+  const N = window.__nativeNotify; if(!N || DEMO) return;
+  const n = extraGet().next, list = [];
+  if(n){
+    if(ask){ let ok = false; try{ ok = await N.perm(); }catch(e){} if(!ok) return; }
+    const c = BY_CODE[n.code], [y,m,d] = n.date.split("-").map(Number), now = Date.now();
+    const a1 = new Date(y, m-1, d-1, 9, 0, 0).getTime(), a0 = new Date(y, m-1, d, 8, 0, 0).getTime();
+    if(a1 > now) list.push({id:NX_IDS[0], at:a1, title:t("nxRemT"), body:fill(t("nxRemB"), {f:c.flag, c:c.name}), open:"plan"});
+    if(a0 > now) list.push({id:NX_IDS[1], at:a0, title:t("nxRemT0"), body:fill(t("nxRemB0"), {f:c.flag, c:c.name}), open:"plan"});
+  }
+  try{ await N.set(list, NX_IDS); }catch(e){}
+}
+function goalProgress(y){ try{ return yearData(y).fresh.length; }catch(e){ return 0; } }
+function goalCardHTML(){
+  const y = String(new Date().getFullYear()), x = extraGet(), g = x.goal && x.goal.y===y ? x.goal : null;
+  const nw = n => lang==="en" ? (n===1 ? "new country" : "new countries") : srPl(n, "nova država", "nove države", "novih država");
+  if(glEdit || !g){
+    const n = glEdit && g ? glN : glN;
+    return `<section class="goalc ${g ? "" : "empty"}"><h3>${t("glT")}</h3><p>${fill(t("glAsk"), {y})}</p>
+      <div class="gl-step"><button type="button" class="gl-b" data-gl="minus" aria-label="−">−</button><b><span id="glNum">${n}</span><small>${esc(nw(n))}</small></b><button type="button" class="gl-b" data-gl="plus" aria-label="+">+</button></div>
+      <div class="nxrow">${glEdit ? `<button type="button" class="onb-back" data-gl="cancel">${t("nxCancel")}</button>` : ""}<button type="button" class="onb-next" data-gl="save">${t("glSet")}</button></div></section>`;
+  }
+  const a = goalProgress(y), done = a >= g.n, pct = Math.min(100, a/g.n*100);
+  return `<section class="goalc ${done ? "done" : ""}"><div class="gl-head"><h3>${fill(t("glOf"), {y})}</h3><button type="button" class="link" data-gl="edit">${t("nxEdit")}</button></div>
+    <div class="gl-num"><b>${a}</b><small>/ ${g.n} ${esc(nw(g.n))}</small></div>
+    <div class="gl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${g.n}" aria-valuenow="${a}"><i style="width:${pct}%"></i></div>
+    <p class="gl-note">${done ? t("glDone") : fill(t("glLeft"), {n:g.n - a})} · ${fill(t("glNote"), {y})}</p></section>`;
+}
+function goalCheck(){
+  if(DEMO) return;
+  const y = String(new Date().getFullYear()), x = extraGet(), g = x.goal;
+  if(!g || g.y!==y || g.done) return;
+  if(goalProgress(y) >= g.n){ x.goal.done = true; extraSet(x); setTimeout(()=>toast(t("glDoneToast")), 400); }
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-nx],[data-gl]"); if(!b) return;
+  const x = extraGet();
+  if(b.dataset.nx){
+    const a = b.dataset.nx;
+    if(a==="edit"){ nxEdit = true; }
+    else if(a==="cancel"){ nxEdit = false; }
+    else if(a==="save"){
+      const code = $("nxCode") && $("nxCode").value, date = $("nxDate") && $("nxDate").value;
+      if(!BY_CODE[code] || !/^\d{4}-\d\d-\d\d$/.test(date||"")){ toast(t("nxNeed"), true); return; }
+      x.next = {code, date}; extraSet(x); nxEdit = false; scheduleNext(true);
+    }
+    else if(a==="del"){ delete x.next; extraSet(x); scheduleNext(false); }
+    else if(a==="done"){
+      const code = x.next && x.next.code; delete x.next; extraSet(x); scheduleNext(false);
+      if(code && !DEMO){ if(!isBeen(code)){ marks[code] = "been"; delete prio[code]; changed(); } setPage("journal"); jStart = code; render(); return; }
+    }
+    renderPlan(); nextChipSync();
+  } else {
+    const a = b.dataset.gl;
+    if(a==="minus" || a==="plus"){ glN = Math.max(1, Math.min(60, glN + (a==="plus" ? 1 : -1))); renderAch(); return; }
+    if(a==="edit"){ glEdit = true; glN = (x.goal && x.goal.n) || 5; }
+    else if(a==="cancel"){ glEdit = false; }
+    else if(a==="save"){ x.goal = {y:String(new Date().getFullYear()), n:glN, done:false}; extraSet(x); glEdit = false; goalCheck(); }
+    renderAch();
+  }
+});
+window.addEventListener("nativeready", ()=>scheduleNext(false));
+
 
 /* ---------- meni „Podeli“ (mapa, globus ili priča) ---------- */
 function shareMenu(open){
@@ -3843,7 +3968,7 @@ async function exportBackup(){
   bkMsg("");
   if(!Object.keys(marks).length && !Object.keys(cleanNotes()).length){ bkMsg(t("bkEmpty")); return; }
   if(!downloads){ bkMsg(t("cantSave"), true); return; }
-  const data = {app:"atlas-putovanja", version:3, exported:new Date().toISOString(), marks:{...marks}, notes:cleanNotes(), prio:{...prio}, quiz:quizData()};
+  const data = {app:"atlas-putovanja", version:3, exported:new Date().toISOString(), marks:{...marks}, notes:cleanNotes(), prio:{...prio}, quiz:quizData(), extra:extraGet()};
   const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
   const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   const btn = $("bkExport"); btn.disabled = true;
@@ -3856,7 +3981,7 @@ function cleanBackup(raw){
   const m = {};
   for(const [k,v] of Object.entries(raw.marks)) if(BY_CODE[k] && (v==="been" || v==="want" || v==="both")) m[k] = v;
   const n = normNotes(raw.notes); for(const k in n) if(!BY_CODE[k]) delete n[k];
-  return {marks:m, notes:n, prio:normPrio(raw.prio), quiz: raw.quiz && typeof raw.quiz==="object" ? raw.quiz : null};
+  return {marks:m, notes:n, prio:normPrio(raw.prio), quiz: raw.quiz && typeof raw.quiz==="object" ? raw.quiz : null, extra: normExtra(raw.extra)};
 }
 let pendingImport = null;
 function askImport(){
@@ -3886,7 +4011,7 @@ $("bkAsk").addEventListener("click", e=>{
   $("bkAsk").hidden = true; pendingImport = null;
   if(act==="cancel" || !d) return;
   mergeQuiz(d.quiz);
-  if(act==="replace"){ marks = d.marks; setNotes(d.notes); prio = d.prio; }
+  if(act==="replace"){ marks = d.marks; setNotes(d.notes); prio = d.prio; if(d.extra && Object.keys(d.extra).length){ try{ localStorage.setItem(XKEY, JSON.stringify(d.extra)); }catch(e){} } }
   else {
     const mg = {...marks};
     for(const [k, v] of Object.entries(d.marks)){ const o = mg[k]; mg[k] = !o || o===v ? v : "both"; }
