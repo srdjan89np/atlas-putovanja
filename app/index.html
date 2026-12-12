@@ -834,14 +834,12 @@ html.has-native p.nat-only{display:flex!important}
 .acc{margin:4px 0 14px;padding:14px 16px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 20px rgb(10 20 48 / .07)}
 .acc-top{display:flex;align-items:center;gap:14px}
 .acc-av{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid var(--pop);background:var(--accent-soft);color:var(--accent);font:inherit;font-size:20px;font-weight:800;display:grid;place-items:center;overflow:hidden;padding:0}
-.acc-av img{width:100%;height:100%;object-fit:cover;display:block}
 .acc-av svg{width:28px;height:28px}
 .acc-id{min-width:0;display:grid;gap:2px}.acc-id b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acc-id small{color:var(--muted);font-size:13px;line-height:1.35}
 .acc-st{display:inline-flex;align-items:center;gap:6px}.acc-st i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}.acc-st.ok i{background:var(--been)}.acc-st.err i{background:#E5484D}
 .acc-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acc-row .savebtn{flex:1 1 auto;justify-content:center}
 .acc-g{width:18px;height:18px;flex:none;background:#fff;border-radius:50%;padding:2px}
 .acc-ed{display:grid;gap:10px;margin-top:12px}.acc-ed .acc-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.acc-ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.acc-ph .acc-av{width:64px;height:64px}
 .acc-del{background:none;border:0;color:#E5484D;font:inherit;font-size:13px;font-weight:700;padding:10px 0 0;cursor:pointer;text-align:left;min-height:44px}
 .acc-warn{margin-top:10px;padding:12px;border-radius:14px;border:1.5px solid #E5484D;font-size:14px;display:grid;gap:10px}
 .acc-warn .savebtn.danger{background:#E5484D;border-color:#E5484D;color:#fff}
@@ -1208,7 +1206,7 @@ const T = {
   cmpMsg:"Uporedi svoja putovanja sa mnom u aplikaciji Atlas putovanja! Otvori link: {l}",
   cmpQr:"QR kod", cmpJump:"Uporedi", shareBtn:"Podeli", shareMenuAria:"Šta želiš da podeliš?", shareFlatS:"ravna mapa sveta, slika za objavu", shareGlobeS:"globus kako ga sada vidiš", shareStoryS:"9:16 za Instagram ili WhatsApp status", qpT:"Koje države su već iza tebe?", natOnly:"Radi u Android aplikaciji.", meTabs:"Delovi stranice Ja", meStats:"Statistika", cmpInvite:"Pozovi prijatelja", cmpMore:"Imaš kod od prijatelja ili ti treba tvoj kod?", jEmptyT:"Ovako izgleda tvoj dnevnik", a11yMap:"Mapa sveta: obiđeno {b} od 195 država ({p}%), na listi želja je {w}.", a11yList:"Obiđene: {c}.", a11yMore:" i još {n}", a11yHow:"Države možeš da označiš i preko liste ispod mape ili dugmeta Brzo označi države.", yrOpenT:"Tvoja {y}", yrOpenS:"Godišnji pregled tvojih putovanja", yrHello:"Godišnji pregled", yrIntro:"Ovako je izgledala tvoja godina na putu. Dodirni desno za dalje.", yrCountriesK:"Obiđene države", yrFresh:"od toga {n} prvi put", yrNoFresh:"sve su ti već bile poznate", yrTripsK:"Putovanja", yrCities:"i {n} gradova", yrContsK:"Kontinenti", yrTotal:"Ukupno obiđeno: {n} država, {p}% sveta.", yrQuizK:"Dana u kvizu", yrQuizS:"Znanje o svetu raste.", yrMapK:"Tvoja mapa {y}.", yrShare:"Podeli kao priču", yrStoryK:"MOJA GODINA NA PUTU", yrStC:"država", yrStN:"novih", yrStT:"putovanja", yrStG:"gradova", yrFile:"moja-{y}-putovanja.png", wishT:"Predlog sa liste želja", wishHint:"Prvog u mesecu javi koje države sa liste želja je tada najlepše posetiti.", wishTitle:"Gde ovog meseca? 🌍", wishBody:"Sada je idealno vreme za: {c}.", wishMore:" i još {n}", wishSet:"Predlog sa liste želja je uključen.", qpP:"Dodirni države koje želiš da označiš kao obiđene. Uvek možeš da dodaš još kasnije.", qpSearch:"Pretraži državu", qpDone:"Gotovo", qpClose:"Izađi", qpOpen:"Brzo označi države", qpCount:"Obiđeno: {n}", qpNone:"Nema takve države.", cmpQrHint:"Neka prijatelj skenira kod kamerom telefona.", cmpOpened:"Prijateljeva mapa je otvorena — pogledaj poređenje.", cmpMapAria:"Mapa poređenja", cmpLegBoth:"oboje", cmpLegMe:"samo ti", cmpLegThem:"samo {f}",
   remT:"Podsetnik za dnevni kviz", remOff:"Isključen", remOn:"Uključen", remAt:"u", remHint:"Svakog dana te podseti na novi izazov i da ne prekineš niz.", remDenied:"Obaveštenja su isključena za aplikaciju. Uključi ih u podešavanjima telefona.", remSet:"Podsetnik je uključen u {t}.", remTitle:"Dnevni izazov te čeka", remStreak:"Niz od {n} dana je u opasnosti — odigraj današnji kviz!", remNew:"10 pitanja, 15 sekundi za svako. Koliko znaš danas?",
-  accT:"Nalog (neobavezno)", accP:"Prijavi se Google nalogom: tvoje države, putovanja i rezultati čuvaju se u oblaku i prenose na novi telefon.", accIn:"Prijavi se preko Google-a", accInWait:"Prijavljivanje…", accInErr:"Prijava nije uspela. Proveri internet i pokušaj ponovo.", accEdit:"Izmeni profil", accOut:"Odjavi se", accFirst:"Ime", accLast:"Prezime", accPhoto:"Promeni sliku", accPhotoDel:"Ukloni sliku", accSave:"Sačuvaj", accCancel:"Otkaži", accSaving:"Čuvanje u oblaku…", accSaved:"Sačuvano u oblaku · {t}", accErr:"Nije sačuvano u oblaku (nema interneta?). Pokušaću ponovo.", accHello:"Prijavljen nalog: {n}. Podaci se čuvaju u oblaku.", accOutDone:"Odjava je uspela. Podaci ostaju na ovom telefonu.", accMerged:"Podaci iz oblaka su spojeni sa podacima na telefonu.", accLoaded:"Podaci su preuzeti iz oblaka.", accDel:"Obriši nalog i podatke iz oblaka", accDelQ:"Nalog i sve kopije u oblaku biće trajno obrisani. Podaci na ovom telefonu ostaju. Ovo se ne može poništiti.", accDelYes:"Obriši trajno", accDelDone:"Nalog je obrisan.", accDelErr:"Brisanje nije uspelo. Proveri internet i pokušaj ponovo.", accPhotoErr:"Slika ne može da se učita.", accAv:"Slika profila", autoBk:"Automatska rezervna kopija je uključena: Android je čuva na tvom Google nalogu i vraća je kad instaliraš aplikaciju na novom telefonu.", autoRestored:"Podaci su vraćeni iz automatske rezervne kopije.", cmpClear:"Ukloni poređenje",
+  accT:"Nalog (neobavezno)", accP:"Prijavi se Google nalogom: tvoje države, putovanja i rezultati čuvaju se u oblaku i prenose na novi telefon.", accIn:"Prijavi se preko Google-a", accInWait:"Prijavljivanje…", accInErr:"Prijava nije uspela. Proveri internet i pokušaj ponovo.", accEdit:"Izmeni profil", accOut:"Odjavi se", accFirst:"Ime", accLast:"Prezime", accSave:"Sačuvaj", accCancel:"Otkaži", accSaving:"Čuvanje u oblaku…", accSaved:"Sačuvano u oblaku · {t}", accErr:"Nije sačuvano u oblaku (nema interneta?). Pokušaću ponovo.", accHello:"Prijavljen nalog: {n}. Podaci se čuvaju u oblaku.", accOutDone:"Odjava je uspela. Podaci ostaju na ovom telefonu.", accMerged:"Podaci iz oblaka su spojeni sa podacima na telefonu.", accLoaded:"Podaci su preuzeti iz oblaka.", accDel:"Obriši nalog i podatke iz oblaka", accDelQ:"Nalog i sve kopije u oblaku biće trajno obrisani. Podaci na ovom telefonu ostaju. Ovo se ne može poništiti.", accDelYes:"Obriši trajno", accDelDone:"Nalog je obrisan.", accDelErr:"Brisanje nije uspelo. Proveri internet i pokušaj ponovo.", autoBk:"Automatska rezervna kopija je uključena: Android je čuva na tvom Google nalogu i vraća je kad instaliraš aplikaciju na novom telefonu.", autoRestored:"Podaci su vraćeni iz automatske rezervne kopije.", cmpClear:"Ukloni poređenje",
   stCaps:"prestonica", stCityList:"Gradovi", stCityNone:"Upiši gradove u Dnevnik i ovde će se pojaviti.",
   wDanger:"Ne putovati (savet za putovanja)", wRisk:"Preispitajte putovanje (savet za putovanja)", wNote:"Predlozi ne obuhvataju države sa upozorenjem za putovanja (stanje: novembar 2026).",
   mTitle:"Ovog meseca", mText:"Države sa tvoje liste želja kojima je ovo najbolje vreme za posetu.", mNone:"Nijednoj državi sa tvoje liste želja ovo nije najbolje vreme za posetu.", mOther:"Još država kojima je ovo najbolje vreme", privacy:"Politika privatnosti",
@@ -1270,7 +1268,7 @@ const T = {
   cmpMsg:"Compare your travels with me in the Travel Atlas app! Open the link: {l}",
   cmpQr:"QR code", cmpJump:"Compare", shareBtn:"Share", shareMenuAria:"What would you like to share?", shareFlatS:"flat world map, image for a post", shareGlobeS:"the globe as you see it now", shareStoryS:"9:16 for Instagram or WhatsApp status", qpT:"Where have you been?", natOnly:"Works in the Android app.", meTabs:"Sections of the Me page", meStats:"Stats", cmpInvite:"Invite a friend", cmpMore:"Have a friend\'s code or need yours?", jEmptyT:"This is what your journal looks like", a11yMap:"World map: you have visited {b} of 195 countries ({p}%), {w} are on your wish list.", a11yList:"Visited: {c}.", a11yMore:" and {n} more", a11yHow:"You can also mark countries with the list below the map or the Quick-mark countries button.", yrOpenT:"Your {y}", yrOpenS:"Your year of travel in review", yrHello:"Year in review", yrIntro:"Here is what your year on the road looked like. Tap right to continue.", yrCountriesK:"Countries you visited", yrFresh:"{n} of them for the first time", yrNoFresh:"you had been to all of them before", yrTripsK:"Trips", yrCities:"and {n} cities", yrContsK:"Continents", yrTotal:"In total you have visited {n} countries, {p}% of the world.", yrQuizK:"Days of quiz", yrQuizS:"Your world knowledge is growing.", yrMapK:"Your {y} map", yrShare:"Share as a story", yrStoryK:"MY YEAR OF TRAVEL", yrStC:"countries", yrStN:"new", yrStT:"trips", yrStG:"cities", yrFile:"my-{y}-travels.png", wishT:"Wish-list suggestion", wishHint:"On the 1st of each month, see which wish-list countries are best to visit then.", wishTitle:"Where to this month? 🌍", wishBody:"Now is a great time for: {c}.", wishMore:" and {n} more", wishSet:"Wish-list suggestion is on.", qpP:"Tap the countries you\'ve visited. You can always add more later.", qpSearch:"Search for a country", qpDone:"Done", qpClose:"Close", qpOpen:"Quick-mark countries", qpCount:"Visited: {n}", qpNone:"No such country.", cmpQrHint:"Let your friend scan it with their phone camera.", cmpOpened:"Your friend's map is open — see the comparison.", cmpMapAria:"Comparison map", cmpLegBoth:"both", cmpLegMe:"only you", cmpLegThem:"only {f}",
   remT:"Daily quiz reminder", remOff:"Off", remOn:"On", remAt:"at", remHint:"A daily nudge for the new challenge so your streak doesn't break.", remDenied:"Notifications are off for the app. Turn them on in your phone settings.", remSet:"Reminder set for {t}.", remTitle:"Your daily challenge is waiting", remStreak:"Your {n}-day streak is at risk — play today's quiz!", remNew:"10 questions, 15 seconds each. How much do you know today?",
-  accT:"Account (optional)", accP:"Sign in with Google: your countries, trips and scores are kept in the cloud and move with you to a new phone.", accIn:"Sign in with Google", accInWait:"Signing in…", accInErr:"Sign-in failed. Check your connection and try again.", accEdit:"Edit profile", accOut:"Sign out", accFirst:"First name", accLast:"Last name", accPhoto:"Change photo", accPhotoDel:"Remove photo", accSave:"Save", accCancel:"Cancel", accSaving:"Saving to the cloud…", accSaved:"Saved to the cloud · {t}", accErr:"Not saved to the cloud (offline?). Will retry.", accHello:"Signed in as {n}. Your data is kept in the cloud.", accOutDone:"Signed out. Your data stays on this phone.", accMerged:"Cloud data was merged with the data on this phone.", accLoaded:"Your data was loaded from the cloud.", accDel:"Delete account and cloud data", accDelQ:"Your account and all cloud copies will be permanently deleted. Data on this phone stays. This can't be undone.", accDelYes:"Delete permanently", accDelDone:"Account deleted.", accDelErr:"Couldn't delete. Check your connection and try again.", accPhotoErr:"Couldn't load the image.", accAv:"Profile photo", autoBk:"Automatic backup is on: Android keeps it in your Google account and restores it when you install the app on a new phone.", autoRestored:"Your data was restored from the automatic backup.", cmpClear:"Clear comparison",
+  accT:"Account (optional)", accP:"Sign in with Google: your countries, trips and scores are kept in the cloud and move with you to a new phone.", accIn:"Sign in with Google", accInWait:"Signing in…", accInErr:"Sign-in failed. Check your connection and try again.", accEdit:"Edit profile", accOut:"Sign out", accFirst:"First name", accLast:"Last name", accSave:"Save", accCancel:"Cancel", accSaving:"Saving to the cloud…", accSaved:"Saved to the cloud · {t}", accErr:"Not saved to the cloud (offline?). Will retry.", accHello:"Signed in as {n}. Your data is kept in the cloud.", accOutDone:"Signed out. Your data stays on this phone.", accMerged:"Cloud data was merged with the data on this phone.", accLoaded:"Your data was loaded from the cloud.", accDel:"Delete account and cloud data", accDelQ:"Your account and all cloud copies will be permanently deleted. Data on this phone stays. This can't be undone.", accDelYes:"Delete permanently", accDelDone:"Account deleted.", accDelErr:"Couldn't delete. Check your connection and try again.", autoBk:"Automatic backup is on: Android keeps it in your Google account and restores it when you install the app on a new phone.", autoRestored:"Your data was restored from the automatic backup.", cmpClear:"Clear comparison",
   stCaps:"capitals", stCityList:"Cities", stCityNone:"Add cities to your Journal and they'll show up here.",
   wDanger:"Do not travel (travel advisory)", wRisk:"Reconsider travel (travel advisory)", wNote:"Suggestions leave out countries with a travel warning (as of November 2026).",
   mTitle:"This month", mText:"Countries on your wish list that are best to visit right now.", mNone:"None of the countries on your wish list are at their best this month.", mOther:"More countries at their best right now", privacy:"Privacy policy",
@@ -4057,10 +4055,8 @@ try{ acc = JSON.parse(localStorage.getItem(ACC_KEY) || "{}") || {}; }catch(e){ a
 try{ cloudDirty = localStorage.getItem(ACC_KEY + "-dirty") === "1"; }catch(e){}
 function accStore(){ try{ if(acc.uid) localStorage.setItem(ACC_KEY, JSON.stringify(acc)); else localStorage.removeItem(ACC_KEY); localStorage.setItem(ACC_KEY + "-dirty", cloudDirty ? "1" : "0"); }catch(e){} }
 const accName = () => [acc.first, acc.last].filter(Boolean).join(" ") || acc.email || "";
-function accAvatar(photo, big){
-  const p = photo === undefined ? (acc.photo || acc.gphoto) : photo;
-  if(p) return `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">`;
-  const ini = ((acc.first || "")[0] || "") + ((acc.last || "")[0] || "");
+function accAvatar(f, l){
+  const ini = (((f === undefined ? acc.first : f) || "")[0] || "") + (((l === undefined ? acc.last : l) || "")[0] || "");
   if(acc.uid && ini) return esc(ini.toUpperCase());
   return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6" fill="currentColor"/></svg>`;
 }
@@ -4077,16 +4073,13 @@ function accRender(){
   box.hidden = !window.__nativeAuth || DEMO;
   if(box.hidden) return;
   if(!acc.uid){
-    box.innerHTML = `<div class="acc-top"><span class="acc-av">${accAvatar("")}</span><div class="acc-id"><b>${t("accT")}</b><small>${t("accP")}</small></div></div>
+    box.innerHTML = `<div class="acc-top"><span class="acc-av">${accAvatar("", "")}</span><div class="acc-id"><b>${t("accT")}</b><small>${t("accP")}</small></div></div>
       <div class="acc-row"><button type="button" class="savebtn primary" data-acc="in" ${accUi.busy ? "disabled" : ""}>${G_ICON}${accUi.busy ? t("accInWait") : t("accIn")}</button></div>`;
     return;
   }
   if(accUi.mode === "edit"){
     const d = accUi.draft;
     box.innerHTML = `<form class="acc-ed" data-acc-form>
-      <div class="acc-ph"><span class="acc-av" role="img" aria-label="${esc(t("accAv"))}">${accAvatar(d.photo)}</span>
-        <label class="savebtn" tabindex="0">${t("accPhoto")}<input type="file" accept="image/*" data-acc-file hidden></label>
-        ${d.photo ? `<button type="button" class="savebtn" data-acc="nophoto">${t("accPhotoDel")}</button>` : ""}</div>
       <div class="acc-2"><label class="cmplbl"><span>${t("accFirst")}</span><input class="cmpin" name="first" maxlength="30" autocomplete="given-name" value="${esc(d.first)}"></label>
       <label class="cmplbl"><span>${t("accLast")}</span><input class="cmpin" name="last" maxlength="40" autocomplete="family-name" value="${esc(d.last)}"></label></div>
       <div class="acc-row"><button type="button" class="savebtn" data-acc="cancel">${t("accCancel")}</button><button type="submit" class="savebtn primary">${t("accSave")}</button></div>
@@ -4120,7 +4113,7 @@ async function cloudPush(){
   if(!acc.uid || !window.__nativeAuth) return;
   const now = Date.now(); accUi.st = "saving"; accRender();
   try{
-    await fsReq("PATCH", {fields:{first:sv(acc.first), last:sv(acc.last), photo:sv(acc.photo), email:sv(acc.email), data:sv(JSON.stringify(bkPayload())), updated:{integerValue:String(now)}}});
+    await fsReq("PATCH", {fields:{first:sv(acc.first), last:sv(acc.last), email:sv(acc.email), data:sv(JSON.stringify(bkPayload())), updated:{integerValue:String(now)}}});
     cloudDirty = false; acc.synced = now; acc.sig = dataSig(); accUi.st = "";
   }catch(e){ accUi.st = "err"; clearTimeout(cloudT); cloudT = setTimeout(cloudPush, 60000); }
   accStore(); accRender();
@@ -4133,7 +4126,6 @@ async function cloudPull(afterSignIn){
   if(!doc){ await cloudPush(); return; }
   const f = doc.fields || {}, s = k => (f[k] && f[k].stringValue) || "", upd = +((f.updated && f.updated.integerValue) || 0);
   if(s("first") || s("last")){ acc.first = s("first"); acc.last = s("last"); }
-  if(f.photo) acc.photo = s("photo");
   let d = null; try{ d = cleanBackup(JSON.parse(s("data") || "null")); }catch(e){}
   if(d && (afterSignIn || upd > (acc.synced || 0))){
     const local = Object.keys(marks).length || Object.keys(cleanNotes()).length;
@@ -4160,7 +4152,7 @@ async function accSignIn(){
     const u = await window.__nativeAuth.signIn();
     if(!u || !u.uid) throw new Error("no user");
     const parts = String(u.displayName || "").trim().split(/\s+/);
-    acc = {uid:u.uid, email:u.email || "", gphoto:u.photoUrl || "", first:parts[0] || "", last:parts.slice(1).join(" "), photo:"", synced:0};
+    acc = {uid:u.uid, email:u.email || "", first:parts[0] || "", last:parts.slice(1).join(" "), synced:0};
     accUi.busy = false; accStore(); accRender();
     await cloudPull(true);
     toast(fill(t("accHello"), {n:accName()}));
@@ -4187,48 +4179,28 @@ async function accDelete(){
     accStore(); accRender(); toast(t("accDelDone"));
   }catch(e){ accUi.busy = false; accRender(); toast(t("accDelErr"), true); }
 }
-// slika profila: isečak u kvadrat 256×256, JPEG (~20 KB) da stane u dokument
-function accPhoto(file){
-  return new Promise((ok, bad)=>{
-    const url = URL.createObjectURL(file), img = new Image();
-    img.onload = ()=>{ const n = 256, c = document.createElement("canvas"); c.width = c.height = n;
-      const m = Math.min(img.naturalWidth, img.naturalHeight), x = (img.naturalWidth - m) / 2, y = (img.naturalHeight - m) / 2;
-      const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, x, y, m, m, 0, 0, n, n);
-      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .82)); };
-    img.onerror = ()=>{ URL.revokeObjectURL(url); bad(new Error("img")); };
-    img.src = url;
-  });
-}
 $("acc").addEventListener("click", e=>{
   const b = e.target.closest("[data-acc]"); if(!b) return;
   const a = b.dataset.acc, form = $("acc").querySelector("[data-acc-form]");
   const keep = ()=>{ if(form){ accUi.draft.first = form.first.value; accUi.draft.last = form.last.value; } };
   if(a === "in") accSignIn();
   else if(a === "out") accSignOut();
-  else if(a === "edit"){ accUi = {...accUi, mode:"edit", del:false, draft:{first:acc.first || "", last:acc.last || "", photo:acc.photo || acc.gphoto || ""}}; accRender(); const f = $("acc").querySelector("input[name=first]"); if(f) f.focus(); }
+  else if(a === "edit"){ accUi = {...accUi, mode:"edit", del:false, draft:{first:acc.first || "", last:acc.last || ""}}; accRender(); const f = $("acc").querySelector("input[name=first]"); if(f) f.focus(); }
   else if(a === "cancel"){ accUi.mode = "view"; accUi.del = false; accRender(); }
-  else if(a === "nophoto"){ keep(); accUi.draft.photo = ""; accRender(); }
   else if(a === "del"){ keep(); accUi.del = true; accRender(); }
   else if(a === "delno"){ keep(); accUi.del = false; accRender(); }
   else if(a === "delyes") accDelete();
 });
-$("acc").addEventListener("keydown", e=>{ const l = e.target.closest("label.savebtn"); if(l && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); l.querySelector("input").click(); } });
-$("acc").addEventListener("change", async e=>{
-  const inp = e.target.closest("[data-acc-file]"); if(!inp || !inp.files || !inp.files[0]) return;
-  const form = $("acc").querySelector("[data-acc-form]"); accUi.draft.first = form.first.value; accUi.draft.last = form.last.value;
-  try{ accUi.draft.photo = await accPhoto(inp.files[0]); accRender(); }catch(err){ toast(t("accPhotoErr"), true); }
-});
 $("acc").addEventListener("submit", e=>{
   e.preventDefault(); const form = e.target;
   acc.first = form.first.value.trim().slice(0,30); acc.last = form.last.value.trim().slice(0,40);
-  const p = accUi.draft.photo; acc.photo = p && p !== acc.gphoto ? p : ""; if(!p) acc.gphoto = "";
   accUi.mode = "view"; accUi.del = false; accStore(); accRender(); cmpNameFromProfile();
   cloudDirty = true; cloudPush();
 });
 async function accInit(){
   if(!window.__nativeAuth || DEMO){ accRender(); return; }
   let u = null; try{ u = await window.__nativeAuth.user(); }catch(e){}
-  if(u && u.uid){ if(acc.uid !== u.uid) acc = {uid:u.uid, email:u.email || "", gphoto:u.photoUrl || "", first:"", last:"", photo:"", synced:0}; accStore(); accRender(); cloudPull(false); }
+  if(u && u.uid){ if(acc.uid !== u.uid) acc = {uid:u.uid, email:u.email || "", first:"", last:"", synced:0}; accStore(); accRender(); cloudPull(false); }
   else { if(acc.uid){ acc = {}; cloudDirty = false; accStore(); } accRender(); }
 }
 window.addEventListener("nativeready", accInit);
