@@ -112,7 +112,14 @@ const bridge = `<script>
 
   // Nalog: Google prijava preko Firebase Authentication (nativno); podatke aplikacija čuva u Firestore preko REST-a.
   if (FA) window.__nativeAuth = {
-    signIn: function () { return FA.signInWithGoogle().then(function (r) { return r && r.user; }); },
+    // prvo Credential Manager; ako ne uspe (a korisnik nije odustao), stari Google Sign-In prozor
+    signIn: function () {
+      var done = function (r) { return r && r.user; };
+      return FA.signInWithGoogle().then(done, function (e) {
+        if (/cancel/i.test(String((e && (e.message || e.code)) || ""))) throw e;
+        return FA.signInWithGoogle({ useCredentialManager: false }).then(done);
+      });
+    },
     user: function () { return FA.getCurrentUser().then(function (r) { return r && r.user; }); },
     token: function () { return FA.getIdToken().then(function (r) { return r && r.token; }); },
     signOut: function () { return FA.signOut(); },

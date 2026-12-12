@@ -4159,7 +4159,7 @@ async function accSignIn(){
   }catch(e){
     accUi.busy = false; accRender();
     const m = String((e && (e.message || e.code)) || "");
-    if(!/cancel/i.test(m)) toast(t("accInErr"), true);
+    if(!/cancel/i.test(m)) toast(t("accInErr") + (m ? " (" + m.slice(0,80) + ")" : ""), true);
   }
 }
 async function accSignOut(){
