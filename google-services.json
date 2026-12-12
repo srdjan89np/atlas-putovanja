@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "712259473916",
+    "project_id": "atlas-putovanja",
+    "storage_bucket": "atlas-putovanja.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:712259473916:android:300e3095599493dfb3a279",
+        "android_client_info": {
+          "package_name": "rs.atlasputovanja.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "712259473916-gfmo0hc8ai45r666jplsi5pi6m0kqgee.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "rs.atlasputovanja.app",
+            "certificate_hash": "0a62f323f212c3bcfaf3f5aca2752e90c2e02da3"
+          }
+        },
+        {
+          "client_id": "712259473916-pnv0ieggqih4sc5b3v674j7bvbo4prmr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "rs.atlasputovanja.app",
+            "certificate_hash": "5a4bc2355bab56d948f220eaae8ab2ef18726647"
+          }
+        },
+        {
+          "client_id": "712259473916-j3f5orbmoggs3ifteeo191v4jn3c196l.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBO2qEgUD4DaOQAcVMzioCEPmQO1SFtItM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "712259473916-j3f5orbmoggs3ifteeo191v4jn3c196l.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

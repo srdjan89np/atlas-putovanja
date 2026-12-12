@@ -44,3 +44,16 @@ fs.writeFileSync(path.join(draw, "ic_stat_atlas.xml"), `<vector xmlns:android="h
 </vector>
 `);
 console.log("AdMob APPLICATION_ID:", id.startsWith("ca-app-pub-3940256099942544") ? "probni (Google test)" : "pravi");
+
+// Firebase (Google prijava): google-services.json ide u android/app (Capacitor tada sam uključuje
+// com.google.gms.google-services), a plugin za prijavu dobija Google zavisnosti preko rgcfaIncludeGoogle.
+const gs = path.join(__dirname, "..", "google-services.json");
+if (fs.existsSync(gs)) {
+  fs.copyFileSync(gs, path.join(__dirname, "..", "android", "app", "google-services.json"));
+  const vars = path.join(__dirname, "..", "android", "variables.gradle");
+  if (fs.existsSync(vars)) {
+    let v = fs.readFileSync(vars, "utf8");
+    if (!/rgcfaIncludeGoogle/.test(v)) { v = v.replace(/ext\s*\{/, "ext {\n    rgcfaIncludeGoogle = true"); fs.writeFileSync(vars, v); }
+  }
+  console.log("Firebase: google-services.json + rgcfaIncludeGoogle");
+}

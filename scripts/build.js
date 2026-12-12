@@ -57,6 +57,7 @@ const bridge = `<script>
   var PR = P.Preferences || (reg ? reg("Preferences") : null);
   var RV = P.InAppReview || (reg ? reg("InAppReview") : null);
   var UP = P.AppUpdate || (reg ? reg("AppUpdate") : null);
+  var FA = P.FirebaseAuthentication || (reg ? reg("FirebaseAuthentication") : null);
   var ready = function (fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else setTimeout(fn, 0); };
 
   // Podsetnik za dnevni kviz (lokalna obaveštenja, bez servera)
@@ -107,6 +108,15 @@ const bridge = `<script>
       var go = immediate && UP.performImmediateUpdate ? UP.performImmediateUpdate() : UP.openAppStore();
       return Promise.resolve(go).catch(function () { return UP.openAppStore(); });
     }
+  };
+
+  // Nalog: Google prijava preko Firebase Authentication (nativno); podatke aplikacija čuva u Firestore preko REST-a.
+  if (FA) window.__nativeAuth = {
+    signIn: function () { return FA.signInWithGoogle().then(function (r) { return r && r.user; }); },
+    user: function () { return FA.getCurrentUser().then(function (r) { return r && r.user; }); },
+    token: function () { return FA.getIdToken().then(function (r) { return r && r.token; }); },
+    signOut: function () { return FA.signOut(); },
+    remove: function () { return FA.deleteUser(); }
   };
 
   // Rezervna kopija i slika mape: datoteka se upiše u keš aplikacije i otvori se Android „Deli“.
