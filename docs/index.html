@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas putovanja – tvoja mapa obiđenog sveta</title>
-<meta name="description" content="Označi države koje si obišao i one koje želiš da posetiš. Mapa i globus, dnevnik putovanja, plan, dostignuća i kviz. Android aplikacija u pripremi.">
+<meta name="description" content="Označi države koje si obišao i one koje želiš da posetiš. Mapa i globus, dnevnik putovanja, plan, dostignuća i kviz. Besplatno na Google Play.">
 <meta name="theme-color" content="#0A1430">
 <link rel="icon" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
@@ -53,7 +53,7 @@ h1 em{font-style:normal;color:var(--been)}
 .lead{font-size:19px;color:var(--muted);margin:0 0 26px;max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:13px 20px;border-radius:12px;text-decoration:none}
-.btn.soon{background:var(--ink);color:var(--bg);cursor:default}
+.btn.soon{background:var(--ink);color:var(--bg)}
 .btn.soon svg{width:20px;height:20px}
 .btn.ghost{border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
 .small{font-size:14px;color:var(--muted);margin:16px 0 0}
@@ -116,13 +116,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <div class="hero">
   <div class="wrap grid">
     <div>
-      <span class="eyebrow"><span data-l="sr">Android aplikacija u pripremi</span><span data-l="en">Android app in the works</span></span>
+      <span class="eyebrow"><span data-l="sr">Besplatno na Google Play</span><span data-l="en">Free on Google Play</span></span>
       <h1 data-l="sr">Tvoja mapa <em>obiđenog sveta</em>.</h1>
       <h1 data-l="en">Your map of <em>the world you've seen</em>.</h1>
       <p class="lead" data-l="sr">Označi države koje si obišao i one koje želiš da posetiš. Gledaj kako se mapa boji, vodi dnevnik putovanja i otključavaj dostignuća.</p>
       <p class="lead" data-l="en">Mark the countries you've visited and the ones you want to see. Watch your map fill in, keep a travel journal and unlock achievements.</p>
       <div class="cta">
-        <span class="btn soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg><span data-l="sr">Uskoro na Google Play</span><span data-l="en">Coming soon to Google Play</span></span>
+        <a class="btn soon" href="https://play.google.com/store/apps/details?id=rs.atlasputovanja.app" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg><span data-l="sr">Preuzmi na Google Play</span><span data-l="en">Get it on Google Play</span></a>
         <a class="btn ghost" href="#ekrani"><span data-l="sr">Pogledaj ekrane</span><span data-l="en">See the screens</span></a>
       </div>
       <p class="small" data-l="sr">Nalog nije obavezan — prijava preko Google-a samo ako želiš podatke u oblaku. Radi na srpskom i engleskom.</p>
@@ -179,9 +179,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <p data-l="sr">Slika mape ili globusa sa tvojom statistikom, spremna za objavu na mrežama.</p>
         <p data-l="en">An image of your map or globe with your stats, ready to post.</p></div>
       <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg></div>
-        <h3 data-l="sr">Rezervna kopija i teme</h3><h3 data-l="en">Backup and themes</h3>
-        <p data-l="sr">Oznake i beleške izvezeš u datoteku i vratiš ih na drugom telefonu. Svetla ili tamna tema, srpski ili engleski.</p>
-        <p data-l="en">Export your marks and notes to a file and restore them on another phone. Light or dark theme, English or Serbian.</p></div>
+        <h3 data-l="sr">Nalog i oblak</h3><h3 data-l="en">Account and cloud</h3>
+        <p data-l="sr">Neobavezna prijava Google nalogom: ime i prezime u profilu, a države, putovanja i rezultati čuvaju se u oblaku i prelaze na novi telefon. Može i rezervna kopija u datoteku.</p>
+        <p data-l="en">Optional Google sign-in: your name on your profile, and your countries, trips and scores are kept in the cloud and move to a new phone. A backup file works too.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></div>
+        <h3 data-l="sr">Tvoja godina</h3><h3 data-l="en">Your year</h3>
+        <p data-l="sr">Godišnji pregled: koliko država si obišao, koje su nove i koje gradove si video, sa slikom „Moja godina“ za deljenje.</p>
+        <p data-l="en">A year in review: how many countries you visited, which were new and which cities you saw, with a shareable "My year" image.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div>
+        <h3 data-l="sr">Sledeće putovanje i cilj</h3><h3 data-l="en">Next trip and goal</h3>
+        <p data-l="sr">Upiši gde i kada putuješ sledeće, uz odbrojavanje i podsetnik, i postavi cilj koliko novih država želiš ove godine.</p>
+        <p data-l="en">Add where and when you travel next, with a countdown and reminder, and set a goal for new countries this year.</p></div>
     </div>
   </div>
 </section>
@@ -208,15 +216,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <p class="sub" data-l="sr">Kratki odgovori na ono što se najčešće pita.</p>
     <p class="sub" data-l="en">Short answers to what people ask first.</p>
     <div class="faq">
-      <details><summary><span data-l="sr">Kada izlazi aplikacija?</span><span data-l="en">When is the app coming out?</span></summary>
-        <p data-l="sr">Android verzija je u pripremi. Datum još nije određen.</p>
-        <p data-l="en">The Android version is being prepared. There's no date yet.</p></details>
+      <details><summary><span data-l="sr">Gde mogu da preuzmem aplikaciju?</span><span data-l="en">Where can I get the app?</span></summary>
+        <p data-l="sr">Besplatno je na <a href="https://play.google.com/store/apps/details?id=rs.atlasputovanja.app">Google Play</a> za Android telefone.</p>
+        <p data-l="en">It's free on <a href="https://play.google.com/store/apps/details?id=rs.atlasputovanja.app">Google Play</a> for Android phones.</p></details>
       <details><summary><span data-l="sr">Da li mi treba nalog?</span><span data-l="en">Do I need an account?</span></summary>
-        <p data-l="sr">Ne. Aplikacija radi bez registracije i prijave.</p>
-        <p data-l="en">No. The app works without signing up or logging in.</p></details>
+        <p data-l="sr">Ne. Sve radi bez prijave. Ako se prijaviš Google nalogom, podaci se čuvaju u oblaku i prenose na novi telefon.</p>
+        <p data-l="en">No. Everything works without signing in. If you sign in with Google, your data is kept in the cloud and moves to a new phone.</p></details>
       <details><summary><span data-l="sr">Gde se čuvaju moji podaci?</span><span data-l="en">Where is my data stored?</span></summary>
-        <p data-l="sr">Oznake i beleške ostaju na tvom telefonu. Rezervnu kopiju oznaka i beleški možeš da izvezeš u datoteku i uvezeš na drugom uređaju.</p>
-        <p data-l="en">Your marks and notes stay on your phone. You can export a backup of marks and notes to a file and import it on another device.</p></details>
+        <p data-l="sr">Bez prijave podaci ostaju na tvom telefonu, uz rezervnu kopiju u datoteku. Sa prijavom se čuvaju i u Google Firebase oblaku, gde ih vidiš samo ti. Više u <a href="privatnost.html">politici privatnosti</a>.</p>
+        <p data-l="en">Without signing in, your data stays on your phone, with a backup file option. When you sign in it's also kept in Google Firebase, where only you can see it. More in the <a href="privatnost.html">privacy policy</a>.</p></details>
+      <details><summary><span data-l="sr">Kako da obrišem nalog?</span><span data-l="en">How do I delete my account?</span></summary>
+        <p data-l="sr">U aplikaciji: Ja › Izmeni profil › Obriši nalog i podatke iz oblaka. Detalji su na stranici <a href="brisanje-naloga.html">brisanje naloga</a>.</p>
+        <p data-l="en">In the app: Me › Edit profile › Delete account and cloud data. Details on the <a href="brisanje-naloga.html">account deletion</a> page.</p></details>
       <details><summary><span data-l="sr">Koje države su na listi?</span><span data-l="en">Which countries are on the list?</span></summary>
         <p data-l="sr">Svih 193 članice Ujedinjenih nacija, uz Vatikan i Palestinu, ukupno 195.</p>
         <p data-l="en">All 193 United Nations members plus Vatican City and Palestine, 195 in total.</p></details>
@@ -231,7 +242,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <footer>
   <div class="wrap">
     <span>© 2026 <span data-l="sr">Atlas putovanja</span><span data-l="en">Travel Atlas</span></span>
-    <span><a href="privatnost.html"><span data-l="sr">Politika privatnosti</span><span data-l="en">Privacy policy</span></a> · <a href="https://github.com/srdjan89np/atlas-putovanja">GitHub</a></span>
+    <span><a href="https://play.google.com/store/apps/details?id=rs.atlasputovanja.app">Google Play</a> · <a href="privatnost.html"><span data-l="sr">Politika privatnosti</span><span data-l="en">Privacy policy</span></a> · <a href="brisanje-naloga.html"><span data-l="sr">Brisanje naloga</span><span data-l="en">Delete account</span></a> · <a href="https://github.com/srdjan89np/atlas-putovanja">GitHub</a></span>
   </div>
 </footer>
 
