@@ -19,6 +19,11 @@ jobs:
         with:
           node-version: 22
       - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Lockfile u logu (gzip + base64)
+        run: |
+          echo '-----BEGIN LOCK-----'
+          gzip -9c package-lock.json | base64 -w 0; echo
+          echo '-----END LOCK-----'
       - uses: actions/upload-artifact@v4
         with:
           name: package-lock
