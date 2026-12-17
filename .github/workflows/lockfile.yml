@@ -1,0 +1,25 @@
+# Pravi package-lock.json (tačne verzije paketa) bez instaliranja i bez pokretanja koda iz paketa.
+# Ručno: Actions → "package-lock" → Run workflow; fajl se preuzima iz artefakta i dodaje u repozitorijum.
+name: package-lock
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-lock
+          path: package-lock.json
