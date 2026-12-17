@@ -4266,7 +4266,7 @@ window.addEventListener("adreward", supRefresh); supRefresh();
 $("adPrivacyBtn").addEventListener("click", ()=>{ if(window.__adPrivacy) window.__adPrivacy(); });
 
 (function init(){
-  const local = lsGet(); if(local && typeof local==="object") marks=local;
+  const local = lsGet(); if(local && typeof local==="object"){ marks = {}; for(const [k,v] of Object.entries(local)) if(Object.prototype.hasOwnProperty.call(BY_CODE,k) && (v==="been" || v==="want" || v==="both")) marks[k] = v; }
   setNotes(lsGet(LS+"-notes")); prio = normPrio(lsGet(LS+"-prio"));
   try{ if(localStorage.getItem("atlas-view")==="globe") setView("globe", true); }catch(e){}
   applyLang();
@@ -4275,8 +4275,8 @@ $("adPrivacyBtn").addEventListener("click", ()=>{ if(window.__adPrivacy) window.
   let seen = false; try{ seen = localStorage.getItem("atlas-onboarded")==="1"; }catch(e){}
   if(!seen && !Object.keys(marks).length && !DEMO_URL) openOnb();
   try{ if(/AP1\./.test(location.hash)) setTimeout(()=>{ if(openFriendLink(location.hash)) history.replaceState(null, "", location.pathname + location.search); }, 600); }catch(e){}
-  if(!window.claude || !window.claude.use){
-    // samostalna verzija (GitHub Pages, mobilna aplikacija): deljenje preko sistema ili preuzimanje
+  {
+    // mobilna aplikacija (i lokalno testiranje): deljenje preko sistema ili preuzimanje
     downloads = {save: async ({filename, data})=>{
       // Android aplikacija: datoteka ide u keš aplikacije, pa se otvara sistemski meni „Deli“
       if(window.__nativeShareImage && /^image\//.test(data.type)){
@@ -4296,31 +4296,7 @@ $("adPrivacyBtn").addEventListener("click", ()=>{ if(window.__adPrivacy) window.
     }};
     $("maptools").hidden = false;
     if(typeof yrUpdateEntry==="function") setTimeout(yrUpdateEntry, 0);
-    return;
   }
-  claude.use("downloads").then(d=>{ downloads = d; $("maptools").hidden = !d; if(typeof yrUpdateEntry==="function") yrUpdateEntry(); }).catch(()=>{});
-  (async()=>{
-    const [db,user] = await Promise.all([claude.use("db"), claude.use("user")]);
-    if(!db || !user) return;
-    const id = await user.id();
-    if(!id) return;
-    docRef = db.doc("data/users/"+id+"/travel");
-    let first=true;
-    const t=setTimeout(()=>setSync(false,"syncOff"),10000);
-    docRef.onSnapshot(snap=>{
-      if(DEMO){ demoPending = snap; return; }
-      if(snap.metadata.hasPendingWrites || saving || dirty) return;
-      if(!snap.metadata.fromCache) clearTimeout(t);
-      if(snap.exists){
-        const d=snap.data(); marks={...(d.marks||{})}; if(!editing.size) setNotes(d.notes); else savedNotes=normNotes(d.notes); prio=normPrio(d.prio); mergeQuiz(d.quiz); lsSet();
-        if(!(document.activeElement && document.activeElement.dataset && document.activeElement.dataset.j)) render();
-        setSync(true,"syncSaved");
-      } else if(first && !snap.metadata.fromCache){
-        if(Object.keys(marks).length || Object.keys(notes).length || Object.keys(prio).length){ dirty=true; flush(); } else setSync(true,"syncOn");
-      }
-      if(!snap.metadata.fromCache) first=false;
-    }, ()=>{ clearTimeout(t); docRef=null; setSync(false,"syncLocal"); });
-  })();
 })();
 if(DEMO_URL) setTimeout(enterDemo, 300);
 </script>

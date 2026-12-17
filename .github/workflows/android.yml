@@ -1,4 +1,4 @@
-# Pravi APK za Android na GitHub-u — ništa ne treba instalirati na računar.
+# Pravi APK i AAB za Android na GitHub-u — ništa ne treba instalirati na računar.
 #
 # Pokreće se kad pošalješ izmene (push) ili ručno: Actions → "Android APK" → Run workflow.
 # Gotov APK: Releases (desno na stranici repozitorijuma) → najnovije izdanje → atlas-putovanja.apk.
@@ -7,9 +7,14 @@
 # Potpis: ako su u Settings → Secrets and variables → Actions upisana 4 tajna podatka
 # (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD),
 # APK se potpisuje uvek istim ključem, pa se nova verzija instalira preko stare i podaci ostaju.
-# Bez njih se pravi debug APK — svaka nova verzija tada traži deinstalaciju stare.
+# Bez njih se pravi samo debug APK kao probno izdanje (prerelease).
 #
 # Oglasi: ADMOB_APP_ID i ADMOB_BANNER_ID (takođe u Secrets). Bez njih idu Google-ovi probni oglasi.
+#
+# Bezbednost (3 odvojena posla):
+#   build   — npm paketi i Gradle; NEMA ključ za potpis i ima samo pravo čitanja repozitorijuma.
+#   sign    — samo potpisivanje gotovih fajlova (apksigner/jarsigner); ne pokreće kod iz npm paketa.
+#   release — samo objava izdanja preko gh CLI; jedini posao sa pravom pisanja.
 
 name: Android APK
 
@@ -22,26 +27,38 @@ on:
       - "scripts/**"
       - "assets/**"
       - "package.json"
+      - "package-lock.json"
       - "capacitor.config.json"
       - "admob.config.json"
       - ".github/workflows/android.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: android-apk
   cancel-in-progress: true
 
+env:
+  VERSION_NAME: 1.0.${{ github.run_number }}
+  VERSION_CODE: ${{ github.run_number }}
+
 jobs:
-  apk:
+  build:
     runs-on: ubuntu-latest
-    env:
-      VERSION_NAME: 1.0.${{ github.run_number }}
-      VERSION_CODE: ${{ github.run_number }}
-      HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    permissions:
+      contents: read
+    outputs:
+      has_key: ${{ steps.key.outputs.has_key }}
     steps:
+      - id: key
+        env:
+          HAS: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        run: echo "has_key=$HAS" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v5
         with:
@@ -52,8 +69,10 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: npm install
-        run: npm install --no-audit --no-fund
+      # Tačne verzije iz package-lock.json kad postoji; inače npm install, a nastali lockfile se čuva kao artefakt
+      - name: npm paketi
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
 
       - name: Web deo (www/, radi bez interneta)
         env:
@@ -75,57 +94,108 @@ jobs:
           sed -i -E "s/versionCode [0-9]+/versionCode ${VERSION_CODE}/; s/versionName \"[^\"]*\"/versionName \"${VERSION_NAME}\"/" android/app/build.gradle
           grep -E "versionCode|versionName" android/app/build.gradle
 
-      - name: Potpisani APK
-        if: env.HAS_KEY == 'true'
+      - name: Nepotpisani APK i AAB
+        if: steps.key.outputs.has_key == 'true'
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease bundleRelease --no-daemon
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "$GITHUB_WORKSPACE/out/"
+          cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/out/"
+
+      - name: Debug APK (nema ključa u Secrets)
+        if: steps.key.outputs.has_key != 'true'
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/out/atlas-putovanja.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned
+          path: out/
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-lock
+          path: package-lock.json
+          if-no-files-found: ignore
+
+  sign:
+    needs: build
+    if: needs.build.outputs.has_key == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned
+          path: in
+
+      - name: Potpis (samo apksigner i jarsigner)
         env:
           KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          set -e
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          umask 077
           echo "$KS" | base64 -d > "$RUNNER_TEMP/atlas.jks"
-          "$BT/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          mkdir -p out
+          "$BT/zipalign" -p -f 4 in/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" sign --ks "$RUNNER_TEMP/atlas.jks" --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS \
-            --out "$GITHUB_WORKSPACE/atlas-putovanja.apk" "$RUNNER_TEMP/aligned.apk"
-          "$BT/apksigner" verify "$GITHUB_WORKSPACE/atlas-putovanja.apk"
+            --out out/atlas-putovanja.apk "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" verify out/atlas-putovanja.apk
           # Paket za Google Play (AAB), potpisan istim ključem (upload key)
-          ./gradlew bundleRelease --no-daemon
-          jarsigner -keystore "$RUNNER_TEMP/atlas.jks" -storepass "$KS_PASS" -keypass "$KEY_PASS" \
+          jarsigner -keystore "$RUNNER_TEMP/atlas.jks" -storepass:env KS_PASS -keypass:env KEY_PASS \
             -sigalg SHA256withRSA -digestalg SHA-256 \
-            -signedjar "$GITHUB_WORKSPACE/atlas-putovanja.aab" app/build/outputs/bundle/release/app-release.aab "$KEY_ALIAS"
+            -signedjar out/atlas-putovanja.aab in/app-release.aab "$KEY_ALIAS"
           rm -f "$RUNNER_TEMP/atlas.jks"
-
-      - name: Debug APK (nema ključa u Secrets)
-        if: env.HAS_KEY != 'true'
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/atlas-putovanja.apk"
 
       - uses: actions/upload-artifact@v4
         with:
           name: atlas-putovanja-${{ env.VERSION_NAME }}
-          path: |
-            atlas-putovanja.apk
-            atlas-putovanja.aab
-          if-no-files-found: warn
+          path: out/
+          if-no-files-found: error
+
+  release:
+    needs: [build, sign]
+    if: always() && needs.build.result == 'success' && (needs.sign.result == 'success' || needs.sign.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Preuzmi potpisane fajlove
+        if: needs.build.outputs.has_key == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: atlas-putovanja-${{ env.VERSION_NAME }}
+          path: out
+
+      - name: Preuzmi debug APK
+        if: needs.build.outputs.has_key != 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: unsigned
+          path: out
 
       - name: Izdanje na GitHub-u (Releases)
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v${{ env.VERSION_NAME }}
-          name: Atlas putovanja ${{ env.VERSION_NAME }}
-          body: |
-            APK za Android. Na telefonu otvori ovu stranicu, preuzmi **atlas-putovanja.apk** i instaliraj
-            (prvi put Android traži dozvolu „Instaliraj nepoznate aplikacije" za pregledač).
-            ${{ env.HAS_KEY != 'true' && 'Ovo je debug verzija — pre instalacije nove verzije obriši staru.' || '' }}
-          files: |
-            atlas-putovanja.apk
-            atlas-putovanja.aab
-          fail_on_unmatched_files: false
-          make_latest: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_KEY: ${{ needs.build.outputs.has_key }}
+        run: |
+          set -e
+          cat > notes.md <<'EOF'
+          APK za Android. Na telefonu otvori ovu stranicu, preuzmi **atlas-putovanja.apk** i instaliraj
+          (prvi put Android traži dozvolu „Instaliraj nepoznate aplikacije" za pregledač).
+          EOF
+          if [ "$HAS_KEY" = "true" ]; then FLAGS="--latest"; else FLAGS="--prerelease"; echo "Ovo je probna (debug) verzija." >> notes.md; fi
+          gh release create "v${VERSION_NAME}" out/* \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Atlas putovanja ${VERSION_NAME}" --notes-file notes.md $FLAGS
