@@ -69,10 +69,12 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      # Tačne verzije iz package-lock.json kad postoji; inače npm install, a nastali lockfile se čuva kao artefakt
+      # Tačne verzije iz package-lock.json (sa proverom heša). Instalacione skripte paketa se ne pokreću,
+      # osim za sharp (treba ga @capacitor/assets za ikonice i splash).
       - name: npm paketi
         run: |
-          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm rebuild sharp
 
       - name: Web deo (www/, radi bez interneta)
         env:
@@ -119,11 +121,6 @@ jobs:
           path: out/
           if-no-files-found: error
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: package-lock
-          path: package-lock.json
-          if-no-files-found: ignore
 
   sign:
     needs: build
