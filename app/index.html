@@ -475,6 +475,13 @@ html.native .rate{bottom:calc(var(--ad-h) + var(--nav-h) + 12px)}
 .cities span{font-size:13px;padding:4px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 .cities span.cap{border-color:var(--been);color:var(--been);font-weight:700}
 /* Dnevni izazov */
+.qduel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0 4px}
+.qduel>div{display:grid;gap:2px;padding:10px 8px;border-radius:14px;background:var(--surface-2,rgba(127,127,127,.08));text-align:center}
+.qduel>div.win{background:var(--accent-soft);outline:1.5px solid var(--accent)}
+.qduel b{font-size:1.35rem}.qduel span{font-size:.8rem;opacity:.8}.qduel i{font-style:normal;font-weight:700;opacity:.6}
+.qduel-res{text-align:center;font-weight:600;margin:6px 0 0}
+.qduel-btn{display:block;width:100%;margin-top:12px}
+.daily.duel{border-color:#E0A21B;background:rgba(245,184,46,.14)}
 .daily{display:grid;gap:6px;padding:16px;border-radius:14px;border:1.5px solid var(--accent);background:var(--accent-soft);margin-bottom:12px}
 .daily strong{font-family:var(--f-display);font-size:18px}
 .daily small{color:var(--muted);font-size:13px}
@@ -1234,6 +1241,11 @@ const T = {
   wDanger:"Ne putovati (savet za putovanja)", wRisk:"Preispitajte putovanje (savet za putovanja)", wNote:"Predlozi ne obuhvataju države sa upozorenjem za putovanja (stanje: novembar 2026).",
   mTitle:"Ovog meseca", mText:"Države sa tvoje liste želja kojima je ovo najbolje vreme za posetu.", mNone:"Nijednoj državi sa tvoje liste želja ovo nije najbolje vreme za posetu.", mOther:"Još država kojima je ovo najbolje vreme", privacy:"Politika privatnosti",
   qCap:"Koji je glavni grad ove države?", qCapRev:"Kojoj državi je ovo glavni grad?", qRight:"Tačno.", qWrong:"Netačno. Tačan odgovor: {a}", qNext:"Dalje", qFinish:"Rezultat",
+  dlTitle:"Kviz duel", dlChallenge:"Izazovi prijatelja na duel", dlBack:"Uzvrati izazov", dlFriend:"Prijatelj", dlYou:"Ti",
+  dlInvite:"{n} ima {p} poena ({s}/10). Odgovori na ista pitanja i probaj da pobediš!", dlPlay:"Igraj duel", dlNo:"Ne sada",
+  dlWin:"Pobeda! Bolji si u ovom duelu.", dlLose:"{n} je ovog puta bolji. Uzvrati izazov!", dlTie:"Nerešeno! Isti broj poena.",
+  dlMsg:"Izazivam te na kviz duel u Atlasu putovanja ({m}) — ja imam {p} poena. Možeš li bolje? {l}",
+  dlBackMsg:"Uzvraćam izazov u Atlasu putovanja ({m}) — imam {p} poena na istim pitanjima. {l}", dlCopied:"Poruka sa izazovom je kopirana.",
   qScore:"Tačnih odgovora: {s} od {n}", qMyT:"Tvoji rezultati", qStStreak:"dana zaredom", qStLong:"najduži niz", qStBest:"najviše poena", qBest:"Najbolji rezultat: {s} poena", qNoBest:"Još nije igrano", qAgain:"Igraj ponovo", qOther:"Druga vrsta kviza", qProg:"Pitanje {i} od {n}", qQuit:"Prekini",
   howTo:"Kako radi", adLabel:"Reklama · 320×50", adAria:"Reklama", skip:"Preskoči", back:"Nazad", next:"Dalje", start:"Počni",
   o1t:"Dobro došli u Atlas putovanja", o1p:"Vodi evidenciju o svim obiđenim državama i onima koje tek želiš da vidiš. Svih 195 država na jednom mestu.",
@@ -1296,6 +1308,11 @@ const T = {
   wDanger:"Do not travel (travel advisory)", wRisk:"Reconsider travel (travel advisory)", wNote:"Suggestions leave out countries with a travel warning (as of November 2026).",
   mTitle:"This month", mText:"Countries on your wish list that are best to visit right now.", mNone:"None of the countries on your wish list are at their best this month.", mOther:"More countries at their best right now", privacy:"Privacy policy",
   qCap:"What is the capital of this country?", qCapRev:"Which country has this capital?", qRight:"Correct.", qWrong:"Not quite. Correct answer: {a}", qNext:"Next", qFinish:"See result",
+  dlTitle:"Quiz duel", dlChallenge:"Challenge a friend to a duel", dlBack:"Challenge back", dlFriend:"Your friend", dlYou:"You",
+  dlInvite:"{n} scored {p} points ({s}/10). Answer the same questions and try to win!", dlPlay:"Play the duel", dlNo:"Not now",
+  dlWin:"You win! You beat your friend in this duel.", dlLose:"{n} wins this time. Challenge them back!", dlTie:"It's a tie! Same score.",
+  dlMsg:"I challenge you to a quiz duel in Travel Atlas ({m}) — I scored {p} points. Can you beat it? {l}",
+  dlBackMsg:"Challenging you back in Travel Atlas ({m}) — I scored {p} points on the same questions. {l}", dlCopied:"Challenge message copied.",
   qScore:"Correct answers: {s} of {n}", qMyT:"Your results", qStStreak:"day streak", qStLong:"longest streak", qStBest:"best score", qBest:"Best score: {s} points", qNoBest:"Not played yet", qAgain:"Play again", qOther:"Change quiz type", qProg:"Question {i} of {n}", qQuit:"Quit",
   howTo:"How it works", adLabel:"Ad · 320×50", adAria:"Advertisement", skip:"Skip", back:"Back", next:"Next", start:"Get started",
   o1t:"Welcome to Travel Atlas", o1p:"Keep track of every country you've visited and the ones you still want to see. All 195 countries in one place.",
@@ -1983,21 +2000,65 @@ function quizAnswer(code){
   if(code === quiz.qs[quiz.i].code){ quiz.score++; quiz.last = Q_BASE + Math.round(Q_BONUS * left / Q_LIMIT); quiz.points += quiz.last; }
   renderQuiz();
 }
-function startQuiz(mode){
+// Svaka igra ima seme: isto seme + isti režim = ista pitanja, pa se rezultat može poslati prijatelju na duel.
+function startQuiz(mode, seed, duel){
+  seed = /^[a-z0-9]{6,12}$/.test(seed||"") ? seed : Math.random().toString(36).slice(2,10).padEnd(8,"0");
+  const rnd = seeded("duel-" + mode + "-" + seed), shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const SORTED = COUNTRIES.slice().sort((a,b)=>a.code<b.code ? -1 : 1);
   const caps = n => Array.from({length:n}, (_, i) => i%2 ? "capRev" : "cap");
   // mešano: uvek 5 zastava i 5 glavnih gradova, izmešanim redom
   const types = shuffle(mode==="shape" ? Array(10).fill("shape") : mode==="flags" ? Array(10).fill("flag") : mode==="caps" ? caps(10) : flagSupport() ? [...Array(5).fill("flag"), ...caps(5)] : caps(10));
-  const pool = shuffle(COUNTRIES.filter(c=>INFO[c.code] && (mode!=="shape" || shapeOf(c.code)))).slice(0,10);
-  quizStop();
-  Object.assign(quiz, {mode, i:0, score:0, points:0, ms:0, ans:null, left:Q_LIMIT, last:0, recorded:false});
+  const pool = shuffle(SORTED.filter(c=>INFO[c.code] && (mode!=="shape" || shapeOf(c.code)))).slice(0,10);
+  quizStop(); duelPending = null;
+  Object.assign(quiz, {mode, i:0, score:0, points:0, ms:0, ans:null, left:Q_LIMIT, last:0, recorded:false, seed, duel: duel || null});
   quiz.qs = pool.map((c, i)=>{
     const type = types[i];
     const ok = x => x.code!==c.code && INFO[x.code] && INFO[x.code].cap!==INFO[c.code].cap;
-    let same = shuffle(COUNTRIES.filter(x=>x.cont===c.cont && ok(x))).slice(0,3);
-    if(same.length < 3) same = same.concat(shuffle(COUNTRIES.filter(x=>x.cont!==c.cont && ok(x))).slice(0, 3-same.length));
+    let same = shuffle(SORTED.filter(x=>x.cont===c.cont && ok(x))).slice(0,3);
+    if(same.length < 3) same = same.concat(shuffle(SORTED.filter(x=>x.cont!==c.cont && ok(x))).slice(0, 3-same.length));
     return {type, code:c.code, opts: shuffle([c.code, ...same.map(x=>x.code)])};
   });
   renderQuiz();
+}
+// Duel: "AQ1.<seme>.<režim>.<poeni>.<tačnih>[.<ime>]" — prijatelj dobija ista pitanja i vidi oba rezultata.
+const DUEL_MODES = ["flags","caps","shape","mix"];
+let duelPending = null;
+function duelCode(){
+  const name = (($("cmpName") && $("cmpName").value) || "").trim().slice(0,24);
+  return ["AQ1", quiz.seed, quiz.mode, quiz.points, quiz.score].join(".") + (name ? "." + b64u(new TextEncoder().encode(name)) : "");
+}
+function readDuel(text){
+  const m = String(text||"").match(/AQ1\.([a-z0-9]{6,12})\.(flags|caps|shape|mix)\.(\d{1,5})\.(\d{1,2})(?:\.([A-Za-z0-9_-]+))?/); if(!m) return null;
+  let name = ""; if(m[5]) try{ name = new TextDecoder().decode(unb64u(m[5])).trim().slice(0,24); }catch(e){}
+  const pts = Math.min(+m[3], 10*(Q_BASE+Q_BONUS)), score = Math.min(+m[4], 10);
+  return {seed:m[1], mode:m[2], pts, score, name, code:m[0]};
+}
+const duelModeName = m => t({flags:"qFlags", caps:"qCaps", shape:"qShapes", mix:"qMix"}[m]);
+function duelCardHTML(){
+  const d = duelPending; if(!d) return "";
+  const who = d.name ? esc(d.name) : t("dlFriend");
+  return `<div class="daily duel"><div class="drow"><strong>${t("dlTitle")} · ${esc(duelModeName(d.mode))}</strong></div>
+    <small>${fill(t("dlInvite"), {n:who, p:nf.format(d.pts), s:d.score})}</small>
+    <div class="drow"><button type="button" class="link" data-duelno>${t("dlNo")}</button><button type="button" class="onb-next" data-duelgo>${t("dlPlay")}</button></div></div>`;
+}
+function duelResultHTML(){
+  const d = quiz.duel; if(!d) return "";
+  const who = d.name ? esc(d.name) : t("dlFriend"), me = quiz.points;
+  const res = me > d.pts ? t("dlWin") : me < d.pts ? fill(t("dlLose"), {n:who}) : t("dlTie");
+  return `<div class="qduel"><div class="${me>=d.pts ? "win" : ""}"><b>${nf.format(me)}</b><span>${t("dlYou")} · ${quiz.score}/10</span></div><i>vs</i><div class="${d.pts>=me ? "win" : ""}"><b>${nf.format(d.pts)}</b><span>${who} · ${d.score}/10</span></div></div><p class="qduel-res">${res}</p>`;
+}
+async function shareDuel(){
+  const link = CMP_URL + duelCode();
+  const text = fill(t(quiz.duel ? "dlBackMsg" : "dlMsg"), {p:nf.format(quiz.points), m:duelModeName(quiz.mode), l:link});
+  try{
+    if(window.__nativeShareText){ await window.__nativeShareText(text, t("dlTitle")); return; }
+    if(navigator.share){ await navigator.share({text}); return; }
+  }catch(e){ if(e && e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(text); toast(t("dlCopied")); }catch(e){ toast(link); }
+}
+function openDuel(d){
+  duelPending = d; quizStop(); quiz.mode = null; setPage("quiz"); renderQuiz();
+  setTimeout(()=>{ const c = document.querySelector(".duel"); if(c) c.scrollIntoView({block:"center", behavior:"smooth"}); }, 300);
 }
 function myQuizHTML(){
   const best = Math.max(0, ...["flags","caps","shape","mix","daily"].map(m=>quizBest(m)));
@@ -2014,7 +2075,7 @@ function renderQuiz(){
     const daily = `<div class="daily"><div class="drow"><strong>${t("dTitle")} · ${esc(dayTxt)}</strong>${stTxt ? `<small>${esc(stTxt)}</small>` : ""}</div>
       ${dd!=null ? `<div class="drow"><span class="dres">${fill(t("dDone"), {s:nf.format(dd)})}</span><small>${t("dTomorrow")}</small></div>`
         : `<small>${t("dText")}</small><div class="drow"><span></span><button type="button" class="onb-next" data-daily>${t("dPlay")}</button></div>`}</div>`;
-    box.innerHTML = `<h2 class="sech">${t("qTitle")}</h2>${daily}${myQuizHTML()}<p class="secp">${t("qIntro")}</p><div class="qmodes">` +
+    box.innerHTML = `<h2 class="sech">${t("qTitle")}</h2>${duelCardHTML()}${daily}${myQuizHTML()}<p class="secp">${t("qIntro")}</p><div class="qmodes">` +
       modes.map(([m,l])=>{ const b = quizBest(m); return `<button type="button" class="qmode" data-qmode="${m}"><strong>${l}</strong><small>${b ? fill(t("qBest"), {s:nf.format(b)}) : t("qNoBest")}</small></button>`; }).join("") +
       `</div><p class="secp qrules">${fill(t("qRules"), {b:Q_BASE, x:Q_BONUS, s:Q_LIMIT/1000})}</p>`;
     return;
@@ -2024,14 +2085,17 @@ function renderQuiz(){
     if(!quiz.recorded){
       quiz.recorded = true;
       if(quiz.score===quiz.qs.length) try{ localStorage.setItem("atlas-quiz-perfect", "1"); }catch(e){}
+      if(quiz.score >= 8) reviewMoment("quiz");
       if(quiz.mode==="daily"){ const dd = dailyData(); if(dd[dayKey()]==null){ dd[dayKey()] = quiz.points; try{ localStorage.setItem("atlas-quiz-daily", JSON.stringify(dd)); }catch(e){} } }
       announce = true; renderAch(); changed();
     }
     box.innerHTML = `<h2 class="sech">${t("qTitle")}</h2><div class="qcard qend"><div class="qbig">${nf.format(quiz.points)}</div><p class="qof">${fill(t("qOf"), {n:nf.format(max)})}</p>
       <div class="qstats"><div><b>${quiz.score}/${quiz.qs.length}</b><span>${t("qCorrect")}</span></div><div><b>${fmtTime(quiz.ms)}</b><span>${t("qTimeUsed")}</span></div></div>
+      ${duelResultHTML()}
       <p class="secp">${quiz.points > before && quiz.points > 0 ? t("qNewBest") : fill(t("qBest"), {s:nf.format(best)})}</p>
       ${quiz.mode==="daily" ? `<p class="secp">${t("dTomorrow")}${dailyStreak() ? " " + esc(streakTxt(dailyStreak())) : ""}${dailyBest() ? " · " + esc(bestTxtD(dailyBest())) : ""}</p>` : ""}
-      <div class="qrow">${quiz.mode==="daily" ? "" : `<button type="button" class="onb-next" data-qmode="${quiz.mode}">${t("qAgain")}</button>`}<button type="button" class="onb-back" data-qquit>${t("qOther")}</button></div></div>`;
+      <div class="qrow">${quiz.mode==="daily" ? "" : `<button type="button" class="onb-next" data-qmode="${quiz.mode}">${t("qAgain")}</button>`}<button type="button" class="onb-back" data-qquit>${t("qOther")}</button></div>
+      ${DUEL_MODES.includes(quiz.mode) ? `<button type="button" class="savebtn qduel-btn" data-qduel>${t(quiz.duel ? "dlBack" : "dlChallenge")}</button>` : ""}</div>`;
     return;
   }
   const q = quiz.qs[quiz.i], c = BY_CODE[q.code], done = quiz.ans !== null;
@@ -2219,6 +2283,7 @@ function cmpMapSVG(both, me, them, f){
 }
 // Otvoren link prijatelja (iz aplikacije ili sa veba): sačuvaj kod i prikaži poređenje
 function openFriendLink(url){
+  const du = readDuel(decodeURIComponent(String(url||""))); if(du){ openDuel(du); return true; }
   const fr = readCode(decodeURIComponent(String(url||""))); if(!fr) return false;
   try{ localStorage.setItem("atlas-friend", fr.code); }catch(e){}
   setMeTab("stats"); setPage("ach"); const md = document.querySelector(".cmpmore"); if(md) md.open = false; renderCompare(); toast(t("cmpOpened"));
@@ -3290,12 +3355,23 @@ async function autoRestore(){
 }
 
 // Ocena u Google Play: jednom, kad korisnik označi 5. obiđenu državu
-function maybeReview(){
+// Google-ov prozor za ocenu (In-App Review) se nudi u lepom trenutku: novi okrugli broj obiđenih država
+// (10, 20, 30…), odličan kviz (8+ tačnih), treće upisano putovanje ili ostvaren godišnji cilj.
+// Najviše 3 pokušaja, bar 21 dan razmaka; Google sam odlučuje da li će prozor zaista prikazati.
+let reviewBeen = null;
+function reviewMoment(why){
   if(DEMO || !window.__nativeReview) return;
-  try{ if(localStorage.getItem("atlas-review")) return; }catch(e){ return; }
+  let st = {}; try{ st = JSON.parse(localStorage.getItem("atlas-review2") || "{}") || {}; }catch(e){ return; }
+  if((st.n||0) >= 3 || (st.t && Date.now() - st.t < 21*864e5)) return;
   if(COUNTRIES.filter(c=>isBeen(c.code)).length < 5) return;
-  try{ localStorage.setItem("atlas-review", new Date().toISOString()); }catch(e){}
-  setTimeout(()=>{ window.__nativeReview().catch(()=>{}); }, 1800);
+  st = {n:(st.n||0)+1, t:Date.now(), why};
+  try{ localStorage.setItem("atlas-review2", JSON.stringify(st)); }catch(e){}
+  setTimeout(()=>{ window.__nativeReview().catch(()=>{}); }, 1500);
+}
+function maybeReview(){
+  const b = COUNTRIES.filter(c=>isBeen(c.code)).length;
+  if(reviewBeen !== null && b > reviewBeen && b >= 10 && Math.floor(b/10) > Math.floor(reviewBeen/10)) reviewMoment("been" + b);
+  reviewBeen = b;
 }
 
 function nativeReady(){
@@ -3472,6 +3548,9 @@ document.addEventListener("click", e=>{
   if(b.dataset.share){ exportMap(b.dataset.share); return; }
   if(b.dataset.page){ if(b.hasAttribute("data-goset")) setMeTab("set"); else if(b.dataset.page==="ach" && b.closest(".bnav")) setMeTab(meTab); setPage(b.dataset.page); if(b.hasAttribute("data-goset")) window.scrollTo({top:0}); return; }
   if(b.dataset.qmode){ startQuiz(b.dataset.qmode); return; }
+  if(b.hasAttribute("data-qduel")){ shareDuel(); return; }
+  if(b.hasAttribute("data-duelgo")){ const d = duelPending; if(d) startQuiz(d.mode, d.seed, d); return; }
+  if(b.hasAttribute("data-duelno")){ duelPending = null; renderQuiz(); return; }
   if(b.hasAttribute("data-qquit")){
     // dnevni izazov se igra jednom: prekid upisuje poene osvojene do tada
     if(quiz.mode==="daily" && !quiz.recorded && quiz.i < quiz.qs.length){ const dd = dailyData(); if(dd[dayKey()]==null){ dd[dayKey()] = quiz.points; try{ localStorage.setItem("atlas-quiz-daily", JSON.stringify(dd)); }catch(e){} changed(); } }
@@ -4039,7 +4118,7 @@ function goalCheck(){
   if(DEMO) return;
   const y = String(new Date().getFullYear()), x = extraGet(), g = x.goal;
   if(!g || g.y!==y || g.done) return;
-  if(goalProgress(y) >= g.n){ x.goal.done = true; extraSet(x); setTimeout(()=>toast(t("glDoneToast")), 400); }
+  if(goalProgress(y) >= g.n){ x.goal.done = true; extraSet(x); setTimeout(()=>toast(t("glDoneToast")), 400); reviewMoment("goal"); }
 }
 document.addEventListener("click", e=>{
   const b = e.target.closest("[data-nx],[data-gl]"); if(!b) return;
@@ -4421,7 +4500,7 @@ $("adPrivacyBtn").addEventListener("click", ()=>{ if(window.__adPrivacy) window.
   setSync(false,"syncLocal");
   let seen = false; try{ seen = localStorage.getItem("atlas-onboarded")==="1"; }catch(e){}
   if(!seen && !Object.keys(marks).length && !DEMO_URL) openOnb();
-  try{ if(/AP1\./.test(location.hash)) setTimeout(()=>{ if(openFriendLink(location.hash)) history.replaceState(null, "", location.pathname + location.search); }, 600); }catch(e){}
+  try{ if(/A[PQ]1\./.test(location.hash)) setTimeout(()=>{ if(openFriendLink(location.hash)) history.replaceState(null, "", location.pathname + location.search); }, 600); }catch(e){}
   {
     // mobilna aplikacija (i lokalno testiranje): deljenje preko sistema ili preuzimanje
     downloads = {save: async ({filename, data})=>{

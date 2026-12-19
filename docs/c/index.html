@@ -39,11 +39,18 @@ small{display:block;color:var(--muted);margin-top:14px}
 (function(){
   var en = !/^sr|^hr|^bs|^sh/i.test(navigator.language || "");
   if(en){ document.documentElement.lang = "en"; document.querySelectorAll("[data-en]").forEach(function(e){ e.textContent = e.getAttribute("data-en"); }); document.title = "Compare travels · Travel Atlas"; }
-  var m = decodeURIComponent(location.hash || "").match(/AP1\.[A-Za-z0-9_.-]+/);
+  var m = decodeURIComponent(location.hash || "").match(/A[PQ]1\.[A-Za-z0-9_.-]+/);
   var code = m ? m[0] : "";
+  var duel = code.indexOf("AQ1.") === 0, parts = code.split(".");
   var name = "";
-  try{ var parts = code.split("."); if(parts[2]){ var b = parts[2].replace(/-/g,"+").replace(/_/g,"/"); while(b.length % 4) b += "="; name = decodeURIComponent(escape(atob(b))); } }catch(e){}
-  if(name){ var h = document.getElementById("h"); h.textContent = en ? name + " wants to compare travels with you" : name + " te poziva da uporedite putovanja"; }
+  try{ var nb = duel ? parts[5] : parts[2]; if(nb){ var b = nb.replace(/-/g,"+").replace(/_/g,"/"); while(b.length % 4) b += "="; name = decodeURIComponent(escape(atob(b))); } }catch(e){}
+  var h = document.getElementById("h"), p = document.getElementById("p");
+  if(duel){
+    var pts = parseInt(parts[3], 10) || 0, who = name || (en ? "A friend" : "Prijatelj");
+    h.textContent = en ? who + " challenges you to a quiz duel" : who + " te izaziva na kviz duel";
+    p.textContent = en ? who + " scored " + pts + " points. Open the link in the Travel Atlas app, answer the same questions and see who wins." : who + " ima " + pts + " poena. Otvori link u aplikaciji Atlas putovanja, odgovori na ista pitanja i vidi ko je bolji.";
+    document.title = en ? "Quiz duel · Travel Atlas" : "Kviz duel · Atlas putovanja";
+  } else if(name){ h.textContent = en ? name + " wants to compare travels with you" : name + " te poziva da uporedite putovanja"; }
   var play = "https://play.google.com/store/apps/details?id=rs.atlasputovanja.app";
   var android = /Android/i.test(navigator.userAgent);
   var open = document.getElementById("open");
