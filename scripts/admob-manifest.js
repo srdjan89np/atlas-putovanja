@@ -105,3 +105,28 @@ if (fs.existsSync(gs)) {
   }
   console.log("Widget: AtlasWidget 2×2");
 }
+
+// Slike iz dnevnika (files/photos) ne idu u Google rezervnu kopiju u oblaku (ostaju samo na telefonu);
+// pri prenosu na novi telefon kablom/uređaj-na-uređaj se prenose.
+{
+  const res = path.join(__dirname, "..", "android", "app", "src", "main", "res", "xml");
+  fs.mkdirSync(res, { recursive: true });
+  fs.writeFileSync(path.join(res, "atlas_backup_rules.xml"), `<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="file" path="photos/" />
+</full-backup-content>
+`);
+  fs.writeFileSync(path.join(res, "atlas_extraction_rules.xml"), `<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="photos/" />
+    </cloud-backup>
+</data-extraction-rules>
+`);
+  let mx = fs.readFileSync(file, "utf8");
+  if (!mx.includes("atlas_backup_rules")) {
+    mx = mx.replace(/<application\b/, '<application android:fullBackupContent="@xml/atlas_backup_rules" android:dataExtractionRules="@xml/atlas_extraction_rules"');
+    fs.writeFileSync(file, mx);
+  }
+  console.log("Backup: slike isključene iz rezervne kopije u oblaku");
+}

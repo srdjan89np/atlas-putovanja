@@ -126,6 +126,22 @@ const bridge = `<script>
     remove: function () { return FA.deleteUser(); }
   };
 
+  // Slike iz dnevnika: unutrašnja memorija aplikacije (files/photos), bez slanja u oblak.
+  if (FS) {
+    var PDIR = "photos/";
+    var okName = function (n) { return /^[a-z0-9]{8,24}(_t)?$/.test(n); };
+    window.__nativePhotos = {
+      put: function (n, b64) { if (!okName(n)) return Promise.reject(new Error("name")); return FS.writeFile({ path: PDIR + n + ".jpg", data: b64, directory: "DATA", recursive: true }); },
+      url: function (n) {
+        if (!okName(n)) return Promise.resolve(null);
+        return FS.getUri({ path: PDIR + n + ".jpg", directory: "DATA" }).then(function (r) {
+          var C = window.Capacitor; return C && C.convertFileSrc ? C.convertFileSrc(r.uri) : r.uri;
+        });
+      },
+      del: function (n) { if (!okName(n)) return Promise.resolve(); return FS.deleteFile({ path: PDIR + n + ".jpg", directory: "DATA" }).catch(function () {}); }
+    };
+  }
+
   // Rezervna kopija i slika mape: datoteka se upiše u keš aplikacije i otvori se Android „Deli“.
   if (FS && SH) {
     window.__nativeExport = function (name, text) {

@@ -475,6 +475,30 @@ html.native .rate{bottom:calc(var(--ad-h) + var(--nav-h) + 12px)}
 .cities span{font-size:13px;padding:4px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 .cities span.cap{border-color:var(--been);color:var(--been);font-weight:700}
 /* Dnevni izazov */
+.stamp.ph.phok{background-size:cover!important;background-position:center!important;position:relative;overflow:hidden}
+.stamp.ph.phok::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.64));border-radius:inherit;pointer-events:none}
+.stamp.ph.phok>*{position:relative;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.stamp.ph.phok .syear{border-color:rgba(255,255,255,.7)!important}
+.jph{margin:2px 0 10px}.jplbl{font-weight:700;font-size:.9rem;margin-bottom:6px}.jplbl span{font-weight:600;opacity:.6}
+.jphotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.jpi{aspect-ratio:1;border:0;padding:0;border-radius:10px;background:var(--line) center/cover no-repeat;position:relative;cursor:pointer}
+.jpi.main::after{content:"★";position:absolute;left:4px;top:4px;font-size:11px;line-height:1;color:#fff;background:rgba(0,0,0,.55);padding:3px 5px;border-radius:7px}
+.jpi.phmiss{background:repeating-linear-gradient(45deg,var(--line),var(--line) 6px,transparent 6px,transparent 12px)}
+.jpadd{aspect-ratio:1;border-radius:10px;border:2px dashed var(--accent);display:grid;place-items:center;text-align:center;color:var(--accent);font-weight:700;font-size:.72rem;line-height:1.2;cursor:pointer;padding:2px}
+.jpadd b{font-size:1.4rem;display:block}.jpadd input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.jpadd:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.jphint{display:block;margin-top:5px;font-size:.75rem;opacity:.65}
+#phv{position:fixed;inset:0;z-index:9000;background:#05080F;display:flex;flex-direction:column;color:#fff;touch-action:pan-y}
+#phv[hidden]{display:none}body.phv-on{overflow:hidden}
+#phv .pht{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}
+#phv .phs{flex:1;display:grid;place-items:center;min-height:0;position:relative}
+#phvImg{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#phv button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:22px;padding:10px 16px;font:inherit;font-weight:700;min-height:44px}
+#phv button:disabled{opacity:.35}
+#phv .phn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;font-size:1.5rem;border-radius:50%}
+#phvPrev{left:8px}#phvNext{right:8px}
+#phv .phb{display:flex;gap:10px;justify-content:center;padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
+#phvDel[data-sure]{background:#C8434B}
 .qduel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0 4px}
 .qduel>div{display:grid;gap:2px;padding:10px 8px;border-radius:14px;background:var(--surface-2,rgba(127,127,127,.08));text-align:center}
 .qduel>div.win{background:var(--accent-soft);outline:1.5px solid var(--accent)}
@@ -1183,6 +1207,11 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
   </div>
 </div>
 
+<div id="phv" hidden role="dialog" aria-modal="true" aria-labelledby="phvCnt">
+  <div class="pht"><b id="phvCnt"></b><button type="button" data-pha="close" id="phvClose" data-i18n-aria="phClose" aria-label="Zatvori">✕</button></div>
+  <div class="phs"><img id="phvImg" alt=""><button type="button" class="phn" id="phvPrev" data-pha="prev" data-i18n-aria="phPrev" aria-label="Prethodna">‹</button><button type="button" class="phn" id="phvNext" data-pha="next" data-i18n-aria="phNext" aria-label="Sledeća">›</button></div>
+  <div class="phb"><button type="button" id="phvCover" data-pha="cover"></button><button type="button" id="phvDel" data-pha="del"></button></div>
+</div>
 <script>
 
 /* ---------- jezik / language ---------- */
@@ -1195,6 +1224,9 @@ const T = {
   moreInfo:"Više informacija", wantVisit:"Želim da posetim", visitedL:"Obiđeno",
   fCap:"Glavni grad", fPop:"Stanovništvo", fArea:"Površina", fDens:"Gustina", fCur:"Valuta", fLang:"Jezik", fTel:"Pozivni broj", fSide:"Saobraćaj",
   left:"vozi se levom stranom", right:"vozi se desnom stranom", perKm:"st./km²",
+  phLbl:"Slike", phAdd:"Dodaj slike", phOpen:"Otvori sliku {n}", phCover:"Naslovna", phSetCover:"Postavi za naslovnu", phCoverSet:"Naslovna slika je promenjena.",
+  phDel:"Obriši", phAdding:"Dodajem slike… {i}/{n}", phAdded:"Dodato slika: {n}", phErr:"Neke slike nisu mogle da se dodaju.", phClose:"Zatvori", phPrev:"Prethodna", phNext:"Sledeća",
+  phLocal:"Slike se čuvaju samo na ovom telefonu.", phMiss:"Slika nije na ovom telefonu",
   myTrip:"Moja putovanja", year:"Godina", cities:"Gradovi", citiesPh:"npr. Rim, Firenca", note:"Beleška", notePh:"Šta pamtiš sa ovog putovanja?",
   people:"stanovnika", clickMore:"Klikni za više", closest:"Najbliže", whole:"u celosti",
   making:"Pravim sliku…", saved:"Slika je sačuvana. Podeli je iz galerije na Instagramu, Fejsbuku ili WhatsAppu.", wait:"Sačekaj trenutak pa probaj ponovo", cantSave:"Slika trenutno ne može da se sačuva",
@@ -1262,6 +1294,9 @@ const T = {
   moreInfo:"More info", wantVisit:"Want to visit", visitedL:"Visited",
   fCap:"Capital", fPop:"Population", fArea:"Area", fDens:"Density", fCur:"Currency", fLang:"Language", fTel:"Calling code", fSide:"Driving",
   left:"drives on the left", right:"drives on the right", perKm:"/km²",
+  phLbl:"Photos", phAdd:"Add photos", phOpen:"Open photo {n}", phCover:"Cover", phSetCover:"Set as cover", phCoverSet:"Cover photo changed.",
+  phDel:"Delete", phAdding:"Adding photos… {i}/{n}", phAdded:"Photos added: {n}", phErr:"Some photos couldn't be added.", phClose:"Close", phPrev:"Previous", phNext:"Next",
+  phLocal:"Photos are stored only on this phone.", phMiss:"Photo isn't on this phone",
   myTrip:"My trips", year:"Year", cities:"Cities", citiesPh:"e.g. Rome, Florence", note:"Note", notePh:"What do you remember from this trip?",
   people:"people", clickMore:"Click for more", closest:"Closest", whole:"completed",
   making:"Creating image…", saved:"Image saved. Share it from your gallery to Instagram, Facebook or WhatsApp.", wait:"Wait a moment and try again", cantSave:"The image can't be saved right now",
@@ -1729,6 +1764,122 @@ const STAMP_SHORT = {
   en:{BA:"Bosnia",MK:"N. Macedonia",GB:"UK",KP:"N. Korea",KR:"S. Korea",SA:"Saudi Arabia",AE:"UAE",CF:"CAR",GQ:"Eq. Guinea",ST:"São Tomé",ZA:"S. Africa",AG:"Antigua",DO:"Dominican Rep.",KN:"St Kitts",VC:"St Vincent",TT:"Trinidad",US:"USA",PG:"Papua NG",CD:"DR Congo"}
 };
 function stampName(c){ return (STAMP_SHORT[lang==="en" ? "en" : "sr"] || {})[c.code] || c.name; }
+/* ---------- slike u dnevniku: čuvaju se samo na ovom telefonu (nisu u oblaku ni u rezervnoj kopiji) ---------- */
+const PH_ID = /^[a-z0-9]{8,24}$/;
+const phUrls = new Map();            // "id" / "id_t" -> adresa za <img>
+const draftPh = new Set();           // slike dodate u nesačuvano putovanje (brišu se ako se izmena odbaci)
+let idbP = null;
+function idb(){
+  return idbP || (idbP = new Promise((ok, bad)=>{ const r = indexedDB.open("atlas-photos", 1); r.onupgradeneeded = ()=>r.result.createObjectStore("p"); r.onsuccess = ()=>ok(r.result); r.onerror = ()=>bad(r.error); }));
+}
+async function idbDo(mode, fn){ const db = await idb(); return new Promise((ok, bad)=>{ const tx = db.transaction("p", mode), rq = fn(tx.objectStore("p")); tx.oncomplete = ()=>ok(rq && rq.result); tx.onerror = ()=>bad(tx.error); }); }
+async function photoPut(name, dataUrl){
+  const b64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+  if(window.__nativePhotos) return window.__nativePhotos.put(name, b64);
+  const blob = await (await fetch(dataUrl)).blob(); return idbDo("readwrite", st=>st.put(blob, name));
+}
+async function photoUrl(name){
+  if(phUrls.has(name)) return phUrls.get(name);
+  let u = null;
+  if(window.__nativePhotos) u = await window.__nativePhotos.url(name);
+  else { const blob = await idbDo("readonly", st=>st.get(name)); if(blob) u = URL.createObjectURL(blob); }
+  if(u) phUrls.set(name, u); return u;
+}
+function photoDel(id){
+  for(const n of [id, id + "_t"]){ const u = phUrls.get(n); if(u && u.startsWith("blob:")) URL.revokeObjectURL(u); phUrls.delete(n);
+    try{ if(window.__nativePhotos) window.__nativePhotos.del(n); else idbDo("readwrite", st=>st.delete(n)).catch(()=>{}); }catch(e){} }
+}
+const photoUsed = id => Object.values(savedNotes).some(n=>n.trips.some(tr=>tr.ph && tr.ph.includes(id)));
+function dropDraftPhotos(){ for(const id of draftPh) if(!photoUsed(id)) photoDel(id); draftPh.clear(); }
+// slika se smanji (duža strana 2048 px; sličica 480 px) da telefon ne puni memoriju originalima
+async function photoScale(file, max, q){
+  let src; try{ src = await createImageBitmap(file, {imageOrientation:"from-image"}); }
+  catch(e){ src = await new Promise((ok, bad)=>{ const i = new Image(), u = URL.createObjectURL(file); i.onload = ()=>{ URL.revokeObjectURL(u); ok(i); }; i.onerror = bad; i.src = u; }); }
+  const w = src.width, h = src.height, k = Math.min(1, max / Math.max(w, h)), cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(w*k)); cv.height = Math.max(1, Math.round(h*k));
+  const g = cv.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(src, 0, 0, cv.width, cv.height); if(src.close) src.close();
+  return cv.toDataURL("image/jpeg", q);
+}
+// promena liste slika važi odmah i za sačuvano putovanje (isti redni broj), a nesačuvano putovanje treba sačuvati
+function tripPhotos(code, i, fn){
+  const tr = tripsOf(code)[i]; if(!tr) return null;
+  const sv = savedNotes[code] && savedNotes[code].trips[i];
+  tr.ph = fn((tr.ph || []).slice()); if(!tr.ph.length) delete tr.ph;
+  if(sv){ if(tr.ph) sv.ph = tr.ph.slice(); else delete sv.ph; lsSet(); changed(); }
+  else (tr.ph || []).forEach(id=>draftPh.add(id));
+  return tr;
+}
+async function addPhotos(code, i, files){
+  if(DEMO){ toast(t("demoS")); return; }
+  files = [...files].filter(f=>/^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|gif)$/i.test(f.name)); if(!files.length) return;
+  const ids = []; let fail = 0;
+  for(const [k, f] of files.entries()){
+    if(files.length > 1) toast(fill(t("phAdding"), {i:k+1, n:files.length}));
+    try{
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      await photoPut(id, await photoScale(f, 2048, .86));
+      await photoPut(id + "_t", await photoScale(f, 480, .8));
+      ids.push(id);
+    }catch(e){ fail++; }
+  }
+  if(ids.length){
+    const key = code + ":" + i, wasSaved = !!(savedNotes[code] && savedNotes[code].trips[i]);
+    tripPhotos(code, i, ph=>ph.concat(ids));
+    if(!wasSaved) editing.add(key);
+    renderList(); if(ui.tab==="journal") renderJournal();
+  }
+  toast(fail ? t("phErr") : fill(t("phAdded"), {n:ids.length}));
+}
+function photosHTML(n, code, i, key){
+  const ph = n.ph || [];
+  return `<div class="jph"><div class="jplbl">${t("phLbl")}${ph.length ? ` <span>${ph.length}</span>` : ""}</div>
+    <div class="jphotos">${ph.map((id, k)=>`<button type="button" class="jpi${k===0 ? " main" : ""}" data-phid="${id}" data-th="1" data-phopen="${key}" data-k="${k}" aria-label="${fill(t("phOpen"), {n:k+1})}"></button>`).join("")}
+    <label class="jpadd"><input type="file" accept="image/*" multiple data-phadd="${code}" data-i="${i}"><span><b>+</b>${t("phAdd")}</span></label></div>
+    <small class="jphint">${t("phLocal")}</small></div>`;
+}
+// slike se učitavaju tek kad se pojave na ekranu (i posle svakog crtanja liste)
+function hydratePhotos(root){
+  (root || document).querySelectorAll("[data-phid]:not([data-phset])").forEach(el=>{
+    el.dataset.phset = "1"; const name = el.dataset.phid + (el.dataset.th ? "_t" : "");
+    photoUrl(name).then(u=>{
+      if(!u) throw 0; const im = new Image();
+      im.onload = ()=>{ el.style.backgroundImage = `url("${u}")`; el.classList.add("phok"); };
+      im.onerror = ()=>el.classList.add("phmiss"); im.src = u;
+    }).catch(()=>el.classList.add("phmiss"));
+  });
+}
+new MutationObserver(()=>hydratePhotos()).observe(document.documentElement, {childList:true, subtree:true});
+// pregled slike preko celog ekrana: listanje, naslovna, brisanje
+let phView = null;
+function phOpen(key, k){
+  const [code, i] = key.split(":"), tr = tripsOf(code)[+i]; if(!tr || !tr.ph || !tr.ph[k]) return;
+  phView = {code, i:+i, k}; phDraw(); $("phv").hidden = false; document.body.classList.add("phv-on");
+}
+function phDraw(){
+  const v = phView, tr = v && tripsOf(v.code)[v.i]; if(!tr || !tr.ph || !tr.ph.length){ phClose(); return; }
+  v.k = Math.max(0, Math.min(v.k, tr.ph.length - 1));
+  const id = tr.ph[v.k], img = $("phvImg"), c = BY_CODE[v.code];
+  img.removeAttribute("src"); img.alt = c ? c.name : "";
+  photoUrl(id).then(u=>{ if(phView && phView.k===v.k && u) img.src = u; }).catch(()=>{});
+  $("phvCnt").textContent = `${c ? c.flag + " " : ""}${v.k+1} / ${tr.ph.length}`;
+  $("phvPrev").disabled = v.k===0; $("phvNext").disabled = v.k===tr.ph.length-1;
+  const cov = $("phvCover"); cov.disabled = v.k===0; cov.textContent = v.k===0 ? "★ " + t("phCover") : "☆ " + t("phSetCover");
+  const del = $("phvDel"); delete del.dataset.sure; del.textContent = t("phDel");
+}
+function phClose(){ if(!phView && $("phv").hidden) return; phView = null; $("phv").hidden = true; $("phvImg").removeAttribute("src"); document.body.classList.remove("phv-on"); }
+function phAct(a){
+  const v = phView; if(!v) return; const tr = tripsOf(v.code)[v.i]; if(!tr || !tr.ph) return;
+  if(a==="prev" && v.k > 0) v.k--;
+  else if(a==="next" && v.k < tr.ph.length-1) v.k++;
+  else if(a==="cover" && v.k > 0){ const id = tr.ph[v.k]; tripPhotos(v.code, v.i, ph=>[id, ...ph.filter(x=>x!==id)]); v.k = 0; toast(t("phCoverSet")); }
+  else if(a==="del"){
+    const b = $("phvDel"); if(!b.dataset.sure){ b.dataset.sure = "1"; b.textContent = t("sure"); return; }
+    const id = tr.ph[v.k]; tripPhotos(v.code, v.i, ph=>ph.filter(x=>x!==id)); draftPh.delete(id); photoDel(id);
+    if(!tripFilled(tripsOf(v.code)[v.i])) editing.add(v.code + ":" + v.i);
+  }
+  else return;
+  phDraw(); renderList(); if(ui.tab==="journal") renderJournal();
+}
 function journalHTML(code, where){
   const trips = tripsOf(code), list = trips.length ? trips : [{}];
   return `<div class="journal"><div class="jh">${t("myTrip")}</div>${list.map((n,i)=>{
@@ -1738,6 +1889,7 @@ function journalHTML(code, where){
       <label for="${id}-y">${t("year")}<input id="${id}-y" data-j="year" data-code="${code}" data-i="${i}" inputmode="numeric" maxlength="4" placeholder="2024" value="${esc(n.year)}"></label>
       <label for="${id}-c">${t("cities")}<input id="${id}-c" data-j="cities" data-code="${code}" data-i="${i}" placeholder="${t("citiesPh")}" value="${esc(n.cities)}"></label>
     </div>
+    ${photosHTML(n, code, i, key)}
     <label for="${id}-n">${t("note")}<textarea id="${id}-n" data-j="note" data-code="${code}" data-i="${i}" rows="2" placeholder="${t("notePh")}">${esc(n.note)}</textarea></label>
     <div class="jfoot"><span class="jsaved" role="status">${savedFlash===key ? "✓ " + t("tripSaved") : ""}</span>
       <button class="jsave" type="button" data-savetrip="${code}" data-i="${i}" ${saved ? "hidden" : ""}>${t("saveTrip")}</button>
@@ -1748,7 +1900,7 @@ function moreHTML(code, where){ return (isBeen(code) ? journalHTML(code, where) 
 
 /* ---------- putovanja (više po državi) i prioriteti ---------- */
 const tripsOf = code => (notes[code] && Array.isArray(notes[code].trips)) ? notes[code].trips : [];
-const tripFilled = tr => !!(tr && (tr.year || tr.cities || tr.note));
+const tripFilled = tr => !!(tr && (tr.year || tr.cities || tr.note || (tr.ph && tr.ph.length)));
 function normNotes(raw){            // prihvata i stari oblik {year, cities, note}
   const out = {};
   if(!raw || typeof raw !== "object") return out;
@@ -1761,6 +1913,7 @@ function normNotes(raw){            // prihvata i stari oblik {year, cities, not
       if(x.year) o.year = String(x.year).replace(/\D/g,"").slice(0,4);
       if(x.cities) o.cities = String(x.cities).slice(0,300);
       if(x.note) o.note = String(x.note).slice(0,5000);
+      if(Array.isArray(x.ph)){ const ph = [...new Set(x.ph.filter(id=>typeof id==="string" && PH_ID.test(id)))]; if(ph.length) o.ph = ph; }
       if(tripFilled(o)){ if(+x.t > 0) o.t = Math.round(+x.t); trips.push(o); }
     }
     if(trips.length) out[k] = {trips};
@@ -1819,7 +1972,7 @@ function renderJournal(){
     const es = entries.filter(e=>(e.tr.year||"")===y), fresh = y ? Object.values(first).filter(v=>v===y).length : 0;
     const shareBtn = y && downloads && VB0 ? `<button type="button" class="yshare" data-shareyear="${esc(y)}" aria-label="${t("yShare")}: ${esc(y)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 10V2.5m-3 3L8 2.5l3 3M4 7.5H3v6h10v-6h-1"/></svg>${t("yShare")}</button>` : "";
     html += `<section class="yblock"><div class="yhead"><b>${y ? esc(y) : t("jNoYear")}</b><span>${fill(t("jTrips"), {n:es.length})}${fresh ? " · " + fill(t("jNew"), {n:fresh}) : ""}</span>${shareBtn}</div><ul class="tl stamps">` +
-      es.map(({c, tr, key})=>{ const h = stampHash(c.code); return `<li class="${openJ===key ? "open" : ""}" style="--st:var(--st${h % 5});--rot:${(h % 9) - 4}deg"><button type="button" class="tli stamp${h % 2 ? " round" : ""}" data-jopen="${key}" aria-expanded="${openJ===key}"><span class="sflag" aria-hidden="true">${c.flag}</span><b class="scode">${c.code}</b><span class="sname">${esc(stampName(c))}</span>${tr.cities ? `<small class="scity">${esc(tr.cities)}</small>` : ""}<span class="syear">${tr.year ? esc(tr.year) : "· · ·"}</span>${tr.note ? `<small class="tln">${esc(tr.note)}</small>` : ""}</button>${openJ===key ? `<div class="more jedit">${journalHTML(c.code, "t")}</div>` : ""}</li>`; }).join("") + `</ul></section>`;
+      es.map(({c, tr, key})=>{ const h = stampHash(c.code); return `<li class="${openJ===key ? "open" : ""}" style="--st:var(--st${h % 5});--rot:${(h % 9) - 4}deg"><button type="button" class="tli stamp${h % 2 ? " round" : ""}${tr.ph && tr.ph.length ? " ph" : ""}" data-jopen="${key}"${tr.ph && tr.ph.length ? ` data-phid="${tr.ph[0]}" data-th="1"` : ""} aria-expanded="${openJ===key}"><span class="sflag" aria-hidden="true">${c.flag}</span><b class="scode">${c.code}</b><span class="sname">${esc(stampName(c))}</span>${tr.cities ? `<small class="scity">${esc(tr.cities)}</small>` : ""}<span class="syear">${tr.year ? esc(tr.year) : "· · ·"}</span>${tr.note ? `<small class="tln">${esc(tr.note)}</small>` : ""}</button>${openJ===key ? `<div class="more jedit">${journalHTML(c.code, "t")}</div>` : ""}</li>`; }).join("") + `</ul></section>`;
   }
   box.innerHTML = html;
 }
@@ -2404,7 +2557,7 @@ let savedNotes = {};      // samo sačuvana putovanja; jedino se ovo pamti
 const cloneNotes = o => JSON.parse(JSON.stringify(o || {}));
 function setNotes(n){ savedNotes = normNotes(n); notes = cloneNotes(savedNotes); editing.clear(); }
 // Nesačuvana i prazna putovanja se odbacuju kad se zatvori panel, promeni država ili kartica.
-function discardDrafts(){ notes = cloneNotes(savedNotes); editing.clear(); }
+function discardDrafts(){ notes = cloneNotes(savedNotes); editing.clear(); dropDraftPhotos(); }
 let prio = {};            // code -> 1..3 (lista želja)
 let ui = {cont:"", status:"", q:"", tab:"list", page:"home", sort:"az"};
 try{ const so = localStorage.getItem("atlas-sort"); if(["az","year","prio"].includes(so)) ui.sort = so; }catch(e){}
@@ -3510,6 +3663,7 @@ document.addEventListener("click", e=>{
       if(!notes[code].trips.length) delete notes[code];
     }
     if(notes[code]) savedNotes[code] = cloneNotes(notes[code]); else delete savedNotes[code];
+    dropDraftPhotos();
     if(jStart===code) jStart = null;
     const at = tr ? tripsOf(code).indexOf(tr) : -1;
     lsSet();
@@ -3544,6 +3698,7 @@ document.addEventListener("click", e=>{
     const dc = b.dataset.deltrip, n = notes[dc];
     if(n){
       const gone = n.trips[+b.dataset.i], sv = savedNotes[dc];
+      if(gone && gone.ph) gone.ph.forEach(photoDel);
       if(gone && sv){ const j = sv.trips.findIndex(x=>JSON.stringify(x)===JSON.stringify(gone)); if(j>=0) sv.trips.splice(j, 1); if(!sv.trips.length) delete savedNotes[dc]; }
       n.trips.splice(+b.dataset.i, 1); if(!n.trips.length) delete notes[dc];
     }
@@ -3948,6 +4103,20 @@ $("yrClose").addEventListener("click", closeYear);
 $("yrNext").addEventListener("click", ()=>{ if(yrI < yrSlides.length-1){ yrI++; yrRender(); } else closeYear(); });
 $("yrPrev").addEventListener("click", ()=>{ if(yrI>0){ yrI--; yrRender(); } });
 $("yrSlide").addEventListener("click", e=>{ if(e.target.closest("#yrShare")){ clearTimeout(yrT); exportYearStory(); } });
+// slike u dnevniku
+document.addEventListener("change", e=>{
+  const inp = e.target.closest && e.target.closest("[data-phadd]"); if(!inp) return;
+  const files = [...(inp.files || [])]; inp.value = "";
+  addPhotos(inp.dataset.phadd, +inp.dataset.i, files);
+});
+document.addEventListener("click", e=>{
+  const o = e.target.closest("[data-phopen]"); if(o){ e.preventDefault(); phOpen(o.dataset.phopen, +o.dataset.k); return; }
+  const a = e.target.closest("[data-pha]"); if(a){ if(a.dataset.pha==="close") phClose(); else phAct(a.dataset.pha); }
+});
+document.addEventListener("keydown", e=>{ if($("phv").hidden) return; if(e.key==="Escape") phClose(); else if(e.key==="ArrowLeft") phAct("prev"); else if(e.key==="ArrowRight") phAct("next"); });
+{ let x0 = null; const el = $("phv");
+  el.addEventListener("touchstart", e=>{ x0 = e.touches[0].clientX; }, {passive:true});
+  el.addEventListener("touchend", e=>{ if(x0===null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 50) phAct(dx < 0 ? "next" : "prev"); }, {passive:true}); }
 document.addEventListener("keydown", e=>{ if($("yr").hidden) return; if(e.key==="Escape") closeYear(); else if(e.key==="ArrowRight") $("yrNext").click(); else if(e.key==="ArrowLeft") $("yrPrev").click(); });
 
 /* ---------- mesečni predlog sa liste želja (1. u mesecu u 10:00) ---------- */
@@ -4463,6 +4632,7 @@ document.addEventListener("visibilitychange", ()=>{ if(document.hidden) quizStop
 
 // Android: dugme Nazad zatvara uvod, pa vraća na Početnu i karticu Države; tek onda izlazi iz aplikacije.
 window.__atlasBack = function(){
+  if(!$("phv").hidden){ phClose(); return true; }
   if(!$("onb").hidden){ closeOnb(); return true; }
   if(document.activeElement === $("q")){ $("q").blur(); return true; }
   if(ui.page !== "home"){ setPage("home"); return true; }
