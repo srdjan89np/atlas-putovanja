@@ -3374,10 +3374,20 @@ function maybeReview(){
   reviewBeen = b;
 }
 
+// Podaci za Android widget (2×2): aplikacija ih upisuje u Preferences, widget ih čita pri osvežavanju.
+let widgetLast = "";
+function widgetSync(){
+  if(DEMO || !window.__nativeKV) return;
+  const x = extraGet(), nx = x.next && BY_CODE[x.next.code] && x.next.date ? x.next : null;
+  const data = JSON.stringify({v:1, lang, been: COUNTRIES.filter(c=>isBeen(c.code)).length, want: COUNTRIES.filter(c=>isWant(c.code)).length,
+    total: COUNTRIES.length, nextName: nx ? BY_CODE[nx.code].name : "", nextDate: nx ? nx.date : ""});
+  if(data === widgetLast) return; widgetLast = data;
+  window.__nativeKV.set("atlas-widget", data).catch(()=>{});
+}
 function nativeReady(){
   document.documentElement.classList.toggle("has-native", !!(window.__nativeNotify || window.__nativeKV));
   if(window.__nativeNotify) document.querySelectorAll(".nat-only button,.nat-only select").forEach(e=>{ e.disabled = false; });
-  remUI(); scheduleRemind(); autoRestore();
+  remUI(); scheduleRemind(); autoRestore(); setTimeout(widgetSync, 1500);
 }
 window.addEventListener("nativeready", nativeReady);
 // u pregledaču: Android opcije su vidljive, ali onemogućene
@@ -3436,7 +3446,7 @@ document.addEventListener("input", e=>{
   });
 });
 function applyLang(){
-  applyTheme(); skyTick(); try{ accRender(); }catch(e){} try{ cityChip(); }catch(e){}
+  applyTheme(); skyTick(); try{ accRender(); }catch(e){} try{ cityChip(); }catch(e){} try{ widgetSync(); }catch(e){}
   // kratak datum (npr. „Sre, 25. nov“ / „Wed, 25 Nov“) da stane u zaglavlje i na uskim ekranima
   try{ const now = new Date(), loc = lang==="en" ? "en-GB" : "sr-Latn";
     const wd = new Intl.DateTimeFormat(loc, {weekday:"short"}).format(now).replace(/\.$/, ""), dm = new Intl.DateTimeFormat(loc, {day:"numeric", month:"short"}).format(now);
@@ -3763,7 +3773,7 @@ let syncState = [false, "loading"];
 function setSync(ok, key){ syncState = [ok, key]; $("sync").innerHTML=`<span class="dot ${ok?"ok":""}"></span>${t(key)}`; }
 
 function changed(){
-  lsSet(); autoBackup(); maybeReview(); clearTimeout(remT); remT = setTimeout(()=>{ scheduleRemind(); scheduleWish(); yrUpdateEntry(); }, 2000);
+  lsSet(); autoBackup(); maybeReview(); clearTimeout(remT); remT = setTimeout(()=>{ scheduleRemind(); scheduleWish(); yrUpdateEntry(); widgetSync(); }, 2000);
   if(!docRef) return;
   dirty=true; clearTimeout(timer); timer=setTimeout(flush, 900);
 }
@@ -3992,7 +4002,7 @@ function extraGet(){
     return {next: w ? {code:w.code, date:ymd(d)} : undefined, goal:{y:String(new Date().getFullYear()), n:8, done:true}}; }
   try{ return normExtra(JSON.parse(localStorage.getItem(XKEY) || "{}")); }catch(e){ return {}; }
 }
-function extraSet(x){ if(DEMO){ toast(t("demoS")); return; } try{ localStorage.setItem(XKEY, JSON.stringify(normExtra(x))); }catch(e){} autoBackup(); }
+function extraSet(x){ if(DEMO){ toast(t("demoS")); return; } try{ localStorage.setItem(XKEY, JSON.stringify(normExtra(x))); }catch(e){} autoBackup(); setTimeout(widgetSync, 300); }
 function daysTo(date){ const [y,m,d] = date.split("-").map(Number), a = new Date(y, m-1, d), n = new Date(); n.setHours(0,0,0,0); return Math.round((a - n)/864e5); }
 const dayWord = n => lang==="en" ? (n===1 ? "day" : "days") : srPl(n, "dan", "dana", "dana");
 function nxDateTxt(date){ const [y,m,d] = date.split("-").map(Number); return new Intl.DateTimeFormat(lang==="en" ? "en-GB" : "sr-Latn", {weekday:"short", day:"numeric", month:"short", year:"numeric"}).format(new Date(y, m-1, d)); }

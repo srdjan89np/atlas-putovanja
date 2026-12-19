@@ -57,3 +57,51 @@ if (fs.existsSync(gs)) {
   }
   console.log("Firebase: google-services.json + rgcfaIncludeGoogle");
 }
+
+// Mali widget 2×2 (obiđene države + sledeće putovanje): klasa, izgled i prijemnik u manifestu.
+{
+  const root = path.join(__dirname, "..", "android", "app", "src", "main");
+  const src = path.join(__dirname, "widget");
+  const put = (from, to) => { fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(src, from), to); };
+  put("AtlasWidget.java", path.join(root, "java", "rs", "atlasputovanja", "app", "AtlasWidget.java"));
+  put("atlas_widget.xml", path.join(root, "res", "layout", "atlas_widget.xml"));
+  put("atlas_widget_bg.xml", path.join(root, "res", "drawable", "atlas_widget_bg.xml"));
+  put("atlas_widget_ring.xml", path.join(root, "res", "drawable", "atlas_widget_ring.xml"));
+  put("atlas_widget_info.xml", path.join(root, "res", "xml", "atlas_widget_info.xml"));
+  const str = (dir, label, desc) => {
+    fs.mkdirSync(path.join(root, "res", dir), { recursive: true });
+    fs.writeFileSync(path.join(root, "res", dir, "atlas_widget_strings.xml"),
+      `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="atlas_widget_label">${label}</string>\n    <string name="atlas_widget_desc">${desc}</string>\n</resources>\n`);
+  };
+  str("values", "Atlas putovanja", "Obiđene države i sledeće putovanje");
+  str("values-en", "Travel Atlas", "Countries visited and your next trip");
+  let mx = fs.readFileSync(file, "utf8");
+  if (!mx.includes(".AtlasWidget")) {
+    mx = mx.replace("</application>", `    <receiver android:name=".AtlasWidget" android:exported="false" android:label="@string/atlas_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/atlas_widget_info" />
+        </receiver>
+    </application>`);
+    fs.writeFileSync(file, mx);
+  }
+  // Kad korisnik izađe iz aplikacije, widget odmah dobija nove brojeve.
+  const main = path.join(root, "java", "rs", "atlasputovanja", "app", "MainActivity.java");
+  if (fs.existsSync(main)) {
+    let j = fs.readFileSync(main, "utf8");
+    if (!j.includes("AtlasWidget.refresh")) {
+      const body = `public class MainActivity extends BridgeActivity {
+    @Override
+    public void onPause() {
+        super.onPause();
+        AtlasWidget.refresh(this);
+    }
+}`;
+      const re = /public class MainActivity extends BridgeActivity\s*\{\s*\}/;
+      if (re.test(j)) { j = j.replace(re, body); fs.writeFileSync(main, j); }
+      else console.log("MainActivity nije podrazumevana — widget se osvežava samo periodično");
+    }
+  }
+  console.log("Widget: AtlasWidget 2×2");
+}
