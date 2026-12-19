@@ -221,7 +221,12 @@ label.savebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #viewsw{position:absolute;left:8px;top:8px;z-index:2}
-#map circle.city{fill:var(--ink);fill-opacity:1;stroke:var(--surface);pointer-events:none}
+#map circle.city{fill:#F5B82E;fill-opacity:1;stroke:#0b1530;stroke-width:1px;vector-effect:non-scaling-stroke;pointer-events:none}
+#map circle.city-halo{fill:#F5B82E;fill-opacity:.3;stroke:none;pointer-events:none}
+#map polyline.city-route{fill:none;stroke:#F5B82E;stroke-width:1.6px;stroke-dasharray:4 3;stroke-linecap:round;stroke-linejoin:round;opacity:.9;vector-effect:non-scaling-stroke;pointer-events:none}
+#map text.city-lbl{fill:#fff;stroke:#0b1530;stroke-width:2.6px;paint-order:stroke;font-family:var(--f-display,sans-serif);font-weight:700;pointer-events:none;vector-effect:non-scaling-stroke}
+#map.zoomed-out text.city-lbl{display:none}
+.lg.c{background:#F5B82E;border-radius:50%;box-shadow:0 0 0 3px rgb(245 184 46 / .3)} #sCityBox b{font-weight:800}
 
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
 .tabs::-webkit-scrollbar{display:none}
@@ -637,6 +642,7 @@ html,body{background:#070B08}
 .sky{position:fixed;inset:0;height:auto;background:radial-gradient(120% 75% at 50% 28%,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%)}
 /* zaglavlje: staklene kapsule */
 header .stats{gap:8px;align-items:center}
+header .stat.want,header .stat.nextchip{padding-left:13px;padding-right:13px}
 header .stat{display:inline-flex;align-items:baseline;gap:8px;padding:8px 16px;border-radius:999px;background:rgb(255 255 255 / .14);border:1px solid rgb(255 255 255 / .4);box-shadow:inset 0 1px 0 rgb(255 255 255 / .5);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
 header .stat.been b{font-size:30px;letter-spacing:-.03em}
 header .stat.been b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pop-glow);box-shadow:0 0 10px var(--pop-glow);margin-right:10px;vertical-align:middle;position:relative;top:-3px}
@@ -832,6 +838,22 @@ html.has-native p.nat-only{display:flex!important}
 /* Godišnji pregled */
 .yrbtn{display:flex;align-items:center;gap:14px;width:100%;margin:4px 0 14px;padding:14px 16px;border:0;border-radius:22px;background:linear-gradient(120deg,#1B2E5C,#0A1430 60%,#3B1F5C);color:#fff;font:inherit;text-align:left;box-shadow:0 10px 30px rgb(10 20 48 / .25)}
 .yrbtn .yrb-k{font-size:28px}
+.pk{margin:12px 0 18px;padding:16px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 20px rgb(10 20 48 / .07)}
+.pk h3{margin:0;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}.pk h3 small{font-size:13px;color:var(--muted);font-weight:700;flex:none}
+.pk.empty p{color:var(--muted);font-size:14px;margin:6px 0 12px;line-height:1.4}
+.pk-bar{height:8px;border-radius:9px;background:var(--line);margin:10px 0 12px;overflow:hidden}.pk-bar i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .3s}
+.pk-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.pk-chip{min-height:36px;padding:6px 13px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700}
+.pk-chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink,#06162a);border-color:var(--accent)}
+.pk-list{list-style:none;margin:6px 0 0;padding:0}.pk-list li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.pk-box{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font:inherit;font-size:15px;text-align:left;padding:10px 2px;min-height:44px}
+.pk-box i{width:22px;height:22px;border-radius:7px;border:2px solid var(--muted);flex:none;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900}
+.pk-list li.ok .pk-box i{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#06162a)}.pk-list li.ok .pk-box span{text-decoration:line-through;color:var(--muted)}
+.pk-list em{font-style:normal;font-size:12px;color:var(--muted);flex:none}
+.pk-del{width:36px;height:44px;border:0;background:none;color:var(--muted);font-size:20px;flex:none}
+.pk-more,.pk-clear{margin-top:8px;min-height:40px}
+.pk-add{display:flex;gap:8px;margin-top:10px}.pk-add input{flex:1;min-width:0}
+.pk-done{margin:10px 0 0;font-weight:700;color:var(--accent)}
 .acc{margin:4px 0 14px;padding:14px 16px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 20px rgb(10 20 48 / .07)}
 .acc-top{display:flex;align-items:center;gap:14px}
 .acc-av{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid var(--pop);background:var(--accent-soft);color:var(--accent);font:inherit;font-size:20px;font-weight:800;display:grid;place-items:center;overflow:hidden;padding:0}
@@ -980,7 +1002,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 
     </div>
     <div class="legend">
-      <span><i class="lg b"></i><span data-i18n="been">Obiđeno</span></span><span><i class="lg w"></i><span data-i18n="want">Želim</span></span>
+      <span><i class="lg b"></i><span data-i18n="been">Obiđeno</span></span><span><i class="lg w"></i><span data-i18n="want">Želim</span></span><span id="sCityBox" hidden><i class="lg c"></i><b id="sCity">0</b>&nbsp;<span id="sCityLbl"></span></span>
       <span class="hint" id="maphint" data-i18n="hint">Dodirni državu na mapi da je označiš</span>
     </div>
     <div class="pick" id="pick" hidden></div>
@@ -1199,7 +1221,7 @@ const T = {
   stTitle:"Statistika", stArea:"površine sveta", stPop:"stanovništva sveta", stConts:"kontinenata", stTrips:"putovanja", stCities:"gradova", stFirst:"prvo putovanje", stTop:"najviše putovanja", stByYear:"Putovanja po godinama", stNoTrips:"Upiši putovanja u Dnevnik i ovde će se pojaviti godine.",
   yShare:"Podeli godinu", yEyebrow:"MOJA GODINA PUTOVANJA", yCountries:"država", yTrips:"putovanja", yCities:"gradova", yNew:"novih država", yFile:"moja-godina", yMore:"i još {n}",
   dTitle:"Dnevni izazov", dText:"Ista pitanja za sve danas: zastave, glavni gradovi i oblici.", dPlay:"Igraj", dDone:"Danas: {s} poena", dStreak:"Niz: {n}", dBest:"Najduži niz: {n}", dTomorrow:"Novi izazov sutra.", dDays1:"dan", dDays:"dana",
-  rateT:"Sviđa ti se Atlas putovanja?", rateP:"Oceni aplikaciju na Google Play-u. Tako je lakše pronalaze i drugi putnici.", rateYes:"Oceni", rateLater:"Kasnije", rateLink:"Oceni aplikaciju", nxT:"Sledeće putovanje", nxEmptyP:"Upiši gde ideš i kada, pa prati odbrojavanje do polaska.", nxAdd:"Dodaj sledeće putovanje", nxCountry:"Država", nxDate:"Datum polaska", nxSave:"Sačuvaj", nxCancel:"Otkaži", nxEdit:"Izmeni", nxDel:"Ukloni", nxTomorrow:"Sutra!", nxToday:"Danas! Srećan put", nxHow:"Kako je bilo?", nxLog:"Upiši u dnevnik", nxWish:"Lista želja", nxAll:"Sve države", nxChip:"{c} za {n} {d}", nxChipTom:"{c} sutra", nxChipToday:"{c} danas", nxNeed:"Izaberi državu i datum.", nxRemT:"Sutra putuješ!", nxRemB:"{f} {c}: spakuj kofer, srećan put!", nxRemT0:"Danas putuješ", nxRemB0:"{f} {c}: srećan put!", glT:"Godišnji cilj", glAsk:"Koliko novih država želiš da obiđeš u {y}?", glSet:"Postavi cilj", glOf:"Cilj za {y}", glDone:"Cilj ostvaren! 🎉", glDoneToast:"Bravo, godišnji cilj je ostvaren! 🎉", glLeft:"Još {n} do cilja", glNote:"računaju se države čije je prvo putovanje u dnevniku iz {y}.",  updT:"Nova verzija je izašla", updP:"Ažuriraj Atlas putovanja da dobiješ najnovije ispravke i poboljšanja.", updLater:"Kasnije", updYes:"Ažuriraj", supLink:"Podrška autoru: pogledaj reklamu", supCardT:"Podrži Atlas putovanja", supCardP:"Aplikacija je besplatna. Ocena ili jedna kratka reklama mnogo pomažu.", supCardRate:"Oceni", supCardAd:"Pogledaj reklamu", supLoading:"Učitavam reklamu…", supThanks:"Hvala na podršci! Ovo ti je {n}. put.", supThanks1:"Hvala na podršci!", supFail:"Reklama trenutno nije dostupna. Probaj malo kasnije.", supSkip:"Reklama je prekinuta pre kraja, pa se ne računa.", supTimes:" · hvala, {n}×",
+  rateT:"Sviđa ti se Atlas putovanja?", rateP:"Oceni aplikaciju na Google Play-u. Tako je lakše pronalaze i drugi putnici.", rateYes:"Oceni", rateLater:"Kasnije", rateLink:"Oceni aplikaciju", pkT:"Spisak za put · {c}", pkEmptyP:"Izaberi vrstu puta i dobićeš gotov spisak. Stavke možeš da štikliraš, brišeš i dodaješ svoje.", pk_city:"Grad", pk_sea:"More", pk_mount:"Planine", pk_winter:"Zima", pkc_docs:"dokumenta", pkc_money:"novac", pkc_tech:"tehnika", pkc_clothes:"odeća", pkc_health:"higijena i zdravlje", pkc_other:"ostalo", pkDel:"Ukloni", pkAddP:"Dodaj stavku…", pkAdd:"Dodaj", pkMore:"Prikaži još {n}", pkLess:"Prikaži manje", pkClear:"Poništi štikliranje", pkAllDone:"Sve je spakovano. Srećan put! ✈️", nxT:"Sledeće putovanje", nxEmptyP:"Upiši gde ideš i kada, pa prati odbrojavanje do polaska.", nxAdd:"Dodaj sledeće putovanje", nxCountry:"Država", nxDate:"Datum polaska", nxSave:"Sačuvaj", nxCancel:"Otkaži", nxEdit:"Izmeni", nxDel:"Ukloni", nxTomorrow:"Sutra!", nxToday:"Danas! Srećan put", nxHow:"Kako je bilo?", nxLog:"Upiši u dnevnik", nxWish:"Lista želja", nxAll:"Sve države", nxChip:"{c} za {n} {d}", nxChipTom:"{c} sutra", nxChipToday:"{c} danas", nxNeed:"Izaberi državu i datum.", nxRemT:"Sutra putuješ!", nxRemB:"{f} {c}: spakuj kofer, srećan put!", nxRemT0:"Danas putuješ", nxRemB0:"{f} {c}: srećan put!", glT:"Godišnji cilj", glAsk:"Koliko novih država želiš da obiđeš u {y}?", glSet:"Postavi cilj", glOf:"Cilj za {y}", glDone:"Cilj ostvaren! 🎉", glDoneToast:"Bravo, godišnji cilj je ostvaren! 🎉", glLeft:"Još {n} do cilja", glNote:"računaju se države čije je prvo putovanje u dnevniku iz {y}.",  updT:"Nova verzija je izašla", updP:"Ažuriraj Atlas putovanja da dobiješ najnovije ispravke i poboljšanja.", updLater:"Kasnije", updYes:"Ažuriraj", supLink:"Podrška autoru: pogledaj reklamu", supCardT:"Podrži Atlas putovanja", supCardP:"Aplikacija je besplatna. Ocena ili jedna kratka reklama mnogo pomažu.", supCardRate:"Oceni", supCardAd:"Pogledaj reklamu", supLoading:"Učitavam reklamu…", supThanks:"Hvala na podršci! Ovo ti je {n}. put.", supThanks1:"Hvala na podršci!", supFail:"Reklama trenutno nije dostupna. Probaj malo kasnije.", supSkip:"Reklama je prekinuta pre kraja, pa se ne računa.", supTimes:" · hvala, {n}×",
   jAddTitle:"Dodaj putovanje", jPickPh:"Izaberi državu", navMap:"Mapa", gStyleT:"Izgled globusa", gStyleSat:"Satelitski", gStyleFlat:"Klasični", demoT:"Demo prikaz", demoS:"primer podataka, ništa se ne čuva", demoExit:"Izađi", demoBtn:"Prikaži primer sa 30 država", demoHint:"Za upoznavanje aplikacije. Tvoji podaci ostaju netaknuti.", demoChip:"Pogledaj demo", jClose:"Zatvori", tideT:"Kada je najlepše", tideNow:"sada: idealno", tideNot:"sada: van sezone", navMe:"Ja", setTitle:"Podešavanja", setTheme:"Tema", setLang:"Jezik", thAutoS:"Kao telefon", thLightS:"Svetla", thDarkS:"Tamna", planTitle:"Plan puta", jEmpty2:"Prvo označi obiđene države, pa ovde upiši putovanja.", jGoList:"Označi obiđene države",
   cmpTitle:"Uporedi sa prijateljem", cmpText:"Pošalji prijatelju link ili QR kod. Kad ga otvori, vidi poređenje vaših mapa; njegov kod možeš i da nalepiš ovde.", cmpName:"Tvoje ime (neobavezno)", cmpNamePh:"npr. Marko",
   cmpMine:"Moj kod", cmpShare:"Podeli", cmpCopy:"Kopiraj", cmpCopied:"Kod je kopiran. Nalepi ga u poruku prijatelju.", cmpPaste:"Prijateljev kod", cmpPastePh:"Nalepi kod ili celu poruku", cmpGo:"Uporedi",
@@ -1220,7 +1242,7 @@ const T = {
   o4t:"Dnevnik i Plan", o4p:"U donjem meniju, Dnevnik čuva tvoja putovanja po godinama, sa gradovima i beleškama. Plan ređa listu želja po prioritetu i predlaže gde je najlepše ovog meseca.",
   o5t:"Kviz", o5p:"Pogađaj zastave, glavne gradove i oblike država na vreme. Dnevni izazov je isti za sve, a niz dana pokazuje koliko si uporan.",
   o6t:"Ja i podešavanja", o6p:"Na stranici Ja su statistika, dostignuća i poređenje sa prijateljem. U Podešavanjima biraš temu i jezik, a tu je i rezervna kopija podataka."},
- en:{eyebrow:"195 countries · ISO 3166", title:"Travel Atlas", visited:"visited", ofWorld:"of all countries", onWish:"on the wish list",
+ en:{eyebrow:"195 countries · ISO 3166", title:"Travel Atlas", visited:"visited", ofWorld:"of all countries", onWish:"on wish list",
   worldMap:"World map", mapAria:"World map with marked countries", loadingMap:"Loading map…", mapFail:"The map can't load right now. The list below still works.",
   zoomIn:"Zoom in", zoomOut:"Zoom out", zoomAll:"Whole map", been:"Visited", want:"Want to go", all:"All", hint:"Tap a country on the map to mark it", share:"Share map",
   contsAria:"Progress by continent", ach:"Achievements", unlocked:"unlocked", searchPh:"Search a country or code (e.g. JP)", searchAria:"Search countries", filterAria:"Filter by status",
@@ -1261,7 +1283,7 @@ const T = {
   stTitle:"Statistics", stArea:"of the world's area", stPop:"of the world's population", stConts:"continents", stTrips:"trips", stCities:"cities", stFirst:"first trip", stTop:"most trips", stByYear:"Trips by year", stNoTrips:"Add trips to the Journal and the years will show up here.",
   yShare:"Share this year", yEyebrow:"MY YEAR OF TRAVEL", yCountries:"countries", yTrips:"trips", yCities:"cities", yNew:"new countries", yFile:"my-travel-year", yMore:"and {n} more",
   dTitle:"Daily challenge", dText:"The same questions for everyone today: flags, capitals and shapes.", dPlay:"Play", dDone:"Today: {s} points", dStreak:"Streak: {n}", dBest:"Longest streak: {n}", dTomorrow:"New challenge tomorrow.", dDays1:"day", dDays:"days",
-  rateT:"Enjoying Travel Atlas?", rateP:"Rate the app on Google Play. It helps other travellers find it.", rateYes:"Rate", rateLater:"Later", rateLink:"Rate the app", nxT:"Next trip", nxEmptyP:"Add where you are going and when, and follow the countdown.", nxAdd:"Add your next trip", nxCountry:"Country", nxDate:"Departure date", nxSave:"Save", nxCancel:"Cancel", nxEdit:"Edit", nxDel:"Remove", nxTomorrow:"Tomorrow!", nxToday:"Today! Have a great trip", nxHow:"How was it?", nxLog:"Add to journal", nxWish:"Wish list", nxAll:"All countries", nxChip:"{c} in {n} {d}", nxChipTom:"{c} tomorrow", nxChipToday:"{c} today", nxNeed:"Pick a country and a date.", nxRemT:"You travel tomorrow!", nxRemB:"{f} {c}: time to pack. Have a great trip!", nxRemT0:"Travel day", nxRemB0:"{f} {c}: have a great trip!", glT:"Yearly goal", glAsk:"How many new countries do you want to visit in {y}?", glSet:"Set goal", glOf:"Goal for {y}", glDone:"Goal reached! 🎉", glDoneToast:"Well done, you reached your yearly goal! 🎉", glLeft:"{n} to go", glNote:"counts countries whose first trip in your journal is from {y}.",  updT:"A new version is out", updP:"Update Travel Atlas to get the latest fixes and improvements.", updLater:"Later", updYes:"Update", supLink:"Support the author: watch an ad", supCardT:"Support Travel Atlas", supCardP:"The app is free. A rating or one short ad helps a lot.", supCardRate:"Rate", supCardAd:"Watch an ad", supLoading:"Loading the ad…", supThanks:"Thanks for your support! That's time number {n}.", supThanks1:"Thanks for your support!", supFail:"No ad is available right now. Try again a bit later.", supSkip:"The ad was closed before the end, so it doesn't count.", supTimes:" · thanks, {n}×",
+  rateT:"Enjoying Travel Atlas?", rateP:"Rate the app on Google Play. It helps other travellers find it.", rateYes:"Rate", rateLater:"Later", rateLink:"Rate the app", pkT:"Packing list · {c}", pkEmptyP:"Pick a trip type to get a ready-made list. Tick items off, remove them or add your own.", pk_city:"City", pk_sea:"Seaside", pk_mount:"Mountains", pk_winter:"Winter", pkc_docs:"documents", pkc_money:"money", pkc_tech:"tech", pkc_clothes:"clothes", pkc_health:"health and care", pkc_other:"other", pkDel:"Remove", pkAddP:"Add an item…", pkAdd:"Add", pkMore:"Show {n} more", pkLess:"Show less", pkClear:"Untick all", pkAllDone:"All packed. Have a great trip! ✈️", nxT:"Next trip", nxEmptyP:"Add where you are going and when, and follow the countdown.", nxAdd:"Add your next trip", nxCountry:"Country", nxDate:"Departure date", nxSave:"Save", nxCancel:"Cancel", nxEdit:"Edit", nxDel:"Remove", nxTomorrow:"Tomorrow!", nxToday:"Today! Have a great trip", nxHow:"How was it?", nxLog:"Add to journal", nxWish:"Wish list", nxAll:"All countries", nxChip:"{c} in {n} {d}", nxChipTom:"{c} tomorrow", nxChipToday:"{c} today", nxNeed:"Pick a country and a date.", nxRemT:"You travel tomorrow!", nxRemB:"{f} {c}: time to pack. Have a great trip!", nxRemT0:"Travel day", nxRemB0:"{f} {c}: have a great trip!", glT:"Yearly goal", glAsk:"How many new countries do you want to visit in {y}?", glSet:"Set goal", glOf:"Goal for {y}", glDone:"Goal reached! 🎉", glDoneToast:"Well done, you reached your yearly goal! 🎉", glLeft:"{n} to go", glNote:"counts countries whose first trip in your journal is from {y}.",  updT:"A new version is out", updP:"Update Travel Atlas to get the latest fixes and improvements.", updLater:"Later", updYes:"Update", supLink:"Support the author: watch an ad", supCardT:"Support Travel Atlas", supCardP:"The app is free. A rating or one short ad helps a lot.", supCardRate:"Rate", supCardAd:"Watch an ad", supLoading:"Loading the ad…", supThanks:"Thanks for your support! That's time number {n}.", supThanks1:"Thanks for your support!", supFail:"No ad is available right now. Try again a bit later.", supSkip:"The ad was closed before the end, so it doesn't count.", supTimes:" · thanks, {n}×",
   jAddTitle:"Add a trip", jPickPh:"Choose a country", navMap:"Map", gStyleT:"Globe style", gStyleSat:"Satellite", gStyleFlat:"Classic", demoT:"Demo", demoS:"sample data, nothing is saved", demoExit:"Exit", demoBtn:"Show a sample with 30 countries", demoHint:"To get to know the app. Your own data stays untouched.", demoChip:"See a demo", jClose:"Close", tideT:"Best time to go", tideNow:"now: ideal", tideNot:"now: off season", navMe:"Me", setTitle:"Settings", setTheme:"Theme", setLang:"Language", thAutoS:"Like phone", thLightS:"Light", thDarkS:"Dark", planTitle:"Trip plan", jEmpty2:"First mark the countries you've visited, then add your trips here.", jGoList:"Mark visited countries",
   cmpTitle:"Compare with a friend", cmpText:"Send your friend a link or QR code. When they open it, they see your maps compared; you can also paste their code here.", cmpName:"Your name (optional)", cmpNamePh:"e.g. Mark",
   cmpMine:"My code", cmpShare:"Share", cmpCopy:"Copy", cmpCopied:"Code copied. Paste it in a message to your friend.", cmpPaste:"Friend's code", cmpPastePh:"Paste the code or the whole message", cmpGo:"Compare",
@@ -1791,7 +1813,7 @@ function renderPlan(){
   const wish = COUNTRIES.filter(c=>isWant(c.code)).sort((a,b)=>(prio[b.code]||0)-(prio[a.code]||0));
   const mon = new Date().getMonth()+1;
   const monName = new Intl.DateTimeFormat(lang==="en" ? "en-GB" : "sr-Latn", {month:"long"}).format(new Date(2024, mon-1, 15));
-  let html = `<h1 class="ptitle">${t("planTitle")}</h1>${nextCardHTML()}<h2 class="sech">${t("mTitle")} <span class="mname">· ${esc(monName)}</span></h2>`;
+  let html = `<h1 class="ptitle">${t("planTitle")}</h1>${nextCardHTML()}${packHTML()}<h2 class="sech">${t("mTitle")} <span class="mname">· ${esc(monName)}</span></h2>`;
   const now = wish.filter(c=>bestIn(c.code, mon));
   html += `<p class="secp">${now.length ? t("mText") : t("mNone")}</p>`;
   if(now.length) html += `<ul class="list plist">` + now.map(c=>`<li class="prow">
@@ -2411,7 +2433,7 @@ let picked = null, VB0 = null, vb = null;
 const SVGNS = "http://www.w3.org/2000/svg";
 
 /* ---------- gradovi iz dnevnika kao tačke ---------- */
-let mapData = null, mapProj = null, cityList = [], citySig = null;
+let mapData = null, mapProj = null, cityList = [], cityRoutes = [], citySig = null;
 // Gradovi iz sačuvanih putovanja (svaki grad jednom po državi); cap = glavni grad te države
 function visitedCities(){
   const sn = cleanNotes(), out = [], seen = new Set();
@@ -2437,20 +2459,53 @@ function tripCities(){
   }
   return out;
 }
+// gradovi iz dnevnika: zlatne tačke, nazivi (kad je mapa uvećana) i linija između gradova istog putovanja
+function tripRoutes(){
+  const out = [];
+  for(const code in notes){
+    if(!isBeen(code)) continue;
+    for(const tr of tripsOf(code)){
+      const pts = [];
+      for(const part of String(tr.cities || "").split(/[,;]/)){
+        const k = fold(part.trim()); if(!k) continue;
+        const c = (CITY[k] || []).find(x => x.cc === code);
+        if(c && !pts.includes(c)) pts.push(c);
+      }
+      if(pts.length > 1) out.push(pts);
+    }
+  }
+  return out;
+}
+function cityChip(){
+  const n = cityList.length, box = $("sCityBox"); if(!box) return;
+  box.hidden = !n; $("sCity").textContent = n;
+  $("sCityLbl").textContent = lang==="en" ? (n===1 ? "city" : "cities") : srPl(n, "grad", "grada", "gradova");
+}
 function drawCities(){
   cityList = tripCities();
-  const sig = cityList.map(c => c.sr).join("|") + "#" + lang;
+  cityChip();
+  const routes = cityRoutes = tripRoutes();
+  const sig = cityList.map(c => c.sr).join("|") + "#" + routes.map(r => r.map(c => c.sr).join(">")).join("|") + "#" + lang;
   if(sig === citySig || !mapProj) return;
   citySig = sig;
   const svg = $("map");
-  svg.querySelectorAll("circle.city").forEach(c => c.remove());
+  svg.querySelectorAll(".citylayer").forEach(g => g.remove());
+  const g = document.createElementNS(SVGNS, "g"); g.setAttribute("class", "citylayer");
+  for(const r of routes){
+    const pts = r.map(c => mapProj(c.lat, c.lon)).filter(Boolean); if(pts.length < 2) continue;
+    const pl = document.createElementNS(SVGNS, "polyline"); pl.setAttribute("points", pts.map(p => p.x.toFixed(2)+","+p.y.toFixed(2)).join(" ")); pl.classList.add("city-route"); g.appendChild(pl);
+  }
   for(const c of cityList){
     const pt = mapProj(c.lat, c.lon); if(!pt) continue;
+    const h = document.createElementNS(SVGNS, "circle"); h.setAttribute("cx", pt.x); h.setAttribute("cy", pt.y); h.setAttribute("r", 4); h.classList.add("city-halo"); g.appendChild(h);
     const el = document.createElementNS(SVGNS, "circle");
     el.setAttribute("cx", pt.x); el.setAttribute("cy", pt.y); el.setAttribute("r", 2); el.classList.add("city");
     const ti = document.createElementNS(SVGNS, "title"); ti.textContent = lang==="en" ? c.en : c.sr; el.appendChild(ti);
-    svg.appendChild(el);
+    g.appendChild(el);
+    const tx = document.createElementNS(SVGNS, "text"); tx.setAttribute("x", pt.x); tx.setAttribute("y", pt.y); tx.classList.add("city-lbl"); tx.dataset.x = pt.x; tx.dataset.y = pt.y;
+    tx.textContent = lang==="en" ? c.en : c.sr; g.appendChild(tx);
   }
+  svg.appendChild(g);
   if(vb) setVB(vb);
 }
 
@@ -2772,10 +2827,16 @@ function paintGlobe(ctx, proj, path, W, H, hs, sel, k){     // k: uvećanje tač
     ctx.fillStyle = marks[code] || (hs && hs.has(code)) ? gFill(code, hs) : col.muted; ctx.fill();
     ctx.strokeStyle = col.surface; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
   }
+  if(cityRoutes.length){
+    ctx.save(); ctx.setLineDash([4*k, 3*k]); ctx.lineCap = "round"; ctx.lineWidth = 1.6*k; ctx.strokeStyle = "rgba(245,184,46,.9)";
+    for(const r of cityRoutes){ ctx.beginPath(); path({type:"LineString", coordinates:r.map(c => [c.lon, c.lat])}); ctx.stroke(); }
+    ctx.restore();
+  }
   for(const c of cityList){
     const ll = [c.lon, c.lat]; if(!vis(ll)) continue;
     const [px, py] = proj(ll);
-    ctx.beginPath(); ctx.arc(px, py, 2.4*k, 0, 2*Math.PI); ctx.fillStyle = sat ? "#ffffff" : col.ink; ctx.fill(); ctx.strokeStyle = sat ? "#253300" : col.surface; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, py, 5*k, 0, 2*Math.PI); ctx.fillStyle = "rgba(245,184,46,.3)"; ctx.fill();
+    ctx.beginPath(); ctx.arc(px, py, 2.8*k, 0, 2*Math.PI); ctx.fillStyle = "#F5B82E"; ctx.fill(); ctx.strokeStyle = "#0b1530"; ctx.lineWidth = 1; ctx.stroke();
   }
   if(sel){
     const f = G.byCode[sel];
@@ -2953,7 +3014,18 @@ function setVB(v){
   vb = {x,y,w,h};
   $("map").setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
   const px = w / ($("map").clientWidth || 360);
-  document.querySelectorAll("#map circle").forEach(c=>c.setAttribute("r", ((c.classList.contains("city") ? 2.2 : 3.6)*px).toFixed(3)));
+  document.querySelectorAll("#map circle").forEach(c=>c.setAttribute("r", ((c.classList.contains("city") ? 3.4 : c.classList.contains("city-halo") ? 6.5 : 3.6)*px).toFixed(3)));
+  // nazivi gradova samo kad je mapa dovoljno uvećana, da se ne preklapaju
+  $("map").classList.toggle("zoomed-out", w > VB0.w/2.6);
+  const boxes = [];
+  document.querySelectorAll("#map text.city-lbl").forEach(t=>{
+    t.setAttribute("font-size", (9.5*px).toFixed(3)); t.setAttribute("x", (+t.dataset.x + 6*px).toFixed(3)); t.setAttribute("y", (+t.dataset.y + 3.4*px).toFixed(3));
+    if(w > VB0.w/2.6) return;
+    // naziv koji bi prekrio već prikazan naziv se sakrije
+    t.style.display = ""; let bb; try{ bb = t.getBBox(); }catch(e){ return; }
+    const pad = 1.5*px, r = {x0:bb.x-pad, y0:bb.y-pad, x1:bb.x+bb.width+pad, y1:bb.y+bb.height+pad};
+    if(boxes.some(o => r.x0 < o.x1 && r.x1 > o.x0 && r.y0 < o.y1 && r.y1 > o.y0)) t.style.display = "none"; else boxes.push(r);
+  });
 }
 function zoom(f){ if(vb) setVB({x:vb.x, y:vb.y, w:vb.w/f, h:vb.h/f}); }
 
@@ -3288,7 +3360,7 @@ document.addEventListener("input", e=>{
   });
 });
 function applyLang(){
-  applyTheme(); skyTick(); try{ accRender(); }catch(e){}
+  applyTheme(); skyTick(); try{ accRender(); }catch(e){} try{ cityChip(); }catch(e){}
   // kratak datum (npr. „Sre, 25. nov“ / „Wed, 25 Nov“) da stane u zaglavlje i na uskim ekranima
   try{ const now = new Date(), loc = lang==="en" ? "en-GB" : "sr-Latn";
     const wd = new Intl.DateTimeFormat(loc, {weekday:"short"}).format(now).replace(/\.$/, ""), dm = new Intl.DateTimeFormat(loc, {day:"numeric", month:"short"}).format(now);
@@ -3823,6 +3895,16 @@ function normExtra(x){
   if(x && typeof x==="object"){
     const n = x.next; if(n && BY_CODE[n.code] && /^\d{4}-\d\d-\d\d$/.test(n.date||"")) o.next = {code:n.code, date:n.date};
     const g = x.goal; if(g && /^\d{4}$/.test(String(g.y)) && +g.n>=1 && +g.n<=60) o.goal = {y:String(g.y), n:Math.round(+g.n), done:!!g.done};
+    const pk = x.pack;
+    if(pk && Array.isArray(pk.items)){
+      const items = [];
+      for(const it of pk.items.slice(0, PK_MAX)){
+        if(!it || typeof it!=="object") continue;
+        const tx = String(it.t || "").replace(/\s+/g, " ").trim().slice(0, 40);
+        if(tx) items.push({t:tx, c:PK_CATS.includes(it.c) ? it.c : "other", ok:!!it.ok});
+      }
+      o.pack = {items, tpl:(Array.isArray(pk.tpl) ? pk.tpl : []).filter(k => PK_TPL[k]).slice(0, 8)};
+    }
   }
   return o;
 }
@@ -3853,6 +3935,70 @@ function nextCardHTML(){
                    : `<button type="button" class="savebtn" data-nx="edit">${t("nxEdit")}</button><button type="button" class="savebtn" data-nx="del">${t("nxDel")}</button>`;
   return `<section class="nextc"><div class="nx-top"><span class="nx-flag" aria-hidden="true">${c.flag}</span><div class="nx-txt"><small>${t("nxT")}</small><b>${esc(c.name)}</b><span>${esc(nxDateTxt(n.date))}</span></div>${big}</div><div class="nxrow">${acts}</div></section>`;
 }
+/* ---------- spisak za put (uz sledeće putovanje) ---------- */
+const PK_MAX = 80, PK_CATS = ["docs","money","tech","clothes","health","other"];
+const PK_TPL = {
+  base:{sr:[["Pasoš","docs"],["Putno osiguranje","docs"],["Karte i rezervacije","docs"],["Novčanik i kartice","money"],["Gotovina u lokalnoj valuti","money"],["Punjač i kabl","tech"],["Adapter za struju","tech"],["Lekovi","health"],["Četkica i pasta","health"]],
+        en:[["Passport","docs"],["Travel insurance","docs"],["Tickets and bookings","docs"],["Wallet and cards","money"],["Local cash","money"],["Charger and cable","tech"],["Power adapter","tech"],["Medicines","health"],["Toothbrush and paste","health"]]},
+  city:{sr:[["Udobne patike","clothes"],["Kišobran","clothes"],["Mali ranac","other"],["Prenosna baterija","tech"]],
+        en:[["Comfortable shoes","clothes"],["Umbrella","clothes"],["Small backpack","other"],["Power bank","tech"]]},
+  sea:{sr:[["Kupaći kostim","clothes"],["Krema za sunčanje","health"],["Naočare za sunce","clothes"],["Peškir za plažu","other"],["Papuče za plažu","clothes"]],
+       en:[["Swimsuit","clothes"],["Sunscreen","health"],["Sunglasses","clothes"],["Beach towel","other"],["Flip-flops","clothes"]]},
+  mount:{sr:[["Planinarske cipele","clothes"],["Topla jakna","clothes"],["Flašica za vodu","other"],["Čeona lampa","tech"],["Flaster i zavoji","health"]],
+         en:[["Hiking boots","clothes"],["Warm jacket","clothes"],["Water bottle","other"],["Head torch","tech"],["Plasters and bandages","health"]]},
+  winter:{sr:[["Zimska jakna","clothes"],["Kapa, šal i rukavice","clothes"],["Termo veš","clothes"],["Balzam za usne","health"]],
+          en:[["Winter coat","clothes"],["Hat, scarf and gloves","clothes"],["Thermal underwear","clothes"],["Lip balm","health"]]}
+};
+let pkOpen = false;
+function packHTML(){
+  const x = extraGet(), n = x.next;
+  if(nxEdit || !n || daysTo(n.date) < 0) return "";
+  const c = BY_CODE[n.code], pk = x.pack || {items:[], tpl:[]}, items = pk.items, done = items.filter(i=>i.ok).length;
+  const chips = ["city","sea","mount","winter"].map(k=>`<button type="button" class="pk-chip" data-pk="tpl" data-k="${k}" aria-pressed="${pk.tpl.includes(k)}">${t("pk_"+k)}</button>`).join("");
+  if(!items.length){
+    return `<section class="pk empty"><h3>🧳 ${fill(t("pkT"), {c:esc(c.name)})}</h3><p>${t("pkEmptyP")}</p><div class="pk-chips">${chips}</div></section>`;
+  }
+  const order = PK_CATS, list = items.map((it,i)=>({it,i})).sort((a,b)=>(a.it.ok - b.it.ok) || (order.indexOf(a.it.c) - order.indexOf(b.it.c)));
+  const shown = pkOpen ? list : list.slice(0, 8);
+  return `<section class="pk"><h3><span>🧳 ${fill(t("pkT"), {c:esc(c.name)})}</span><small>${done}/${items.length}</small></h3>
+    <div class="pk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${items.length}" aria-valuenow="${done}"><i style="width:${items.length ? done/items.length*100 : 0}%"></i></div>
+    <div class="pk-chips">${chips}</div>
+    <ul class="pk-list">${shown.map(({it,i})=>`<li class="${it.ok ? "ok" : ""}"><button type="button" class="pk-box" data-pk="tog" data-i="${i}" role="checkbox" aria-checked="${it.ok}"><i aria-hidden="true">${it.ok ? "✓" : ""}</i><span>${esc(it.t)}</span></button><em>${t("pkc_"+it.c)}</em><button type="button" class="pk-del" data-pk="del" data-i="${i}" aria-label="${esc(t("pkDel"))}: ${esc(it.t)}">×</button></li>`).join("")}</ul>
+    ${list.length > 8 ? `<button type="button" class="link pk-more" data-pk="more">${pkOpen ? t("pkLess") : fill(t("pkMore"), {n:list.length - 8})}</button>` : ""}
+    <form class="pk-add" data-pk-form><input class="cmpin" name="t" maxlength="40" placeholder="${esc(t("pkAddP"))}" aria-label="${esc(t("pkAddP"))}"><button type="submit" class="savebtn primary">${t("pkAdd")}</button></form>
+    ${done === items.length ? `<p class="pk-done">${t("pkAllDone")}</p>` : `<button type="button" class="link pk-clear" data-pk="clear">${t("pkClear")}</button>`}</section>`;
+}
+function packAdd(x, list){
+  const pk = x.pack || {items:[], tpl:[]}, have = new Set(pk.items.map(i=>i.t.toLowerCase()));
+  for(const [tx, c] of list){ if(pk.items.length >= PK_MAX) break; if(!have.has(tx.toLowerCase())){ pk.items.push({t:tx, c, ok:false}); have.add(tx.toLowerCase()); } }
+  x.pack = pk; return x;
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-pk]"); if(!b) return;
+  if(DEMO){ toast(t("demoS")); return; }
+  const x = extraGet(), a = b.dataset.pk;
+  if(a==="tpl"){
+    const k = b.dataset.k, L = lang==="en" ? "en" : "sr";
+    if(!x.pack || !x.pack.items.length) packAdd(x, PK_TPL.base[L]);
+    const pk = x.pack || {items:[], tpl:[]};
+    if(!pk.tpl.includes(k)){ packAdd(x, PK_TPL[k][L]); x.pack.tpl.push(k); }
+    else { // isključen šablon: ukloni njegove nečekirane stavke
+      const drop = new Set(PK_TPL[k][L].map(([tx])=>tx.toLowerCase()));
+      pk.items = pk.items.filter(i => i.ok || !drop.has(i.t.toLowerCase())); pk.tpl = pk.tpl.filter(z => z!==k); x.pack = pk;
+    }
+  } else if(a==="tog"){ const it = x.pack && x.pack.items[+b.dataset.i]; if(!it) return; it.ok = !it.ok; }
+  else if(a==="del"){ if(!x.pack) return; x.pack.items.splice(+b.dataset.i, 1); }
+  else if(a==="more"){ pkOpen = !pkOpen; renderPlan(); return; }
+  else if(a==="clear"){ if(!x.pack) return; x.pack.items.forEach(i=>i.ok = false); }
+  extraSet(x); renderPlan();
+});
+document.addEventListener("submit", e=>{
+  const f = e.target.closest("[data-pk-form]"); if(!f) return;
+  e.preventDefault(); if(DEMO){ toast(t("demoS")); return; }
+  const tx = f.t.value.replace(/\s+/g, " ").trim().slice(0, 40); if(!tx) return;
+  const x = packAdd(extraGet(), [[tx, "other"]]); extraSet(x); renderPlan();
+  const inp = document.querySelector("[data-pk-form] input"); if(inp) inp.focus();
+});
 function nextChipSync(){
   const el = $("sNext"); if(!el) return;
   const n = extraGet().next, d = n ? daysTo(n.date) : -1;
@@ -3905,11 +4051,12 @@ document.addEventListener("click", e=>{
     else if(a==="save"){
       const code = $("nxCode") && $("nxCode").value, date = $("nxDate") && $("nxDate").value;
       if(!BY_CODE[code] || !/^\d{4}-\d\d-\d\d$/.test(date||"")){ toast(t("nxNeed"), true); return; }
+      if(!x.next || x.next.code !== code) delete x.pack;
       x.next = {code, date}; extraSet(x); nxEdit = false; scheduleNext(true);
     }
-    else if(a==="del"){ delete x.next; extraSet(x); scheduleNext(false); }
+    else if(a==="del"){ delete x.next; delete x.pack; extraSet(x); scheduleNext(false); }
     else if(a==="done"){
-      const code = x.next && x.next.code; delete x.next; extraSet(x); scheduleNext(false);
+      const code = x.next && x.next.code; delete x.next; delete x.pack; extraSet(x); scheduleNext(false);
       if(code && !DEMO){ if(!isBeen(code)){ marks[code] = "been"; delete prio[code]; changed(); } setPage("journal"); jStart = code; render(); return; }
     }
     renderPlan(); nextChipSync();
