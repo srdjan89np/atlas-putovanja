@@ -768,6 +768,9 @@ li.grp + li.c{margin-top:2px}
 .badge b{font-size:14px}
 .badge small{font-size:12px}
 .badge:not(.on) b{color:var(--muted)}
+.badge b,.badge small{min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+/* krupna slova na telefonu (Android veličina fonta): dostignuća u jednoj koloni */
+body.bigtext .badges{grid-template-columns:minmax(0,1fr)}
 
 .name strong{overflow-wrap:normal;word-break:normal;hyphens:auto}
 li.c{gap:10px;padding-right:10px}
@@ -3601,8 +3604,17 @@ document.addEventListener("input", e=>{
     const sv = el.querySelector(".jsaved"); sv.textContent = ""; sv.classList.remove("jerr");
   });
 });
+// Android „Veličina fonta“ uvećava slova u aplikaciji; tada neke kartice prelaze u jednu kolonu
+function bigTextCheck(){ try{
+  const txt = "Mediterranean globetrotter", f = "16px Manrope, system-ui, sans-serif", pr = document.createElement("span");
+  pr.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:" + f; pr.textContent = txt; document.body.appendChild(pr);
+  const g = document.createElement("canvas").getContext("2d"); g.font = f;
+  const z = pr.getBoundingClientRect().width / Math.max(1, g.measureText(txt).width); pr.remove();
+  document.body.classList.toggle("bigtext", z > 1.12 || innerWidth / Math.max(1, z) < 330);
+}catch(e){} }
+addEventListener("resize", bigTextCheck);
 function applyLang(){
-  applyTheme(); skyTick(); try{ accRender(); }catch(e){} try{ cityChip(); }catch(e){} try{ widgetSync(); }catch(e){}
+  bigTextCheck(); applyTheme(); skyTick(); try{ accRender(); }catch(e){} try{ cityChip(); }catch(e){} try{ widgetSync(); }catch(e){}
   // kratak datum (npr. „Sre, 25. nov“ / „Wed, 25 Nov“) da stane u zaglavlje i na uskim ekranima
   try{ const now = new Date(), loc = lang==="en" ? "en-GB" : "sr-Latn";
     const wd = new Intl.DateTimeFormat(loc, {weekday:"short"}).format(now).replace(/\.$/, ""), dm = new Intl.DateTimeFormat(loc, {day:"numeric", month:"short"}).format(now);
