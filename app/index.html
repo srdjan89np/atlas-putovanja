@@ -512,6 +512,7 @@ html.native .rate{bottom:calc(var(--ad-h) + var(--nav-h) + 12px)}
 .qduel-res{text-align:center;font-weight:600;margin:6px 0 0}
 .qduel-btn{display:block;width:100%;margin-top:12px}
 .daily.duel{border-color:#E0A21B;background:rgba(245,184,46,.14)}
+.daily.duelinv .pk-chips{margin:4px 0 0}
 .daily{display:grid;gap:6px;padding:16px;border-radius:14px;border:1.5px solid var(--accent);background:var(--accent-soft);margin-bottom:12px}
 .daily strong{font-family:var(--f-display);font-size:18px}
 .daily small{color:var(--muted);font-size:13px}
@@ -883,6 +884,11 @@ html.has-native p.nat-only{display:flex!important}
 .pk.empty p{color:var(--muted);font-size:14px;margin:6px 0 12px;line-height:1.4}
 .pk-bar{height:8px;border-radius:9px;background:var(--line);margin:10px 0 12px;overflow:hidden}.pk-bar i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .3s}
 .pk-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.pk h3{display:block}.pk-head{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;gap:10px;cursor:pointer;font:inherit;color:inherit;min-height:40px}
+.pk-head span{flex:1;min-width:0}.pk-head small{font-size:13px;color:var(--muted);font-weight:700;flex:none}
+.pk-chev{font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px;flex:none}
+.pk-head:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
+.pk.closed .pk-bar{margin-bottom:0}
 .pk-chip{min-height:36px;padding:6px 13px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700}
 .pk-chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink,#06162a);border-color:var(--accent)}
 .pk-list{list-style:none;margin:6px 0 0;padding:0}.pk-list li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
@@ -1289,7 +1295,7 @@ const T = {
   wDanger:"Ne putovati (savet za putovanja)", wRisk:"Preispitajte putovanje (savet za putovanja)", wNote:"Predlozi ne obuhvataju države sa upozorenjem za putovanja (stanje: novembar 2026).",
   mTitle:"Ovog meseca", mText:"Države sa tvoje liste želja kojima je ovo najbolje vreme za posetu.", mNone:"Nijednoj državi sa tvoje liste želja ovo nije najbolje vreme za posetu.", mOther:"Još država kojima je ovo najbolje vreme", privacy:"Politika privatnosti",
   qCap:"Koji je glavni grad ove države?", qCapRev:"Kojoj državi je ovo glavni grad?", qRight:"Tačno.", qWrong:"Netačno. Tačan odgovor: {a}", qNext:"Dalje", qFinish:"Rezultat",
-  dlTitle:"Kviz duel", dlChallenge:"Izazovi prijatelja na duel", dlBack:"Uzvrati izazov", dlFriend:"Prijatelj", dlYou:"Ti",
+  dlHow:"Odigraj 10 pitanja, pa pošalji link prijatelju. On dobija ista pitanja i vidite ko je bolji.", dlTitle:"Kviz duel", dlChallenge:"Izazovi prijatelja na duel", dlBack:"Uzvrati izazov", dlFriend:"Prijatelj", dlYou:"Ti",
   dlInvite:"{n} ima {p} poena ({s}/10). Odgovori na ista pitanja i probaj da pobediš!", dlPlay:"Igraj duel", dlNo:"Ne sada",
   dlWin:"Pobeda! Bolji si u ovom duelu.", dlLose:"{n} je ovog puta bolji. Uzvrati izazov!", dlTie:"Nerešeno! Isti broj poena.",
   dlMsg:"Izazivam te na kviz duel u Atlasu putovanja ({m}) — ja imam {p} poena. Možeš li bolje? {l}",
@@ -1362,7 +1368,7 @@ const T = {
   wDanger:"Do not travel (travel advisory)", wRisk:"Reconsider travel (travel advisory)", wNote:"Suggestions leave out countries with a travel warning (as of November 2026).",
   mTitle:"This month", mText:"Countries on your wish list that are best to visit right now.", mNone:"None of the countries on your wish list are at their best this month.", mOther:"More countries at their best right now", privacy:"Privacy policy",
   qCap:"What is the capital of this country?", qCapRev:"Which country has this capital?", qRight:"Correct.", qWrong:"Not quite. Correct answer: {a}", qNext:"Next", qFinish:"See result",
-  dlTitle:"Quiz duel", dlChallenge:"Challenge a friend to a duel", dlBack:"Challenge back", dlFriend:"Your friend", dlYou:"You",
+  dlHow:"Play 10 questions, then send the link to a friend. They get the same questions and you see who wins.", dlTitle:"Quiz duel", dlChallenge:"Challenge a friend to a duel", dlBack:"Challenge back", dlFriend:"Your friend", dlYou:"You",
   dlInvite:"{n} scored {p} points ({s}/10). Answer the same questions and try to win!", dlPlay:"Play the duel", dlNo:"Not now",
   dlWin:"You win! You beat your friend in this duel.", dlLose:"{n} wins this time. Challenge them back!", dlTie:"It's a tie! Same score.",
   dlMsg:"I challenge you to a quiz duel in Travel Atlas ({m}) — I scored {p} points. Can you beat it? {l}",
@@ -2255,7 +2261,7 @@ function startQuiz(mode, seed, duel){
   const types = shuffle(mode==="shape" ? Array(10).fill("shape") : mode==="flags" ? Array(10).fill("flag") : mode==="caps" ? caps(10) : flagSupport() ? [...Array(5).fill("flag"), ...caps(5)] : caps(10));
   const pool = shuffle(SORTED.filter(c=>INFO[c.code] && (mode!=="shape" || shapeOf(c.code)))).slice(0,10);
   quizStop(); duelPending = null;
-  Object.assign(quiz, {mode, i:0, score:0, points:0, ms:0, ans:null, left:Q_LIMIT, last:0, recorded:false, seed, duel: duel || null});
+  Object.assign(quiz, {mode, i:0, score:0, points:0, ms:0, ans:null, left:Q_LIMIT, last:0, recorded:false, seed, duel: duel || null, challenge:false});
   quiz.qs = pool.map((c, i)=>{
     const type = types[i];
     const ok = x => x.code!==c.code && INFO[x.code] && INFO[x.code].cap!==INFO[c.code].cap;
@@ -2285,6 +2291,11 @@ function duelCardHTML(){
   return `<div class="daily duel"><div class="drow"><strong>${t("dlTitle")} · ${esc(duelModeName(d.mode))}</strong></div>
     <small>${fill(t("dlInvite"), {n:who, p:nf.format(d.pts), s:d.score})}</small>
     <div class="drow"><button type="button" class="link" data-duelno>${t("dlNo")}</button><button type="button" class="onb-next" data-duelgo>${t("dlPlay")}</button></div></div>`;
+}
+function duelInviteHTML(){
+  const m = [["flags","qFlags"],["caps","qCaps"],["shape","qShapes"],["mix","qMix"]].filter(([k])=>k!=="flags" || flagSupport());
+  return `<div class="daily duel duelinv"><div class="drow"><strong>⚔️ ${t("dlTitle")}</strong></div><small>${t("dlHow")}</small>
+    <div class="pk-chips">${m.map(([k,l])=>`<button type="button" class="pk-chip" data-qmode="${k}" data-dch>${t(l)}</button>`).join("")}</div></div>`;
 }
 function duelResultHTML(){
   const d = quiz.duel; if(!d) return "";
@@ -2320,7 +2331,7 @@ function renderQuiz(){
     const daily = `<div class="daily"><div class="drow"><strong>${t("dTitle")} · ${esc(dayTxt)}</strong>${stTxt ? `<small>${esc(stTxt)}</small>` : ""}</div>
       ${dd!=null ? `<div class="drow"><span class="dres">${fill(t("dDone"), {s:nf.format(dd)})}</span><small>${t("dTomorrow")}</small></div>`
         : `<small>${t("dText")}</small><div class="drow"><span></span><button type="button" class="onb-next" data-daily>${t("dPlay")}</button></div>`}</div>`;
-    box.innerHTML = `<h2 class="sech">${t("qTitle")}</h2>${duelCardHTML()}${daily}${myQuizHTML()}<p class="secp">${t("qIntro")}</p><div class="qmodes">` +
+    box.innerHTML = `<h2 class="sech">${t("qTitle")}</h2>${duelCardHTML()}${daily}${duelPending ? "" : duelInviteHTML()}${myQuizHTML()}<p class="secp">${t("qIntro")}</p><div class="qmodes">` +
       modes.map(([m,l])=>{ const b = quizBest(m); return `<button type="button" class="qmode" data-qmode="${m}"><strong>${l}</strong><small>${b ? fill(t("qBest"), {s:nf.format(b)}) : t("qNoBest")}</small></button>`; }).join("") +
       `</div><p class="secp qrules">${fill(t("qRules"), {b:Q_BASE, x:Q_BONUS, s:Q_LIMIT/1000})}</p>`;
     return;
@@ -2340,7 +2351,7 @@ function renderQuiz(){
       <p class="secp">${quiz.points > before && quiz.points > 0 ? t("qNewBest") : fill(t("qBest"), {s:nf.format(best)})}</p>
       ${quiz.mode==="daily" ? `<p class="secp">${t("dTomorrow")}${dailyStreak() ? " " + esc(streakTxt(dailyStreak())) : ""}${dailyBest() ? " · " + esc(bestTxtD(dailyBest())) : ""}</p>` : ""}
       <div class="qrow">${quiz.mode==="daily" ? "" : `<button type="button" class="onb-next" data-qmode="${quiz.mode}">${t("qAgain")}</button>`}<button type="button" class="onb-back" data-qquit>${t("qOther")}</button></div>
-      ${DUEL_MODES.includes(quiz.mode) ? `<button type="button" class="savebtn qduel-btn" data-qduel>${t(quiz.duel ? "dlBack" : "dlChallenge")}</button>` : ""}</div>`;
+      ${DUEL_MODES.includes(quiz.mode) ? `<button type="button" class="savebtn primary qduel-btn" data-qduel>⚔️ ${t(quiz.duel ? "dlBack" : "dlChallenge")}</button>` : ""}</div>`;
     return;
   }
   const q = quiz.qs[quiz.i], c = BY_CODE[q.code], done = quiz.ans !== null;
@@ -3813,7 +3824,7 @@ document.addEventListener("click", e=>{
   }
   if(b.dataset.share){ if(b.dataset.share==="insta") exportInsta(); else exportMap(b.dataset.share); return; }
   if(b.dataset.page){ if(b.hasAttribute("data-goset")) setMeTab("set"); else if(b.dataset.page==="ach" && b.closest(".bnav")) setMeTab(meTab); setPage(b.dataset.page); if(b.hasAttribute("data-goset")) window.scrollTo({top:0}); return; }
-  if(b.dataset.qmode){ startQuiz(b.dataset.qmode); return; }
+  if(b.dataset.qmode){ startQuiz(b.dataset.qmode); if(b.hasAttribute("data-dch")) quiz.challenge = true; return; }
   if(b.hasAttribute("data-qduel")){ shareDuel(); return; }
   if(b.hasAttribute("data-duelgo")){ const d = duelPending; if(d) startQuiz(d.mode, d.seed, d); return; }
   if(b.hasAttribute("data-duelno")){ duelPending = null; renderQuiz(); return; }
@@ -4387,6 +4398,7 @@ const PK_TPL = {
           en:[["Winter coat","clothes"],["Hat, scarf and gloves","clothes"],["Thermal underwear","clothes"],["Lip balm","health"]]}
 };
 let pkOpen = false;
+function pkClosed(){ try{ return localStorage.getItem("atlas-pk-closed")==="1"; }catch(e){ return false; } }
 function packHTML(){
   const x = extraGet(), n = x.next;
   if(nxEdit || !n || daysTo(n.date) < 0) return "";
@@ -4396,9 +4408,11 @@ function packHTML(){
     return `<section class="pk empty"><h3>🧳 ${fill(t("pkT"), {c:esc(c.name)})}</h3><p>${t("pkEmptyP")}</p><div class="pk-chips">${chips}</div></section>`;
   }
   const order = PK_CATS, list = items.map((it,i)=>({it,i})).sort((a,b)=>(a.it.ok - b.it.ok) || (order.indexOf(a.it.c) - order.indexOf(b.it.c)));
-  const shown = pkOpen ? list : list.slice(0, 8);
-  return `<section class="pk"><h3><span>🧳 ${fill(t("pkT"), {c:esc(c.name)})}</span><small>${done}/${items.length}</small></h3>
-    <div class="pk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${items.length}" aria-valuenow="${done}"><i style="width:${items.length ? done/items.length*100 : 0}%"></i></div>
+  const shown = pkOpen ? list : list.slice(0, 8), closed = pkClosed();
+  const head = `<h3><button type="button" class="pk-head" data-pk="fold" aria-expanded="${!closed}"><span>🧳 ${fill(t("pkT"), {c:esc(c.name)})}</span><small>${done}/${items.length}</small><i class="pk-chev" aria-hidden="true">${closed ? "▾" : "▴"}</i></button></h3>
+    <div class="pk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${items.length}" aria-valuenow="${done}"><i style="width:${items.length ? done/items.length*100 : 0}%"></i></div>`;
+  if(closed) return `<section class="pk closed">${head}</section>`;
+  return `<section class="pk">${head}
     <div class="pk-chips">${chips}</div>
     <ul class="pk-list">${shown.map(({it,i})=>`<li class="${it.ok ? "ok" : ""}"><button type="button" class="pk-box" data-pk="tog" data-i="${i}" role="checkbox" aria-checked="${it.ok}"><i aria-hidden="true">${it.ok ? "✓" : ""}</i><span>${esc(it.t)}</span></button><em>${t("pkc_"+it.c)}</em><button type="button" class="pk-del" data-pk="del" data-i="${i}" aria-label="${esc(t("pkDel"))}: ${esc(it.t)}">×</button></li>`).join("")}</ul>
     ${list.length > 8 ? `<button type="button" class="link pk-more" data-pk="more">${pkOpen ? t("pkLess") : fill(t("pkMore"), {n:list.length - 8})}</button>` : ""}
@@ -4412,6 +4426,7 @@ function packAdd(x, list){
 }
 document.addEventListener("click", e=>{
   const b = e.target.closest("[data-pk]"); if(!b) return;
+  if(b.dataset.pk==="fold"){ try{ localStorage.setItem("atlas-pk-closed", pkClosed() ? "0" : "1"); }catch(err){} renderPlan(); const h = document.querySelector(".pk-head"); if(h) h.focus({preventScroll:true}); return; }
   if(DEMO){ toast(t("demoS")); return; }
   const x = extraGet(), a = b.dataset.pk;
   if(a==="tpl"){
