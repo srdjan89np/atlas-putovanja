@@ -479,6 +479,12 @@ html.native .rate{bottom:calc(var(--ad-h) + var(--nav-h) + 12px)}
 .stamp.ph.phok::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.64));border-radius:inherit;pointer-events:none}
 .stamp.ph.phok>*{position:relative;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.65)}
 .stamp.ph.phok .syear{border-color:rgba(255,255,255,.7)!important}
+.memc{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;padding:10px;margin:0 0 14px;border-radius:18px;background:var(--surface);border:1.5px solid #E0A21B;box-shadow:0 4px 14px rgb(0 0 0 / .06)}
+.memph{width:92px;height:92px;border:0;padding:0;border-radius:14px;background:var(--line) center/cover no-repeat;cursor:pointer}
+.memph.phmiss{background:repeating-linear-gradient(45deg,var(--line),var(--line) 6px,transparent 6px,transparent 12px)}
+.memt{display:grid;gap:2px;min-width:0}.memt small{font-weight:700;color:#B7790F;font-size:.78rem}
+.memt b{font-size:1rem;overflow-wrap:anywhere}.memt span{font-size:.85rem;opacity:.8;overflow-wrap:anywhere}
+.memb{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}.memb .link{font-size:.85rem}.memx{opacity:.7}
 .jph{margin:2px 0 10px}.jplbl{font-weight:700;font-size:.9rem;margin-bottom:6px}.jplbl span{font-weight:600;opacity:.6}
 .jphotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .jpi{aspect-ratio:1;border:0;padding:0;border-radius:10px;background:var(--line) center/cover no-repeat;position:relative;cursor:pointer}
@@ -1127,6 +1133,9 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     <div class="setrow nat-only"><span data-i18n="wishT">Predlog sa liste želja</span>
       <div class="seg wide" id="wishSeg" role="group" data-i18n-aria="wishT" aria-label="Predlog sa liste želja"><button type="button" data-wish="off" aria-pressed="true" data-i18n="remOff">Isključen</button><button type="button" data-wish="on" aria-pressed="false" data-i18n="remOn">Uključen</button></div>
       <small class="demohint" data-i18n="wishHint">Prvog u mesecu javi koje države sa liste želja je tada najlepše posetiti.</small><small class="natnote" data-i18n="natOnly">Radi u Android aplikaciji.</small></div>
+    <div class="setrow nat-only"><span data-i18n="memT">Na današnji dan</span>
+      <div class="seg wide" id="memSeg" role="group" data-i18n-aria="memT" aria-label="Na današnji dan"><button type="button" data-mem="off" aria-pressed="true" data-i18n="remOff">Isključen</button><button type="button" data-mem="on" aria-pressed="false" data-i18n="remOn">Uključen</button></div>
+      <small class="demohint" data-i18n="memHint">Javi kad je godišnjica putovanja sa slikama iz dnevnika.</small><small class="natnote" data-i18n="natOnly">Radi u Android aplikaciji.</small></div>
   </section>
 
   <hr class="sep">
@@ -1228,6 +1237,8 @@ const T = {
   moreInfo:"Više informacija", wantVisit:"Želim da posetim", visitedL:"Obiđeno",
   fCap:"Glavni grad", fPop:"Stanovništvo", fArea:"Površina", fDens:"Gustina", fCur:"Valuta", fLang:"Jezik", fTel:"Pozivni broj", fSide:"Saobraćaj",
   left:"vozi se levom stranom", right:"vozi se desnom stranom", perKm:"st./km²",
+  memT:"Na današnji dan", memHint:"Javi kad je godišnjica putovanja sa slikama iz dnevnika.", memPhotos:"Slike ({n})", memHide:"Sakrij danas",
+  memNotT:"Na današnji dan 📸", memNotB:"{a}: {p}. Pogledaj slike u dnevniku.", memSetT:"Javiću ti na godišnjicu putovanja.",
   phLbl:"Slike", phAdd:"Dodaj slike", phOpen:"Otvori sliku {n}", phCover:"Naslovna", phSetCover:"Postavi za naslovnu", phCoverSet:"Naslovna slika je promenjena.",
   phDel:"Obriši", phAdding:"Dodajem slike… {i}/{n}", phAdded:"Dodato slika: {n}", phErr:"Neke slike nisu mogle da se dodaju.", phClose:"Zatvori", phPrev:"Prethodna", phNext:"Sledeća",
   phLocal:"Slike se čuvaju samo na ovom telefonu.", phMiss:"Slika nije na ovom telefonu",
@@ -1299,6 +1310,8 @@ const T = {
   moreInfo:"More info", wantVisit:"Want to visit", visitedL:"Visited",
   fCap:"Capital", fPop:"Population", fArea:"Area", fDens:"Density", fCur:"Currency", fLang:"Language", fTel:"Calling code", fSide:"Driving",
   left:"drives on the left", right:"drives on the right", perKm:"/km²",
+  memT:"On this day", memHint:"Get a note on the anniversary of a trip with photos in your journal.", memPhotos:"Photos ({n})", memHide:"Hide today",
+  memNotT:"On this day 📸", memNotB:"{a}: {p}. See the photos in your journal.", memSetT:"You'll get a note on your trip anniversaries.",
   phLbl:"Photos", phAdd:"Add photos", phOpen:"Open photo {n}", phCover:"Cover", phSetCover:"Set as cover", phCoverSet:"Cover photo changed.",
   phDel:"Delete", phAdding:"Adding photos… {i}/{n}", phAdded:"Photos added: {n}", phErr:"Some photos couldn't be added.", phClose:"Close", phPrev:"Previous", phNext:"Next",
   phLocal:"Photos are stored only on this phone.", phMiss:"Photo isn't on this phone",
@@ -1807,34 +1820,106 @@ async function photoScale(file, max, q){
   return cv.toDataURL("image/jpeg", q);
 }
 // promena liste slika važi odmah i za sačuvano putovanje (isti redni broj), a nesačuvano putovanje treba sačuvati
-function tripPhotos(code, i, fn){
+function tripPhotos(code, i, fn, dates){
   const tr = tripsOf(code)[i]; if(!tr) return null;
   const sv = savedNotes[code] && savedNotes[code].trips[i];
   tr.ph = fn((tr.ph || []).slice()); if(!tr.ph.length) delete tr.ph;
-  if(sv){ if(tr.ph) sv.ph = tr.ph.slice(); else delete sv.ph; lsSet(); changed(); }
+  const pd = Object.assign({}, tr.pd || {}, dates || {}); for(const k of Object.keys(pd)) if(!tr.ph || !tr.ph.includes(k)) delete pd[k];
+  if(Object.keys(pd).length) tr.pd = pd; else delete tr.pd;
+  if(sv){ if(tr.ph) sv.ph = tr.ph.slice(); else delete sv.ph; if(tr.pd) sv.pd = Object.assign({}, tr.pd); else delete sv.pd; lsSet(); changed(); }
   else (tr.ph || []).forEach(id=>draftPh.add(id));
   return tr;
 }
 async function addPhotos(code, i, files){
   if(DEMO){ toast(t("demoS")); return; }
   files = [...files].filter(f=>/^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|gif)$/i.test(f.name)); if(!files.length) return;
-  const ids = []; let fail = 0;
+  const ids = [], dates = {}; let fail = 0;
   for(const [k, f] of files.entries()){
     if(files.length > 1) toast(fill(t("phAdding"), {i:k+1, n:files.length}));
     try{
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
       await photoPut(id, await photoScale(f, 2048, .86));
       await photoPut(id + "_t", await photoScale(f, 480, .8));
-      ids.push(id);
+      ids.push(id); const dt = await photoDate(f); if(dt) dates[id] = dt;
     }catch(e){ fail++; }
   }
   if(ids.length){
     const key = code + ":" + i, wasSaved = !!(savedNotes[code] && savedNotes[code].trips[i]);
-    tripPhotos(code, i, ph=>ph.concat(ids));
+    tripPhotos(code, i, ph=>ph.concat(ids), dates);
     if(!wasSaved) editing.add(key);
     renderList(); if(ui.tab==="journal") renderJournal();
   }
   toast(fail ? t("phErr") : fill(t("phAdded"), {n:ids.length}));
+}
+// datum snimanja iz EXIF-a (JPEG); ako ga nema, datum fajla, osim ako je to danas (kopija)
+async function photoDate(file){
+  const iso = d => d && !isNaN(d) && d.getFullYear() > 1990 && d <= new Date() ? `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}` : null;
+  try{
+    const v = new DataView(await file.slice(0, 256*1024).arrayBuffer());
+    if(v.getUint16(0) === 0xFFD8){
+      let o = 2;
+      while(o + 4 < v.byteLength){
+        const mk = v.getUint16(o), len = v.getUint16(o+2);
+        if(mk === 0xFFE1 && v.getUint32(o+4) === 0x45786966){
+          const t0 = o + 10, le = v.getUint16(t0) === 0x4949, u16 = x=>v.getUint16(x, le), u32 = x=>v.getUint32(x, le);
+          const str = (off, n) => { let r = ""; for(let k=0;k<n && t0+off+k<v.byteLength;k++){ const c = v.getUint8(t0+off+k); if(!c) break; r += String.fromCharCode(c); } return r; };
+          const ifd = (off, want) => { const n = u16(t0+off), out = {}; for(let k=0;k<n;k++){ const e = t0+off+2+k*12, tag = u16(e); if(want.includes(tag)) out[tag] = tag===0x8769 ? u32(e+8) : str(u32(e+8), 19); } return out; };
+          const a = ifd(u32(t0+4), [0x8769, 0x0132]); let ds = "";
+          if(a[0x8769]){ const b = ifd(a[0x8769], [0x9003, 0x9004]); ds = b[0x9003] || b[0x9004] || ""; }
+          ds = ds || a[0x0132] || "";
+          const m = ds.match(/^(\d{4}):(\d\d):(\d\d)/); if(m){ const r = iso(new Date(+m[1], +m[2]-1, +m[3])); if(r) return r; }
+          break;
+        }
+        if((mk & 0xFF00) !== 0xFF00 || mk === 0xFFDA) break;
+        o += 2 + len;
+      }
+    }
+  }catch(e){}
+  if(file.lastModified){ const d = new Date(file.lastModified), r = iso(d), n = new Date(); if(r && !(d.getFullYear()===n.getFullYear() && d.getMonth()===n.getMonth() && d.getDate()===n.getDate())) return r; }
+  return null;
+}
+/* ---------- na današnji dan: putovanja sa slikama snimljenim na ovaj dan ranijih godina ---------- */
+const doy = (y, m, d) => Math.round((new Date(y, m-1, d) - new Date(y, 0, 1)) / 864e5);
+function memoriesOn(date){
+  const y = date.getFullYear(), out = [];
+  for(const [code, n] of Object.entries(savedNotes)){ if(!BY_CODE[code]) continue;
+    n.trips.forEach((tr, i)=>{ if(!tr.ph || !tr.pd) return; const hit = {};
+      for(const id of tr.ph){ const d = tr.pd[id]; if(!d) continue; const [py, pm, pdd] = d.split("-").map(Number); if(py >= y) continue;
+        let df = Math.abs(doy(y, pm, pdd) - doy(y, date.getMonth()+1, date.getDate())); df = Math.min(df, 365 - df);
+        if(df <= 1){ const k = py; (hit[k] = hit[k] || {ids:[], df}).ids.push(id); hit[k].df = Math.min(hit[k].df, df); } }
+      for(const [py, h] of Object.entries(hit)) out.push({code, i, key: code + ":" + i, years: y - +py, ids: h.ids, df: h.df, tr});
+    }); }
+  return out.sort((a,b)=>a.df - b.df || a.years - b.years || b.ids.length - a.ids.length);
+}
+const memAgo = n => lang==="en" ? (n===1 ? "a year ago" : n + " years ago") : n===1 ? "pre godinu dana" : "pre " + n + " " + srPl(n, "godinu", "godine", "godina");
+function memToday(){ const k = new Date().toISOString().slice(0,10); try{ if(localStorage.getItem("atlas-mem-hide")===k) return null; }catch(e){} return memoriesOn(new Date())[0] || null; }
+function memCardHTML(){
+  const m = memToday(); if(!m) return "";
+  const c = BY_CODE[m.code], place = [stampName(c), m.tr.cities].filter(Boolean).join(" · ");
+  return `<div class="memc"><button type="button" class="memph" data-phid="${m.ids[0]}" data-phopen="${m.key}" data-k="${Math.max(0, m.tr.ph.indexOf(m.ids[0]))}" aria-label="${fill(t("phOpen"), {n:1})}"></button>
+    <div class="memt"><small>${t("memT")} · ${memAgo(m.years)}</small><b>${c.flag} ${esc(place)}</b>${m.tr.note ? `<span>${esc(m.tr.note.slice(0, 90))}${m.tr.note.length > 90 ? "…" : ""}</span>` : ""}
+    <div class="memb"><button type="button" class="link" data-memopen="${m.key}">${fill(t("memPhotos"), {n:m.ids.length})}</button><button type="button" class="link memx" data-memhide aria-label="${t("memHide")}">${t("memHide")}</button></div></div></div>`;
+}
+const MEM_IDS = [7401,7402,7403,7404,7405,7406];
+function memGet(){ try{ return localStorage.getItem("atlas-memrem")==="on"; }catch(e){ return false; } }
+function memUI(){ const on = memGet(); document.querySelectorAll("#memSeg [data-mem]").forEach(b=>b.setAttribute("aria-pressed", String((b.dataset.mem==="on")===on))); }
+async function scheduleMem(){
+  const N = window.__nativeNotify; if(!N || DEMO) return;
+  if(!memGet()){ try{ await N.set([], MEM_IDS); }catch(e){} return; }
+  const list = [], now = new Date();
+  for(let k=1; k<=90 && list.length < MEM_IDS.length; k++){
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k, 10, 0, 0);
+    const m = memoriesOn(d).find(x=>x.df===0); if(!m) continue;
+    const c = BY_CODE[m.code], place = [c.name, m.tr.cities].filter(Boolean).join(", ");
+    list.push({id:MEM_IDS[list.length], at:d.getTime(), title:t("memNotT"), body:fill(t("memNotB"), {a:(x=>x.charAt(0).toUpperCase()+x.slice(1))(memAgo(m.years)), p:c.flag + " " + place}), open:"journal"});
+  }
+  try{ await N.set(list, MEM_IDS); }catch(e){}
+}
+async function memSet(on){
+  const N = window.__nativeNotify; if(!N) return;
+  if(on){ let ok = false; try{ ok = await N.perm(); }catch(e){} if(!ok){ toast(t("remDenied"), true); on = false; } }
+  try{ localStorage.setItem("atlas-memrem", on ? "on" : "off"); }catch(e){}
+  memUI(); await scheduleMem(); if(on) toast(t("memSetT"));
 }
 function photosHTML(n, code, i, key){
   const ph = n.ph || [];
@@ -1919,7 +2004,8 @@ function normNotes(raw){            // prihvata i stari oblik {year, cities, not
       if(x.year) o.year = String(x.year).replace(/\D/g,"").slice(0,4);
       if(x.cities) o.cities = String(x.cities).slice(0,300);
       if(x.note) o.note = String(x.note).slice(0,5000);
-      if(Array.isArray(x.ph)){ const ph = [...new Set(x.ph.filter(id=>typeof id==="string" && PH_ID.test(id)))]; if(ph.length) o.ph = ph; }
+      if(Array.isArray(x.ph)){ const ph = [...new Set(x.ph.filter(id=>typeof id==="string" && PH_ID.test(id)))]; if(ph.length) o.ph = ph;
+        if(ph.length && x.pd && typeof x.pd==="object"){ const pd = {}; for(const id of ph) if(/^\d{4}-\d\d-\d\d$/.test(x.pd[id]||"")) pd[id] = x.pd[id]; if(Object.keys(pd).length) o.pd = pd; } }
       if(tripFilled(o)){ if(+x.t > 0) o.t = Math.round(+x.t); trips.push(o); }
     }
     if(trips.length) out[k] = {trips};
@@ -1965,7 +2051,7 @@ function renderJournal(){
     if(tr.year && (!first[c.code] || tr.year < first[c.code])) first[c.code] = tr.year;
   }
   const missing = been.filter(c=>!tripsOf(c.code).some(tripFilled)).length;
-  let html = `<h2 class="sech">${t("jTitle")}</h2>`;
+  let html = `<h2 class="sech">${t("jTitle")}</h2>${memCardHTML()}`;
   if(!been.length){ box.innerHTML = html + `<ul class="tl stamps jdemo" aria-hidden="true"><li style="--st:var(--st0);--rot:-3deg"><span class="tli stamp"><span class="sflag">🇮🇹</span><b class="scode">IT</b><span class="sname">${lang==="en"?"Italy":"Italija"}</span><small class="scity">${lang==="en"?"Rome, Florence":"Rim, Firenca"}</small><span class="syear">2024</span></span></li><li style="--st:var(--st1);--rot:2deg"><span class="tli stamp"><span class="sflag">🇬🇷</span><b class="scode">GR</b><span class="sname">${lang==="en"?"Greece":"Grčka"}</span><small class="scity">${lang==="en"?"Athens, Naxos":"Atina, Naksos"}</small><span class="syear">2023</span></span></li><li style="--st:var(--st2);--rot:-1deg"><span class="tli stamp"><span class="sflag">🇯🇵</span><b class="scode">JP</b><span class="sname">${lang==="en"?"Japan":"Japan"}</span><small class="scity">${lang==="en"?"Tokyo, Kyoto":"Tokio, Kjoto"}</small><span class="syear">2025</span></span></li></ul>
     <p class="emptyp"><b>${t("jEmptyT")}</b><br>${t("jEmpty2")}</p><p style="text-align:center;margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="savebtn primary" data-gotolist>${t("jGoList")}</button><button type="button" class="savebtn" data-demo>${t("demoChip")}</button></p>`; return; }
   const sorted = been.slice().sort((x,y)=>x.name.localeCompare(y.name, lang==="en" ? "en" : "sr"));
@@ -4017,7 +4103,7 @@ let syncState = [false, "loading"];
 function setSync(ok, key){ syncState = [ok, key]; $("sync").innerHTML=`<span class="dot ${ok?"ok":""}"></span>${t(key)}`; }
 
 function changed(){
-  lsSet(); autoBackup(); maybeReview(); clearTimeout(remT); remT = setTimeout(()=>{ scheduleRemind(); scheduleWish(); yrUpdateEntry(); widgetSync(); }, 2000);
+  lsSet(); autoBackup(); maybeReview(); clearTimeout(remT); remT = setTimeout(()=>{ scheduleRemind(); scheduleWish(); scheduleMem(); yrUpdateEntry(); widgetSync(); }, 2000);
   if(!docRef) return;
   dirty=true; clearTimeout(timer); timer=setTimeout(flush, 900);
 }
@@ -4200,6 +4286,8 @@ document.addEventListener("change", e=>{
 });
 document.addEventListener("click", e=>{
   const o = e.target.closest("[data-phopen]"); if(o){ e.preventDefault(); phOpen(o.dataset.phopen, +o.dataset.k); return; }
+  const mo = e.target.closest("[data-memopen]"); if(mo){ openJ = mo.dataset.memopen; renderJournal(); const s = document.querySelector(`[data-jopen="${openJ}"]`); if(s) s.scrollIntoView({block:"center", behavior:"smooth"}); return; }
+  if(e.target.closest("[data-memhide]")){ try{ localStorage.setItem("atlas-mem-hide", new Date().toISOString().slice(0,10)); }catch(err){} renderJournal(); return; }
   const a = e.target.closest("[data-pha]"); if(a){ if(a.dataset.pha==="close") phClose(); else phAct(a.dataset.pha); }
 });
 document.addEventListener("keydown", e=>{ if($("phv").hidden) return; if(e.key==="Escape") phClose(); else if(e.key==="ArrowLeft") phAct("prev"); else if(e.key==="ArrowRight") phAct("next"); });
@@ -4232,6 +4320,8 @@ async function wishSet(on){
   wishUI(); await scheduleWish(); if(on) toast(t("wishSet"));
 }
 $("wishSeg").addEventListener("click", e=>{ const b = e.target.closest("[data-wish]"); if(b) wishSet(b.dataset.wish==="on"); });
+$("memSeg").addEventListener("click", e=>{ const b = e.target.closest("[data-mem]"); if(b) memSet(b.dataset.mem==="on"); });
+window.addEventListener("nativeready", ()=>{ memUI(); scheduleMem(); });
 window.addEventListener("nativeready", ()=>{ wishUI(); scheduleWish(); });
 /* ---------- sledeće putovanje (odbrojavanje) i godišnji cilj ---------- */
 const XKEY = "atlas-putovanja-v1-extra", NX_IDS = [7301, 7302];
