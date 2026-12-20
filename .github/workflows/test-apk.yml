@@ -34,6 +34,40 @@ jobs:
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern atlas-putovanja.apk --dir .
           ls -la atlas-putovanja.apk
 
+      - name: Skripta za probu
+        run: |
+          cat > test.sh <<'SH'
+          adb install -r atlas-putovanja.apk
+          adb logcat -c
+          adb shell monkey -p rs.atlasputovanja.app -c android.intent.category.LAUNCHER 1
+          sleep 40
+          echo "== widget =="; adb shell dumpsys appwidget | grep -i -A2 "atlasputovanja" | head -20 || true
+          # preskoči uvod, pa ponovo pokreni aplikaciju: uvod ne sme da se vrati (Preferences čuva stanje)
+          adb shell wm size
+          adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1 || true
+          B=$(grep -oE '(text|content-desc)="Preskoči"[^>]*bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' ui.xml | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1)
+          echo "Preskoči: $B"
+          if [ -n "$B" ]; then N=$(echo "$B" | grep -oE "[0-9]+" | tr '\n' ' '); set -- $N; adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); else adb shell input keyevent KEYCODE_BACK; fi
+          sleep 6
+          adb shell screencap -p /sdcard/shot1.png; adb pull /sdcard/shot1.png shot1.png
+          adb shell am force-stop rs.atlasputovanja.app
+          sleep 2
+          adb shell monkey -p rs.atlasputovanja.app -c android.intent.category.LAUNCHER 1
+          sleep 20
+          adb shell screencap -p /sdcard/shot.png
+          adb pull /sdcard/shot.png shot.png
+          adb logcat -d > logcat.txt
+          echo "== proces =="; adb shell pidof rs.atlasputovanja.app || echo "PROCES NE RADI"
+          echo "== padovi =="; grep -E "FATAL EXCEPTION|AndroidRuntime|ClassNotFoundException|NoSuchMethodError|NoSuchFieldError|NoClassDefFoundError|AbstractMethodError" logcat.txt | head -60 || true
+          echo "== Capacitor =="; grep -E "Capacitor" logcat.txt | grep -viE "To Native|Sending plugin|callback" | head -80 || true
+          echo "== pozivi dodataka =="; grep -E "To Native ->" logcat.txt | sed -E 's/.*To Native -> //' | sort | uniq -c | head -60 || true
+          echo "== greške dodataka =="; grep -iE "not implemented|is not implemented|plugin.*error|Unable to|Error:" logcat.txt | grep -i capacitor | head -40 || true
+          echo "== konzola =="; grep -E "Capacitor/Console" logcat.txt | head -60 || true
+          echo "-----BEGIN SHOT-----"; base64 -w0 shot1.png; echo; echo "-----END SHOT-----"
+          echo "-----BEGIN SHOT-----"; base64 -w0 shot.png; echo; echo "-----END SHOT-----"
+          SH
+          chmod +x test.sh
+
       - name: Emulator i proba
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -42,29 +76,4 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: |
-            adb install -r atlas-putovanja.apk
-            adb logcat -c
-            adb shell monkey -p rs.atlasputovanja.app -c android.intent.category.LAUNCHER 1
-            sleep 40
-            echo "== widget =="; adb shell dumpsys appwidget | grep -i -A2 "atlasputovanja" | head -20 || true
-            # preskoči uvod, pa ponovo pokreni aplikaciju: uvod ne sme da se vrati (Preferences čuva stanje)
-            W=$(adb shell wm size | grep -oE "[0-9]+x[0-9]+" | tail -1); SW=${W%x*}; SH=${W#*x}
-            adb shell input tap $((SW*86/100)) $((SH*27/100))
-            sleep 6
-            adb shell screencap -p /sdcard/shot1.png; adb pull /sdcard/shot1.png shot1.png
-            adb shell am force-stop rs.atlasputovanja.app
-            sleep 2
-            adb shell monkey -p rs.atlasputovanja.app -c android.intent.category.LAUNCHER 1
-            sleep 20
-            adb shell screencap -p /sdcard/shot.png
-            adb pull /sdcard/shot.png shot.png
-            adb logcat -d > logcat.txt
-            echo "== proces =="; adb shell pidof rs.atlasputovanja.app || echo "PROCES NE RADI"
-            echo "== padovi =="; grep -E "FATAL EXCEPTION|AndroidRuntime|ClassNotFoundException|NoSuchMethodError|NoSuchFieldError|NoClassDefFoundError|AbstractMethodError" logcat.txt | head -60 || true
-            echo "== Capacitor =="; grep -E "Capacitor" logcat.txt | grep -viE "To Native|Sending plugin|callback" | head -80 || true
-            echo "== pozivi dodataka =="; grep -E "To Native ->" logcat.txt | sed -E 's/.*To Native -> //' | sort | uniq -c | head -60 || true
-            echo "== greške dodataka =="; grep -iE "not implemented|is not implemented|plugin.*error|Unable to|Error:" logcat.txt | grep -i capacitor | head -40 || true
-            echo "== konzola =="; grep -E "Capacitor/Console" logcat.txt | head -60 || true
-            echo "-----BEGIN SHOT-----"; base64 -w0 shot1.png; echo; echo "-----END SHOT-----"
-            echo "-----BEGIN SHOT-----"; base64 -w0 shot.png; echo; echo "-----END SHOT-----"
+          script: bash test.sh
