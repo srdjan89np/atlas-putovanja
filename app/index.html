@@ -3159,6 +3159,24 @@ function paintGlobe(ctx, proj, path, W, H, hs, sel, k){     // k: uvećanje tač
     ctx.beginPath(); ctx.arc(px, py, 5*k, 0, 2*Math.PI); ctx.fillStyle = "rgba(245,184,46,.3)"; ctx.fill();
     ctx.beginPath(); ctx.arc(px, py, 2.8*k, 0, 2*Math.PI); ctx.fillStyle = "#F5B82E"; ctx.fill(); ctx.strokeStyle = "#0b1530"; ctx.lineWidth = 1; ctx.stroke();
   }
+  // nazivi gradova na globusu: samo vidljivi, bez preklapanja (desno, pa levo od tačke)
+  if(cityList.length){
+    const fs = 10.5*k, boxes = [], pts = [];
+    for(const c of cityList){ const ll = [c.lon, c.lat]; if(vis(ll)){ const [px, py] = proj(ll); pts.push({c, px, py}); } }
+    ctx.save(); ctx.font = `700 ${fs}px Manrope, system-ui, sans-serif`; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    ctx.lineWidth = 3*k; ctx.strokeStyle = "rgba(11,21,48,.95)"; ctx.fillStyle = "#fff";
+    const dots = pts.map(p=>({x0:p.px-4*k, y0:p.py-4*k, x1:p.px+4*k, y1:p.py+4*k}));
+    pts.forEach((p, i)=>{
+      const tx = lang==="en" ? p.c.en : p.c.sr, tw = ctx.measureText(tx).width;
+      for(const x0 of [p.px + 7*k, p.px - 7*k - tw]){
+        const r = {x0:x0 - 2*k, y0:p.py - fs*0.6, x1:x0 + tw + 2*k, y1:p.py + fs*0.6};
+        const hit = o => r.x0 < o.x1 && r.x1 > o.x0 && r.y0 < o.y1 && r.y1 > o.y0;
+        if(boxes.some(hit) || dots.some((d, j)=>j!==i && hit(d))) continue;
+        ctx.strokeText(tx, x0, p.py); ctx.fillText(tx, x0, p.py); boxes.push(r); break;
+      }
+    });
+    ctx.restore();
+  }
   if(sel){
     const f = G.byCode[sel];
     ctx.lineWidth = 2; ctx.strokeStyle = sat ? "#ffffff" : col.ink;
@@ -3336,16 +3354,26 @@ function setVB(v){
   $("map").setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
   const px = w / ($("map").clientWidth || 360);
   document.querySelectorAll("#map circle").forEach(c=>c.setAttribute("r", ((c.classList.contains("city") ? 3.4 : c.classList.contains("city-halo") ? 6.5 : 3.6)*px).toFixed(3)));
-  // nazivi gradova samo kad je mapa dovoljno uvećana, da se ne preklapaju
-  $("map").classList.toggle("zoomed-out", w > VB0.w/2.6);
+  // nazivi gradova: računa se iz koordinata (radi i dok je mapa sakrivena), a naziv koji bi prekrio već prikazan se sakrije
+  $("map").classList.remove("zoomed-out");
+  const fs = 9.5*px, pad = 2*px, lbls = [...document.querySelectorAll("#map text.city-lbl")];
+  const dots = lbls.map(t=>({x0:+t.dataset.x - 4*px, y0:+t.dataset.y - 4*px, x1:+t.dataset.x + 4*px, y1:+t.dataset.y + 4*px}));
   const boxes = [];
-  document.querySelectorAll("#map text.city-lbl").forEach(t=>{
-    t.setAttribute("font-size", (9.5*px).toFixed(3)); t.setAttribute("x", (+t.dataset.x + 6*px).toFixed(3)); t.setAttribute("y", (+t.dataset.y + 3.4*px).toFixed(3));
-    if(w > VB0.w/2.6) return;
-    // naziv koji bi prekrio već prikazan naziv se sakrije
-    t.style.display = ""; let bb; try{ bb = t.getBBox(); }catch(e){ return; }
-    const pad = 1.5*px, r = {x0:bb.x-pad, y0:bb.y-pad, x1:bb.x+bb.width+pad, y1:bb.y+bb.height+pad};
-    if(boxes.some(o => r.x0 < o.x1 && r.x1 > o.x0 && r.y0 < o.y1 && r.y1 > o.y0)) t.style.display = "none"; else boxes.push(r);
+  lbls.forEach((t, i)=>{
+    const cx = +t.dataset.x, cy = +t.dataset.y, tw = (t.textContent || "").length * fs * 0.62;
+    t.setAttribute("font-size", fs.toFixed(3));
+    // desno od tačke, pa levo, iznad i ispod; prvo mesto koje ništa ne prekriva
+    const spots = [[cx + 6*px, cy + 3.4*px], [cx - 6*px - tw, cy + 3.4*px], [cx - tw/2, cy - 6*px], [cx - tw/2, cy + 6*px + fs*0.8]];
+    let ok = null;
+    for(const [x0, y0] of spots){
+      const r = {x0:x0 - pad, y0:y0 - fs*0.85 - pad, x1:x0 + tw + pad, y1:y0 + fs*0.25 + pad};
+      const hit = o => r.x0 < o.x1 && r.x1 > o.x0 && r.y0 < o.y1 && r.y1 > o.y0;
+      if(r.x0 < x || r.x1 > x + w || r.y0 < y || r.y1 > y + h) continue;
+      if(boxes.some(hit) || dots.some((d, j)=>j!==i && hit(d))) continue;
+      ok = [x0, y0, r]; break;
+    }
+    if(!ok){ t.style.display = "none"; return; }
+    t.style.display = ""; t.setAttribute("x", ok[0].toFixed(3)); t.setAttribute("y", ok[1].toFixed(3)); boxes.push(ok[2]);
   });
 }
 function zoom(f){ if(vb) setVB({x:vb.x, y:vb.y, w:vb.w/f, h:vb.h/f}); }
