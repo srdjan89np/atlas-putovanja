@@ -172,7 +172,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-
 .savemsg{order:2;flex:1 0 100%;font-size:12.5px;color:var(--muted);text-align:right}
 .savemsg:empty{display:none}
 
-.ach{display:grid;gap:10px;padding:0 0 8px}
+.ach{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0 0 8px}
 .ach h2{font-family:var(--f-display);font-weight:700;font-size:18px;margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .ach h2 em{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:500}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -264,7 +264,7 @@ label.savebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .gl-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.gl-num{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px}.gl-num b{font-size:34px;font-family:var(--f-display);line-height:1}.gl-num small{font-size:14px;color:var(--muted);font-weight:600}
 .gl-bar{height:12px;border-radius:99px;background:rgb(128 140 170 / .22);overflow:hidden}.gl-bar i{display:block;height:100%;border-radius:99px;background:var(--pop,#22b8cf);transition:width .6s}
 .gl-note{margin:10px 0 0!important;font-size:13px!important}.goalc.done{border-color:#f5b83d}.goalc.done .gl-bar i{background:linear-gradient(90deg,var(--pop,#22b8cf),#f5b83d)}
-.gl-step{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px 0}.gl-step b{display:flex;flex-direction:column;align-items:center;font-size:36px;font-family:var(--f-display);min-width:130px}.gl-step b small{font-size:13px;font-family:var(--f-body,inherit);color:var(--muted);font-weight:600}
+.gl-step{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0}.gl-step b{display:flex;flex-direction:column;align-items:center;font-size:36px;font-family:var(--f-display);min-width:0;flex:0 1 130px;text-align:center}.gl-step .gl-b{flex:none}.gl-step b small{font-size:13px;font-family:var(--f-body,inherit);color:var(--muted);font-weight:600}
 .gl-b{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--pop,#22b8cf);background:transparent;color:inherit;font-size:24px;font-weight:700;cursor:pointer}
 /* Delovi van ekrana se ne iscrtavaju dok se do njih ne skroluje (brže otvaranje Dnevnika, Ja i liste država). */
 .yblock, #page-ach section.ach{content-visibility:auto;contain-intrinsic-size:auto 480px}
@@ -740,6 +740,9 @@ ul.list,.st,.yrs,.backup,.qmode,.daily,.emptyp{border:1px solid var(--line)}
 #viewsw{position:static}
 .zoom{position:static;flex-direction:row;gap:6px}
 .zoom button{width:44px;height:44px}
+.mapbar{flex-wrap:wrap;min-width:0}
+@media (max-width:340px){ .zoom{gap:4px} .zoom button{width:40px;height:40px} .mapbar .seg button{padding:10px 10px} }
+body.bigtext .zoom{gap:4px} body.bigtext .zoom button{width:40px;height:40px} body.bigtext .mapbar .seg button{padding:10px 10px}
 
 /* ===== Moderne liste kartica ===== */
 ul.list{display:grid;gap:8px;background:none!important;border:0!important;border-radius:0;overflow:visible;padding:0}
@@ -917,6 +920,7 @@ html.has-native p.nat-only{display:flex!important}
 .supcard-b{display:flex;gap:10px}.supc-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 12px;border-radius:14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:1.5px solid var(--pop,#22b8cf);white-space:nowrap}
 .supc-btn svg{width:18px;height:18px;flex:none}.supc-btn.supc-rate{flex:0 0 auto;padding:10px 18px;background:var(--pop,#22b8cf);color:var(--pop-ink,#06222a)}.supc-btn.supc-ad{background:transparent;color:var(--ink,inherit)}.supc-btn.supc-ad svg{color:#ff5a7a}
 .supc-btn[hidden]{display:none}
+.supcard-b{flex-wrap:wrap}.supc-btn{min-width:0;text-align:center;white-space:normal}.supc-btn.supc-ad{flex:1 1 150px}.supc-btn.supc-rate{flex:1 0 auto}
 .yrbtn b{display:block;font-size:18px}
 .yrbtn small{display:block;color:rgb(255 255 255 / .75);font-size:13px;margin-top:2px}
 .yrbtn svg{width:18px;height:18px;margin-left:auto;flex:none}
@@ -989,8 +993,10 @@ body.noscroll{overflow:hidden}
 
 /* Ja: kartice */
 .metabs{display:flex;gap:4px;padding:4px;margin:4px 0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);position:sticky;top:8px;z-index:6}
-.metabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.metabs button{flex:1 1 auto;min-width:0;padding:4px 8px;line-height:1.15;min-height:44px;white-space:nowrap;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .metabs button[aria-selected="true"]{background:var(--pop);color:var(--pop-ink)}
+@media (max-width:340px){ .metabs button{font-size:12.5px} }
+body.bigtext .metabs button{font-size:12.5px}
 body:not([data-mesel="stats"]) #page-ach [data-mt="stats"],
 body:not([data-mesel="ach"]) #page-ach [data-mt="ach"],
 body:not([data-mesel="set"]) #page-ach [data-mt="set"]{display:none!important}
@@ -2060,7 +2066,7 @@ function renderJournal(){
   let html = `<h2 class="sech">${t("jTitle")}</h2>${memCardHTML()}`;
   if(!been.length){ box.innerHTML = html + `<ul class="tl stamps jdemo" aria-hidden="true"><li style="--st:var(--st0);--rot:-3deg"><span class="tli stamp"><span class="sflag">🇮🇹</span><b class="scode">IT</b><span class="sname">${lang==="en"?"Italy":"Italija"}</span><small class="scity">${lang==="en"?"Rome, Florence":"Rim, Firenca"}</small><span class="syear">2024</span></span></li><li style="--st:var(--st1);--rot:2deg"><span class="tli stamp"><span class="sflag">🇬🇷</span><b class="scode">GR</b><span class="sname">${lang==="en"?"Greece":"Grčka"}</span><small class="scity">${lang==="en"?"Athens, Naxos":"Atina, Naksos"}</small><span class="syear">2023</span></span></li><li style="--st:var(--st2);--rot:-1deg"><span class="tli stamp"><span class="sflag">🇯🇵</span><b class="scode">JP</b><span class="sname">${lang==="en"?"Japan":"Japan"}</span><small class="scity">${lang==="en"?"Tokyo, Kyoto":"Tokio, Kjoto"}</small><span class="syear">2025</span></span></li></ul>
     <p class="emptyp"><b>${t("jEmptyT")}</b><br>${t("jEmpty2")}</p><p style="text-align:center;margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="savebtn primary" data-gotolist>${t("jGoList")}</button><button type="button" class="savebtn" data-demo>${t("demoChip")}</button></p>`; return; }
-  const sorted = been.slice().sort((x,y)=>x.name.localeCompare(y.name, lang==="en" ? "en" : "sr"));
+  const sorted = been.slice().sort((x,y)=>x.name.localeCompare(y.name, lang==="en" ? "en" : "sr-Latn"));
   html += `<div class="jadd"><select id="jPick" aria-label="${t("jPickPh")}"><option value="">${t("jPickPh")}</option>${sorted.map(c=>`<option value="${c.code}" ${jStart===c.code ? "selected" : ""}>${c.flag} ${c.name}</option>`).join("")}</select><button type="button" class="savebtn primary" data-jstart>+ ${t("jAddTitle")}</button></div>`;
   if(jStart && isBeen(jStart)) html += `<div class="jnew">${journalHTML(jStart, "n")}</div>`;
   if(!entries.length){ box.innerHTML = html + (jStart ? "" : `<p class="emptyp">${t("jEmpty")}</p>`); return; }
@@ -2392,6 +2398,7 @@ function setPage(name){
   if(page==="quiz") renderQuiz(); else quizStop();
   if(tab) setTab(tab);
   if(tab==="list") requestAnimationFrame(()=>{ if(view==="globe"){ if(G){ resizeGlobe(); gKick(); } } else if(vb) setVB(vb); });
+  if(page==="ach") requestAnimationFrame(fitTabs);
   window.scrollTo(0, 0);
 }
 
@@ -2508,7 +2515,7 @@ function readCode(text){
 }
 function cmpRefreshMine(){ const el = $("cmpMine"); if(el) el.value = myCode(); }
 function flagsHTML(codes, max = 40){
-  const list = codes.map(c=>BY_CODE[c]).filter(Boolean).sort((x,y)=>x.name.localeCompare(y.name, lang==="en" ? "en" : "sr"));
+  const list = codes.map(c=>BY_CODE[c]).filter(Boolean).sort((x,y)=>x.name.localeCompare(y.name, lang==="en" ? "en" : "sr-Latn"));
   return `<div class="flagset">${list.slice(0,max).map(c=>`<span title="${esc(c.name)}" aria-label="${esc(c.name)}" role="img">${c.flag}</span>`).join("")}${list.length>max ? `<em>+${list.length-max}</em>` : ""}</div>`;
 }
 // Link za poređenje: otvara stranicu koja pokreće aplikaciju (ili Google Play ako je nema)
@@ -2631,7 +2638,7 @@ function renderStatsPage(){
   const shown = ys.slice().reverse(), mx = Math.max(1, ...shown.map(y=>perY[y]));
   box.innerHTML = goalCardHTML() + `<h2><span>${t("stTitle")}</span></h2><div class="stgrid">${tiles.map(([n,l])=>`<div class="st"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
     <div class="yrs"><h3>${t("stByYear")}</h3>${shown.length ? shown.map(y=>`<div class="yr2"><b>${esc(y)}</b><span class="yb"><i style="width:${perY[y]/mx*100}%"></i></span><em>${perY[y]}</em></div>`).join("") : `<small class="secp" style="margin:0">${t("stNoTrips")}</small>`}</div>
-    <div class="yrs"><h3>${t("stCityList")}${vc.length ? ` (${vc.length})` : ""}</h3>${vc.length ? `<div class="cities">${vc.slice().sort((x,y)=>(y.cap-x.cap) || x.name.localeCompare(y.name, lang==="en" ? "en" : "sr")).map(x=>`<span class="${x.cap ? "cap" : ""}" title="${esc(BY_CODE[x.code].name)}">${BY_CODE[x.code].flag} ${esc(x.name)}</span>`).join("")}</div>` : `<small class="secp" style="margin:0">${t("stCityNone")}</small>`}</div>`;
+    <div class="yrs"><h3>${t("stCityList")}${vc.length ? ` (${vc.length})` : ""}</h3>${vc.length ? `<div class="cities">${vc.slice().sort((x,y)=>(y.cap-x.cap) || x.name.localeCompare(y.name, lang==="en" ? "en" : "sr-Latn")).map(x=>`<span class="${x.cap ? "cap" : ""}" title="${esc(BY_CODE[x.code].name)}">${BY_CODE[x.code].flag} ${esc(x.name)}</span>`).join("")}</div>` : `<small class="secp" style="margin:0">${t("stCityNone")}</small>`}</div>`;
 }
 function renderAch(){
   renderStatsPage(); mapA11y(); if(typeof yrUpdateEntry==="function") yrUpdateEntry(); if(document.getElementById("cmpRes") && typeof $ === "function") renderCompare();
@@ -3730,6 +3737,15 @@ document.addEventListener("input", e=>{
   });
 });
 // Android „Veličina fonta“ uvećava slova u aplikaciji; tada neke kartice prelaze u jednu kolonu
+// kartice „Statistika / Dostignuća / Podešavanja“: slova se smanje dok naziv ne stane u dugme
+function fitTabs(){
+  document.querySelectorAll(".metabs button").forEach(b=>{
+    b.style.fontSize = ""; if(!b.clientWidth) return;
+    let f = parseFloat(getComputedStyle(b).fontSize);
+    while(b.scrollWidth > b.clientWidth + 1 && f > 10){ f -= 0.5; b.style.fontSize = f + "px"; }
+  });
+}
+addEventListener("resize", ()=>fitTabs());
 function bigTextCheck(){ try{
   const txt = "Mediterranean globetrotter", f = "16px Manrope, system-ui, sans-serif", pr = document.createElement("span");
   pr.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:" + f; pr.textContent = txt; document.body.appendChild(pr);
@@ -3739,7 +3755,7 @@ function bigTextCheck(){ try{
 }catch(e){} }
 addEventListener("resize", bigTextCheck);
 function applyLang(){
-  bigTextCheck(); applyTheme(); skyTick(); try{ accRender(); }catch(e){} try{ cityChip(); }catch(e){} try{ widgetSync(); }catch(e){}
+  bigTextCheck(); requestAnimationFrame(fitTabs); applyTheme(); skyTick(); try{ accRender(); }catch(e){} try{ cityChip(); }catch(e){} try{ widgetSync(); }catch(e){}
   // kratak datum (npr. „Sre, 25. nov“ / „Wed, 25 Nov“) da stane u zaglavlje i na uskim ekranima
   try{ const now = new Date(), loc = lang==="en" ? "en-GB" : "sr-Latn";
     const wd = new Intl.DateTimeFormat(loc, {weekday:"short"}).format(now).replace(/\.$/, ""), dm = new Intl.DateTimeFormat(loc, {day:"numeric", month:"short"}).format(now);
@@ -3956,7 +3972,7 @@ async function exportInsta(){
     });
     // zastave (dva reda), lista želja
     g.textAlign = "left"; g.font = F(400, 42);
-    const flags = been.slice().sort((a,b)=>a.name.localeCompare(b.name, lang==="en" ? "en" : "sr")).map(c=>c.flag);
+    const flags = been.slice().sort((a,b)=>a.name.localeCompare(b.name, lang==="en" ? "en" : "sr-Latn")).map(c=>c.flag);
     const per = 15, fw = (CW - PAD*2) / per;
     flags.slice(0, per*2).forEach((f, i)=>{ g.fillText(i===per*2-1 && flags.length > per*2 ? "…" : f, PAD + (i%per)*fw, 1094 + Math.floor(i/per)*54); });
     if(want){ g.fillStyle = WANT; g.font = F(700, 30); g.fillText("♥ " + fill(t("igWish"), {n:want}), PAD, 1206); }
@@ -4073,7 +4089,7 @@ async function exportYear(year, btn){
       rows.push({c:BY_CODE[code], n:trs.length, cs});
     }
     if(!rows.length) return;
-    rows.sort((a,b)=>b.n-a.n || a.c.name.localeCompare(b.c.name, lang==="en" ? "en" : "sr"));
+    rows.sort((a,b)=>b.n-a.n || a.c.name.localeCompare(b.c.name, lang==="en" ? "en" : "sr-Latn"));
     const set = new Set(rows.map(r=>r.c.code)), fresh = rows.filter(r=>first[r.c.code]===year).length, nTrips = rows.reduce((s,r)=>s+r.n,0);
     const cs = getComputedStyle(document.documentElement), tk = n => cs.getPropertyValue(n).trim();
     const col = {bg:tk("--bg"), surface:tk("--surface"), line:tk("--line"), ink:tk("--ink"), muted:tk("--muted"), been:tk("--been"), accent:tk("--accent")};
@@ -4396,7 +4412,7 @@ function nxDateTxt(date){ const [y,m,d] = date.split("-").map(Number); return ne
 function nextCardHTML(){
   const x = extraGet(), n = x.next;
   if(nxEdit){
-    const wish = COUNTRIES.filter(c=>isWant(c.code) && !isBeen(c.code)).sort((a,b)=>(prio[b.code]||0)-(prio[a.code]||0)), rest = COUNTRIES.filter(c=>!wish.includes(c)).sort((a,b)=>a.name.localeCompare(b.name, lang));
+    const wish = COUNTRIES.filter(c=>isWant(c.code) && !isBeen(c.code)).sort((a,b)=>(prio[b.code]||0)-(prio[a.code]||0)), rest = COUNTRIES.filter(c=>!wish.includes(c)).sort((a,b)=>a.name.localeCompare(b.name, lang==="en" ? "en" : "sr-Latn"));
     const opt = c => `<option value="${c.code}" ${n && n.code===c.code ? "selected" : ""}>${c.flag} ${esc(c.name)}</option>`;
     const tm = new Date(); tm.setDate(tm.getDate()+1);
     return `<section class="nextc edit"><h3>${t("nxT")}</h3>
@@ -4589,7 +4605,7 @@ function renderQp(){
   const L = lang==="en" ? "en" : "sr", q = fold($("qpQ").value.trim());
   $("qpConts").innerHTML = Object.entries(CONT[L]).map(([k,n])=>`<button type="button" data-qpc="${k}" aria-pressed="${!q && k===qpCont}">${esc(n)}</button>`).join("");
   const list = COUNTRIES.filter(c => q ? (fold(c.name).includes(q) || c.code.toLowerCase()===q) : c.cont===qpCont)
-    .sort((a,b)=>a.name.localeCompare(b.name, L==="en" ? "en" : "sr"));
+    .sort((a,b)=>a.name.localeCompare(b.name, L==="en" ? "en" : "sr-Latn"));
   $("qpGrid").innerHTML = list.length ? list.map(c=>`<button type="button" class="qpc" data-qp="${c.code}" aria-pressed="${isBeen(c.code)}"><span class="fl" aria-hidden="true">${c.flag}</span><span class="nm">${esc(c.name)}</span></button>`).join("") : `<p class="qp-none">${t("qpNone")}</p>`;
   const n = COUNTRIES.filter(c=>isBeen(c.code)).length;
   $("qpCount").textContent = fill(t("qpCount"), {n});
