@@ -1,0 +1,65 @@
+# Proba gotovog APK-a na Android emulatoru (ručno: Actions → "Test APK" → Run workflow).
+# Instalira APK iz izdanja (Releases), pokrene aplikaciju i widget, pa u logu prijavi padove,
+# greške dodataka i sliku ekrana (base64 između -----BEGIN SHOT----- i -----END SHOT-----).
+# Nema pristup tajnama i ima samo pravo čitanja.
+
+name: Test APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Izdanje (npr. v1.0.51)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: KVM za emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Preuzmi APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern atlas-putovanja.apk --dir .
+          ls -la atlas-putovanja.apk
+
+      - name: Emulator i proba
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r atlas-putovanja.apk
+            adb logcat -c
+            adb shell monkey -p rs.atlasputovanja.app -c android.intent.category.LAUNCHER 1
+            sleep 40
+            adb shell am broadcast -a android.appwidget.action.APPWIDGET_UPDATE -n rs.atlasputovanja.app/.AtlasWidget --eia appWidgetIds 1 || true
+            sleep 5
+            adb shell input keyevent KEYCODE_HOME
+            sleep 3
+            adb shell monkey -p rs.atlasputovanja.app -c android.intent.category.LAUNCHER 1
+            sleep 15
+            adb shell screencap -p /sdcard/shot.png
+            adb pull /sdcard/shot.png shot.png
+            adb logcat -d > logcat.txt
+            echo "== proces =="; adb shell pidof rs.atlasputovanja.app || echo "PROCES NE RADI"
+            echo "== padovi =="; grep -E "FATAL EXCEPTION|AndroidRuntime|ClassNotFoundException|NoSuchMethodError|NoSuchFieldError|NoClassDefFoundError|AbstractMethodError" logcat.txt | head -60 || true
+            echo "== Capacitor =="; grep -E "Capacitor" logcat.txt | grep -viE "To Native|Sending plugin|callback" | head -80 || true
+            echo "== pozivi dodataka =="; grep -E "To Native ->" logcat.txt | sed -E 's/.*To Native -> //' | sort | uniq -c | head -60 || true
+            echo "== greške dodataka =="; grep -iE "not implemented|is not implemented|plugin.*error|Unable to|Error:" logcat.txt | grep -i capacitor | head -40 || true
+            echo "== konzola =="; grep -E "Capacitor/Console" logcat.txt | head -60 || true
+            echo "-----BEGIN SHOT-----"; base64 -w0 shot.png; echo; echo "-----END SHOT-----"
