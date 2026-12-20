@@ -130,3 +130,39 @@ if (fs.existsSync(gs)) {
   }
   console.log("Backup: slike isključene iz rezervne kopije u oblaku");
 }
+
+// R8: smanjivanje, optimizacija i maskiranje koda (Google Play traži bar 25% pokrivenosti).
+// Pravila čuvaju Capacitor most i dodatke, koji se pozivaju po imenu iz JavaScript-a.
+{
+  const app = path.join(__dirname, "..", "android", "app");
+  const gradle = path.join(app, "build.gradle");
+  if (fs.existsSync(gradle)) {
+    let g = fs.readFileSync(gradle, "utf8");
+    if (!g.includes("atlas-r8")) {
+      const before = g;
+      g = g.replace(/release\s*\{\s*minifyEnabled\s+false\s*\n\s*proguardFiles getDefaultProguardFile\('proguard-android\.txt'\),\s*'proguard-rules\.pro'/,
+        "release { // atlas-r8\n            minifyEnabled true\n            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'");
+      if (g === before) console.log("R8: build.gradle nema očekivani release blok — maskiranje nije uključeno");
+      else { fs.writeFileSync(gradle, g); console.log("R8: uključeno (minifyEnabled true)"); }
+    }
+  }
+  const rules = path.join(app, "proguard-rules.pro");
+  let pr = fs.existsSync(rules) ? fs.readFileSync(rules, "utf8") : "";
+  if (!pr.includes("atlas-r8")) {
+    pr += `
+# atlas-r8 — Capacitor most i dodaci se pozivaju po imenu iz JavaScript-a
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,SourceFile,LineNumberTable
+-keep class com.getcapacitor.** { *; }
+-keep @com.getcapacitor.annotation.CapacitorPlugin public class * { *; }
+-keep public class * extends com.getcapacitor.Plugin { *; }
+-keepclassmembers class * { @com.getcapacitor.PluginMethod public <methods>; }
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
+-keep class io.capawesome.** { *; }
+-keep class com.getcapacitor.community.** { *; }
+-keep class rs.atlasputovanja.app.** { *; }
+-dontwarn com.getcapacitor.**
+-dontwarn io.capawesome.**
+`;
+    fs.writeFileSync(rules, pr);
+  }
+}

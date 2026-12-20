@@ -105,6 +105,8 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/out"
           cp app/build/outputs/apk/release/app-release-unsigned.apk "$GITHUB_WORKSPACE/out/"
           cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/out/"
+          # mapa maskiranja (za Play: čitljivi izveštaji o padovima)
+          if [ -f app/build/outputs/mapping/release/mapping.txt ]; then cp app/build/outputs/mapping/release/mapping.txt "$GITHUB_WORKSPACE/out/mapping.txt"; fi
 
       - name: Debug APK (nema ključa u Secrets)
         if: steps.key.outputs.has_key != 'true'
@@ -154,6 +156,7 @@ jobs:
             -sigalg SHA256withRSA -digestalg SHA-256 \
             -signedjar out/atlas-putovanja.aab in/app-release.aab "$KEY_ALIAS"
           rm -f "$RUNNER_TEMP/atlas.jks"
+          if [ -f in/mapping.txt ]; then cp in/mapping.txt out/mapping.txt; fi
 
       - uses: actions/upload-artifact@v4
         with:
