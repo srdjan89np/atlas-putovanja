@@ -1258,7 +1258,7 @@ const T = {
   myTrip:"Moja putovanja", year:"Godina", cities:"Gradovi", citiesPh:"npr. Rim, Firenca", note:"Beleška", notePh:"Šta pamtiš sa ovog putovanja?",
   people:"stanovnika", clickMore:"Klikni za više", closest:"Najbliže", whole:"u celosti",
   making:"Pravim sliku…", saved:"Slika je sačuvana. Podeli je iz galerije na Instagramu, Fejsbuku ili WhatsAppu.", wait:"Sačekaj trenutak pa probaj ponovo", cantSave:"Slika trenutno ne može da se sačuva",
-  shareStory:"Priča", shareStoryAria:"Podeli kao priču (9:16) za Instagram ili WhatsApp status", storyFoot:"Atlas putovanja · Google Play", fileStory:"moja-prica-putovanja.png",
+  shareStory:"Priča", shareStoryAria:"Podeli kao priču (9:16) za Instagram ili WhatsApp status", storyFoot:"Atlas putovanja · Google Play", fileStory:"moja-prica-putovanja.png", fileGlobe:"moj-globus-putovanja.png",
   shareInsta:"Moja mapa", shareInstaS:"tamna objava 4:5 za Instagram", igTitle:"Moja mapa", igWish:"još {n} na listi želja", igCta:"Napravi svoju mapu", igApp:"Atlas putovanja", fileInsta:"moja-mapa-instagram.png",
   imgEyebrow:"MOJA MAPA PUTOVANJA", imgBeen:"obiđenih država", imgWorld:"država sveta", imgConts:"kontinenata", imgWish:"na listi želja", byCont:"Po kontinentima", file:"moja-mapa-putovanja.png",
   loading:"Učitavanje…", syncLocal:"Oznake se čuvaju u ovom pregledaču", syncSaved:"Sačuvano na tvom nalogu", syncFail:"Čuvanje nije uspelo, oznake su sačuvane u ovom pregledaču",
@@ -1331,7 +1331,7 @@ const T = {
   myTrip:"My trips", year:"Year", cities:"Cities", citiesPh:"e.g. Rome, Florence", note:"Note", notePh:"What do you remember from this trip?",
   people:"people", clickMore:"Click for more", closest:"Closest", whole:"completed",
   making:"Creating image…", saved:"Image saved. Share it from your gallery to Instagram, Facebook or WhatsApp.", wait:"Wait a moment and try again", cantSave:"The image can't be saved right now",
-  shareStory:"Story", shareStoryAria:"Share as a story (9:16) for Instagram or WhatsApp status", storyFoot:"Travel Atlas · Google Play", fileStory:"my-travel-story.png",
+  shareStory:"Story", shareStoryAria:"Share as a story (9:16) for Instagram or WhatsApp status", storyFoot:"Travel Atlas · Google Play", fileStory:"my-travel-story.png", fileGlobe:"my-travel-globe.png",
   shareInsta:"My map", shareInstaS:"dark 4:5 post for Instagram", igTitle:"My map", igWish:"{n} more on my wish list", igCta:"Make your own map", igApp:"Travel Atlas", fileInsta:"my-map-instagram.png",
   imgEyebrow:"MY TRAVEL MAP", imgBeen:"countries visited", imgWorld:"of all countries", imgConts:"continents", imgWish:"on the wish list", byCont:"By continent", file:"my-travel-map.png",
   loading:"Loading…", syncLocal:"Marks are saved in this browser", syncSaved:"Saved to your account", syncFail:"Couldn't save to your account; marks are kept in this browser",
@@ -4074,7 +4074,7 @@ async function exportMap(kind){
     g.textAlign = "left";
     if(story){ g.textAlign = "center"; g.fillStyle = col.muted; g.font = F(700, 28); g.fillText(t("storyFoot"), CW/2, CH - 90); g.textAlign = "left"; }
     const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
-    await downloads.save({filename:story ? t("fileStory") : t("file"), data:blob});
+    await downloads.save({filename:story ? t("fileStory") : kind==="globe" ? t("fileGlobe") : t("file"), data:blob});
     msg.textContent = window.__nativeShareImage ? t("shareSent") : t("saved");
   }catch(e){
     const c = e && (e.code || (e.name==="AbortError" ? "declined" : ""));
