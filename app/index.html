@@ -920,7 +920,8 @@ html.has-native p.nat-only{display:flex!important}
 .supcard-b{display:flex;gap:10px}.supc-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 12px;border-radius:14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:1.5px solid var(--pop,#22b8cf);white-space:nowrap}
 .supc-btn svg{width:18px;height:18px;flex:none}.supc-btn.supc-rate{flex:0 0 auto;padding:10px 18px;background:var(--pop,#22b8cf);color:var(--pop-ink,#06222a)}.supc-btn.supc-ad{background:transparent;color:var(--ink,inherit)}.supc-btn.supc-ad svg{color:#ff5a7a}
 .supc-btn[hidden]{display:none}
-.supcard-b{flex-wrap:wrap}.supc-btn{min-width:0;text-align:center;white-space:normal}.supc-btn.supc-ad{flex:1 1 150px}.supc-btn.supc-rate{flex:1 0 auto}
+.supcard-b{flex-wrap:wrap}
+#jPick.jpick-need{outline:2px solid var(--accent);outline-offset:2px}.supc-btn{min-width:0;text-align:center;white-space:normal}.supc-btn.supc-ad{flex:1 1 150px}.supc-btn.supc-rate{flex:1 0 auto}
 .yrbtn b{display:block;font-size:18px}
 .yrbtn small{display:block;color:rgb(255 255 255 / .75);font-size:13px;margin-top:2px}
 .yrbtn svg{width:18px;height:18px;margin-left:auto;flex:none}
@@ -1289,7 +1290,7 @@ const T = {
   yShare:"Podeli godinu", yEyebrow:"MOJA GODINA PUTOVANJA", yCountries:"država", yTrips:"putovanja", yCities:"gradova", yNew:"novih država", yFile:"moja-godina", yMore:"i još {n}",
   dTitle:"Dnevni izazov", dText:"Ista pitanja za sve danas: zastave, glavni gradovi i oblici.", dPlay:"Igraj", dDone:"Danas: {s} poena", dStreak:"Niz: {n}", dBest:"Najduži niz: {n}", dTomorrow:"Novi izazov sutra.", dDays1:"dan", dDays:"dana",
   rateT:"Sviđa ti se Atlas putovanja?", rateP:"Oceni aplikaciju na Google Play-u. Tako je lakše pronalaze i drugi putnici.", rateYes:"Oceni", rateLater:"Kasnije", rateLink:"Oceni aplikaciju", pkT:"Spisak za put · {c}", pkEmptyP:"Izaberi vrstu puta i dobićeš gotov spisak. Stavke možeš da štikliraš, brišeš i dodaješ svoje.", pk_city:"Grad", pk_sea:"More", pk_mount:"Planine", pk_winter:"Zima", pkc_docs:"dokumenta", pkc_money:"novac", pkc_tech:"tehnika", pkc_clothes:"odeća", pkc_health:"higijena i zdravlje", pkc_other:"ostalo", pkDel:"Ukloni", pkAddP:"Dodaj stavku…", pkAdd:"Dodaj", pkMore:"Prikaži još {n}", pkLess:"Prikaži manje", pkClear:"Poništi štikliranje", pkAllDone:"Sve je spakovano. Srećan put! ✈️", nxT:"Sledeće putovanje", nxEmptyP:"Upiši gde ideš i kada, pa prati odbrojavanje do polaska.", nxAdd:"Dodaj sledeće putovanje", nxCountry:"Država", nxDate:"Datum polaska", nxSave:"Sačuvaj", nxCancel:"Otkaži", nxEdit:"Izmeni", nxDel:"Ukloni", nxTomorrow:"Sutra!", nxToday:"Danas! Srećan put", nxHow:"Kako je bilo?", nxLog:"Upiši u dnevnik", nxWish:"Lista želja", nxAll:"Sve države", nxChip:"{c} za {n} {d}", nxChipTom:"{c} sutra", nxChipToday:"{c} danas", nxNeed:"Izaberi državu i datum.", nxRemT:"Sutra putuješ!", nxRemB:"{f} {c}: spakuj kofer, srećan put!", nxRemT0:"Danas putuješ", nxRemB0:"{f} {c}: srećan put!", glT:"Godišnji cilj", glAsk:"Koliko novih država želiš da obiđeš u {y}?", glSet:"Postavi cilj", glOf:"Cilj za {y}", glDone:"Cilj ostvaren! 🎉", glDoneToast:"Bravo, godišnji cilj je ostvaren! 🎉", glLeft:"Još {n} do cilja", glNote:"računaju se države čije je prvo putovanje u dnevniku iz {y}.",  updT:"Nova verzija je izašla", updP:"Ažuriraj Atlas putovanja da dobiješ najnovije ispravke i poboljšanja.", updLater:"Kasnije", updYes:"Ažuriraj", supLink:"Podrška autoru: pogledaj reklamu", supCardT:"Podrži Atlas putovanja", supCardP:"Aplikacija je besplatna. Ocena ili jedna kratka reklama mnogo pomažu.", supCardRate:"Oceni", supCardAd:"Pogledaj reklamu", supLoading:"Učitavam reklamu…", supThanks:"Hvala na podršci! Ovo ti je {n}. put.", supThanks1:"Hvala na podršci!", supFail:"Reklama trenutno nije dostupna. Probaj malo kasnije.", supSkip:"Reklama je prekinuta pre kraja, pa se ne računa.", supTimes:" · hvala, {n}×",
-  jAddTitle:"Dodaj putovanje", jPickPh:"Izaberi državu", navMap:"Mapa", gStyleT:"Izgled globusa", gStyleSat:"Satelitski", gStyleFlat:"Klasični", demoT:"Demo prikaz", demoS:"primer podataka, ništa se ne čuva", demoExit:"Izađi", demoBtn:"Prikaži primer sa 30 država", demoHint:"Za upoznavanje aplikacije. Tvoji podaci ostaju netaknuti.", demoChip:"Pogledaj demo", jClose:"Zatvori", tideT:"Kada je najlepše", tideNow:"sada: idealno", tideNot:"sada: van sezone", navMe:"Ja", setTitle:"Podešavanja", setTheme:"Tema", setLang:"Jezik", thAutoS:"Kao telefon", thLightS:"Svetla", thDarkS:"Tamna", planTitle:"Plan puta", jEmpty2:"Prvo označi obiđene države, pa ovde upiši putovanja.", jGoList:"Označi obiđene države",
+  jPickFirst:"Prvo izaberi državu.", jAddTitle:"Dodaj putovanje", jPickPh:"Izaberi državu", navMap:"Mapa", gStyleT:"Izgled globusa", gStyleSat:"Satelitski", gStyleFlat:"Klasični", demoT:"Demo prikaz", demoS:"primer podataka, ništa se ne čuva", demoExit:"Izađi", demoBtn:"Prikaži primer sa 30 država", demoHint:"Za upoznavanje aplikacije. Tvoji podaci ostaju netaknuti.", demoChip:"Pogledaj demo", jClose:"Zatvori", tideT:"Kada je najlepše", tideNow:"sada: idealno", tideNot:"sada: van sezone", navMe:"Ja", setTitle:"Podešavanja", setTheme:"Tema", setLang:"Jezik", thAutoS:"Kao telefon", thLightS:"Svetla", thDarkS:"Tamna", planTitle:"Plan puta", jEmpty2:"Prvo označi obiđene države, pa ovde upiši putovanja.", jGoList:"Označi obiđene države",
   cmpTitle:"Uporedi sa prijateljem", cmpText:"Pošalji prijatelju link ili QR kod. Kad ga otvori, vidi poređenje vaših mapa; njegov kod možeš i da nalepiš ovde.", cmpName:"Tvoje ime (neobavezno)", cmpNamePh:"npr. Marko",
   cmpMine:"Moj kod", cmpShare:"Podeli", cmpCopy:"Kopiraj", cmpCopied:"Kod je kopiran. Nalepi ga u poruku prijatelju.", cmpPaste:"Prijateljev kod", cmpPastePh:"Nalepi kod ili celu poruku", cmpGo:"Uporedi",
   cmpBad:"Ovo nije ispravan kod iz Atlasa putovanja.", cmpFriend:"prijatelj", cmpBoth:"obišli ste oboje", cmpMe:"samo ti", cmpThem:"samo {f}", cmpWish:"Želite oboje", cmpVs:"Ti i {f}",
@@ -1362,7 +1363,7 @@ const T = {
   yShare:"Share this year", yEyebrow:"MY YEAR OF TRAVEL", yCountries:"countries", yTrips:"trips", yCities:"cities", yNew:"new countries", yFile:"my-travel-year", yMore:"and {n} more",
   dTitle:"Daily challenge", dText:"The same questions for everyone today: flags, capitals and shapes.", dPlay:"Play", dDone:"Today: {s} points", dStreak:"Streak: {n}", dBest:"Longest streak: {n}", dTomorrow:"New challenge tomorrow.", dDays1:"day", dDays:"days",
   rateT:"Enjoying Travel Atlas?", rateP:"Rate the app on Google Play. It helps other travellers find it.", rateYes:"Rate", rateLater:"Later", rateLink:"Rate the app", pkT:"Packing list · {c}", pkEmptyP:"Pick a trip type to get a ready-made list. Tick items off, remove them or add your own.", pk_city:"City", pk_sea:"Seaside", pk_mount:"Mountains", pk_winter:"Winter", pkc_docs:"documents", pkc_money:"money", pkc_tech:"tech", pkc_clothes:"clothes", pkc_health:"health and care", pkc_other:"other", pkDel:"Remove", pkAddP:"Add an item…", pkAdd:"Add", pkMore:"Show {n} more", pkLess:"Show less", pkClear:"Untick all", pkAllDone:"All packed. Have a great trip! ✈️", nxT:"Next trip", nxEmptyP:"Add where you are going and when, and follow the countdown.", nxAdd:"Add your next trip", nxCountry:"Country", nxDate:"Departure date", nxSave:"Save", nxCancel:"Cancel", nxEdit:"Edit", nxDel:"Remove", nxTomorrow:"Tomorrow!", nxToday:"Today! Have a great trip", nxHow:"How was it?", nxLog:"Add to journal", nxWish:"Wish list", nxAll:"All countries", nxChip:"{c} in {n} {d}", nxChipTom:"{c} tomorrow", nxChipToday:"{c} today", nxNeed:"Pick a country and a date.", nxRemT:"You travel tomorrow!", nxRemB:"{f} {c}: time to pack. Have a great trip!", nxRemT0:"Travel day", nxRemB0:"{f} {c}: have a great trip!", glT:"Yearly goal", glAsk:"How many new countries do you want to visit in {y}?", glSet:"Set goal", glOf:"Goal for {y}", glDone:"Goal reached! 🎉", glDoneToast:"Well done, you reached your yearly goal! 🎉", glLeft:"{n} to go", glNote:"counts countries whose first trip in your journal is from {y}.",  updT:"A new version is out", updP:"Update Travel Atlas to get the latest fixes and improvements.", updLater:"Later", updYes:"Update", supLink:"Support the author: watch an ad", supCardT:"Support Travel Atlas", supCardP:"The app is free. A rating or one short ad helps a lot.", supCardRate:"Rate", supCardAd:"Watch an ad", supLoading:"Loading the ad…", supThanks:"Thanks for your support! That's time number {n}.", supThanks1:"Thanks for your support!", supFail:"No ad is available right now. Try again a bit later.", supSkip:"The ad was closed before the end, so it doesn't count.", supTimes:" · thanks, {n}×",
-  jAddTitle:"Add a trip", jPickPh:"Choose a country", navMap:"Map", gStyleT:"Globe style", gStyleSat:"Satellite", gStyleFlat:"Classic", demoT:"Demo", demoS:"sample data, nothing is saved", demoExit:"Exit", demoBtn:"Show a sample with 30 countries", demoHint:"To get to know the app. Your own data stays untouched.", demoChip:"See a demo", jClose:"Close", tideT:"Best time to go", tideNow:"now: ideal", tideNot:"now: off season", navMe:"Me", setTitle:"Settings", setTheme:"Theme", setLang:"Language", thAutoS:"Like phone", thLightS:"Light", thDarkS:"Dark", planTitle:"Trip plan", jEmpty2:"First mark the countries you've visited, then add your trips here.", jGoList:"Mark visited countries",
+  jPickFirst:"Choose a country first.", jAddTitle:"Add a trip", jPickPh:"Choose a country", navMap:"Map", gStyleT:"Globe style", gStyleSat:"Satellite", gStyleFlat:"Classic", demoT:"Demo", demoS:"sample data, nothing is saved", demoExit:"Exit", demoBtn:"Show a sample with 30 countries", demoHint:"To get to know the app. Your own data stays untouched.", demoChip:"See a demo", jClose:"Close", tideT:"Best time to go", tideNow:"now: ideal", tideNot:"now: off season", navMe:"Me", setTitle:"Settings", setTheme:"Theme", setLang:"Language", thAutoS:"Like phone", thLightS:"Light", thDarkS:"Dark", planTitle:"Trip plan", jEmpty2:"First mark the countries you've visited, then add your trips here.", jGoList:"Mark visited countries",
   cmpTitle:"Compare with a friend", cmpText:"Send your friend a link or QR code. When they open it, they see your maps compared; you can also paste their code here.", cmpName:"Your name (optional)", cmpNamePh:"e.g. Mark",
   cmpMine:"My code", cmpShare:"Share", cmpCopy:"Copy", cmpCopied:"Code copied. Paste it in a message to your friend.", cmpPaste:"Friend's code", cmpPastePh:"Paste the code or the whole message", cmpGo:"Compare",
   cmpBad:"This isn't a valid Travel Atlas code.", cmpFriend:"your friend", cmpBoth:"you've both visited", cmpMe:"only you", cmpThem:"only {f}", cmpWish:"You both want to visit", cmpVs:"You and {f}",
@@ -2034,6 +2035,21 @@ function prioHTML(code){
 
 /* ---------- kartice ---------- */
 const TABS = ["list","journal","plan"];
+// „+ Dodaj putovanje“: bez izabrane države otvori izbor države; čim se država izabere, odmah se otvara novo putovanje
+function jStartTrip(code){
+  const pick = $("jPick");
+  if(!code){
+    if(pick){ pick.classList.add("jpick-need"); setTimeout(()=>pick.classList.remove("jpick-need"), 1600); pick.focus({preventScroll:false});
+      try{ if(pick.showPicker) pick.showPicker(); else toast(t("jPickFirst")); }catch(e){ toast(t("jPickFirst")); } }
+    return;
+  }
+  discardDrafts(); jStart = code;
+  const n = notes[code] || (notes[code] = {trips:[]});
+  let at = n.trips.findIndex(x=>!tripFilled(x)); if(at < 0){ n.trips.push({}); at = n.trips.length-1; }
+  renderJournal();
+  const inp = document.getElementById(`j-n-${code}-${at}-y`); if(inp){ inp.focus({preventScroll:true}); inp.scrollIntoView({block:"center", behavior:"smooth"}); }
+}
+document.addEventListener("change", e=>{ if(e.target && e.target.id==="jPick" && e.target.value && e.target.value!==jStart) jStartTrip(e.target.value); });
 function setTab(name){
   if(name!==ui.tab){ discardDrafts(); jStart = null; }
   ui.tab = name;
@@ -3829,15 +3845,7 @@ document.addEventListener("click", e=>{
     return;
   }
   if(b.hasAttribute("data-gotolist")){ setTab("list"); return; }
-  if(b.hasAttribute("data-jstart")){
-    const code = $("jPick").value; if(!code){ $("jPick").focus(); return; }
-    discardDrafts(); jStart = code;
-    const n = notes[code] || (notes[code] = {trips:[]});
-    let at = n.trips.findIndex(x=>!tripFilled(x)); if(at < 0){ n.trips.push({}); at = n.trips.length-1; }
-    renderJournal();
-    const inp = document.getElementById(`j-n-${code}-${at}-y`); if(inp){ inp.focus({preventScroll:true}); inp.scrollIntoView({block:"center", behavior:"smooth"}); }
-    return;
-  }
+  if(b.hasAttribute("data-jstart")){ jStartTrip($("jPick").value); return; }
   if(b.dataset.rate){ rateAnswer(b.dataset.rate); return; }
   if(b.dataset.addtrip){
     const code = b.dataset.addtrip, n = notes[code] || (notes[code] = {trips:[]});
