@@ -2092,7 +2092,7 @@ function renderJournal(){
     const es = entries.filter(e=>(e.tr.year||"")===y), fresh = y ? Object.values(first).filter(v=>v===y).length : 0;
     const shareBtn = y && downloads && VB0 ? `<button type="button" class="yshare" data-shareyear="${esc(y)}" aria-label="${t("yShare")}: ${esc(y)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 10V2.5m-3 3L8 2.5l3 3M4 7.5H3v6h10v-6h-1"/></svg>${t("yShare")}</button>` : "";
     html += `<section class="yblock"><div class="yhead"><b>${y ? esc(y) : t("jNoYear")}</b><span>${fill(t("jTrips"), {n:es.length})}${fresh ? " · " + fill(t("jNew"), {n:fresh}) : ""}</span>${shareBtn}</div><ul class="tl stamps">` +
-      es.map(({c, tr, key})=>{ const h = stampHash(c.code); return `<li class="${openJ===key ? "open" : ""}" style="--st:var(--st${h % 5});--rot:${(h % 9) - 4}deg"><button type="button" class="tli stamp${h % 2 ? " round" : ""}${tr.ph && tr.ph.length ? " ph" : ""}" data-jopen="${key}"${tr.ph && tr.ph.length ? ` data-phid="${tr.ph[0]}" data-th="1"` : ""} aria-expanded="${openJ===key}"><span class="sflag" aria-hidden="true">${c.flag}</span><b class="scode">${c.code}</b><span class="sname">${esc(stampName(c))}</span>${tr.cities ? `<small class="scity">${esc(tr.cities)}</small>` : ""}<span class="syear">${tr.year ? esc(tr.year) : "· · ·"}</span>${tr.note ? `<small class="tln">${esc(tr.note)}</small>` : ""}</button>${openJ===key ? `<div class="more jedit">${journalHTML(c.code, "t")}</div>` : ""}</li>`; }).join("") + `</ul></section>`;
+      es.map(({c, tr, key})=>{ const h = stampHash(c.code); return `<li class="${openJ===key ? "open" : ""}" style="--st:var(--st${h % 5});--rot:${(h % 9) - 4}deg"><button type="button" class="tli stamp${h % 2 ? " round" : ""}${tr.ph && tr.ph.length ? " ph" : ""}" data-jopen="${key}" aria-label="${esc(c.name)}${tr.year ? ", " + tr.year : ""}${tr.cities ? ", " + esc(tr.cities) : ""}" aria-expanded="${openJ===key}"${tr.ph && tr.ph.length ? ` data-phid="${tr.ph[0]}" data-th="1"` : ""} aria-expanded="${openJ===key}"><span class="sflag" aria-hidden="true">${c.flag}</span><b class="scode">${c.code}</b><span class="sname">${esc(stampName(c))}</span>${tr.cities ? `<small class="scity">${esc(tr.cities)}</small>` : ""}<span class="syear">${tr.year ? esc(tr.year) : "· · ·"}</span>${tr.note ? `<small class="tln">${esc(tr.note)}</small>` : ""}</button>${openJ===key ? `<div class="more jedit">${journalHTML(c.code, "t")}</div>` : ""}</li>`; }).join("") + `</ul></section>`;
   }
   box.innerHTML = html;
 }
@@ -2562,8 +2562,9 @@ function cmpMapSVG(both, me, them, f){
 }
 // Otvoren link prijatelja (iz aplikacije ili sa veba): sačuvaj kod i prikaži poređenje
 function openFriendLink(url){
-  const du = readDuel(decodeURIComponent(String(url||""))); if(du){ openDuel(du); return true; }
-  const fr = readCode(decodeURIComponent(String(url||""))); if(!fr) return false;
+  let u = String(url||""); try{ u = decodeURIComponent(u); }catch(e){ /* pokvaren link: koristi ga takav kakav je */ }
+  const du = readDuel(u); if(du){ openDuel(du); return true; }
+  const fr = readCode(u); if(!fr) return false;
   try{ localStorage.setItem("atlas-friend", fr.code); }catch(e){}
   setMeTab("stats"); setPage("ach"); const md = document.querySelector(".cmpmore"); if(md) md.open = false; renderCompare(); toast(t("cmpOpened"));
   setTimeout(()=>{ const r = $("cmpRes"); if(r) r.scrollIntoView({block:"center", behavior:"smooth"}); }, 350);
@@ -4880,7 +4881,15 @@ document.addEventListener("visibilitychange", ()=>{ if(document.hidden) quizStop
 window.__atlasBack = function(){
   if(!$("phv").hidden){ phClose(); return true; }
   if(!$("onb").hidden){ closeOnb(); return true; }
+  // Android „nazad“ prvo zatvara otvoreni prozor ili meni, pa tek onda menja stranicu
+  if(!$("yr").hidden){ closeYear(); return true; }
+  if(!$("qp").hidden){ closeQp(); return true; }
+  if(!$("rate").hidden){ rateAnswer("later"); return true; }
+  if(!$("upd").hidden){ $("updLater").click(); return true; }
+  if(!$("shareMenu").hidden){ shareMenu(false); return true; }
   if(document.activeElement === $("q")){ $("q").blur(); return true; }
+  if((ui.page === "journal" || ui.tab === "journal") && openJ){ openJ = null; renderJournal(); return true; }
+  if(ui.page === "quiz" && quiz.mode){ document.querySelector("[data-qquit]") ? document.querySelector("[data-qquit]").click() : (quizStop(), quiz.mode = null, renderQuiz()); return true; }
   if(ui.page !== "home"){ setPage("home"); return true; }
   if(ui.tab !== "list"){ setTab("list"); return true; }
   return false;
