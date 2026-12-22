@@ -190,8 +190,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-
 .journal .jh{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--been);font-weight:500}
 .jrow{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px}
 .journal label{display:grid;gap:3px;font-size:12px;color:var(--muted);min-width:0}
-.journal input,.journal textarea{font:inherit;font-size:15px;width:100%;padding:7px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
-.journal input:focus,.journal textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+.tl2 canvas{display:block;width:100%;height:auto;border-radius:10px;margin:4px 0 8px}
+.tlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tlrow b{font-size:22px;font-weight:800;min-width:3.2em}.tlrow span{font-size:13px;color:var(--muted);flex:1 1 140px;min-width:0}
+.tl2 input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--been)}.tlax{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.budtot{display:grid;gap:2px;padding:12px;border-radius:12px;background:var(--been-soft);margin:4px 0 6px}.budtot span,.budtot small{font-size:12px;color:var(--muted)}.budtot b{font-size:22px;font-weight:800;overflow-wrap:anywhere}
+.budrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.budrow span{color:var(--muted);flex:1 1 auto;min-width:0}.budrow b{font-weight:700;text-align:right;flex:0 1 auto;max-width:62%;overflow-wrap:anywhere}
+.jshare{margin-right:auto}
+.jrow.jcost{grid-template-columns:minmax(0,1.2fr) minmax(84px,1fr)}
+.journal input,.journal textarea,.journal select{font:inherit;font-size:15px;width:100%;padding:7px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
+.journal input:focus,.journal textarea:focus,.journal select:focus{outline:2px solid var(--accent);outline-offset:0}
 .journal input[aria-invalid="true"]{outline:2px solid #E5484D;outline-offset:0}.jsaved.jerr{color:#E5484D}
 .yr{font-family:var(--f-mono);font-size:11px;color:var(--been);margin-left:6px}
 .pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
@@ -1298,7 +1305,7 @@ const T = {
   cmpQr:"QR kod", cmpJump:"Uporedi", shareBtn:"Podeli", shareMenuAria:"Šta želiš da podeliš?", shareFlatS:"ravna mapa sveta, slika za objavu", shareGlobeS:"globus kako ga sada vidiš", shareStoryS:"9:16 za Instagram ili WhatsApp status", qpT:"Koje države su već iza tebe?", natOnly:"Radi u Android aplikaciji.", meTabs:"Delovi stranice Ja", meStats:"Statistika", cmpInvite:"Pozovi prijatelja", cmpMore:"Imaš kod od prijatelja ili ti treba tvoj kod?", jEmptyT:"Ovako izgleda tvoj dnevnik", a11yMap:"Mapa sveta: obiđeno {b} od 195 država ({p}%), na listi želja je {w}.", a11yList:"Obiđene: {c}.", a11yMore:" i još {n}", a11yHow:"Države možeš da označiš i preko liste ispod mape ili dugmeta Brzo označi države.", yrOpenT:"Tvoja {y}", yrOpenS:"Godišnji pregled tvojih putovanja", yrHello:"Godišnji pregled", yrIntro:"Ovako je izgledala tvoja godina na putu. Dodirni desno za dalje.", yrCountriesK:"Obiđene države", yrFresh:"od toga {n} prvi put", yrNoFresh:"sve su ti već bile poznate", yrTripsK:"Putovanja", yrCities:"i {n} gradova", yrContsK:"Kontinenti", yrTotal:"Ukupno obiđeno: {n} država, {p}% sveta.", yrQuizK:"Dana u kvizu", yrQuizS:"Znanje o svetu raste.", yrMapK:"Tvoja mapa {y}.", yrShare:"Podeli kao priču", yrStoryK:"MOJA GODINA NA PUTU", yrStC:"država", yrStN:"novih", yrStT:"putovanja", yrStG:"gradova", yrFile:"moja-{y}-putovanja.png", wishT:"Predlog sa liste želja", wishHint:"Prvog u mesecu javi koje države sa liste želja je tada najlepše posetiti.", wishTitle:"Gde ovog meseca? 🌍", wishBody:"Sada je idealno vreme za: {c}.", wishMore:" i još {n}", wishSet:"Predlog sa liste želja je uključen.", qpP:"Dodirni države koje želiš da označiš kao obiđene. Uvek možeš da dodaš još kasnije.", qpSearch:"Pretraži državu", qpDone:"Gotovo", qpClose:"Izađi", qpOpen:"Brzo označi države", qpCount:"Obiđeno: {n}", qpNone:"Nema takve države.", cmpQrHint:"Neka prijatelj skenira kod kamerom telefona.", cmpOpened:"Prijateljeva mapa je otvorena — pogledaj poređenje.", cmpMapAria:"Mapa poređenja", cmpLegBoth:"oboje", cmpLegMe:"samo ti", cmpLegThem:"samo {f}",
   remT:"Podsetnik za dnevni kviz", remOff:"Isključen", remOn:"Uključen", remAt:"u", remHint:"Svakog dana te podseti na novi izazov i da ne prekineš niz.", remDenied:"Obaveštenja su isključena za aplikaciju. Uključi ih u podešavanjima telefona.", remSet:"Podsetnik je uključen u {t}.", remTitle:"Dnevni izazov te čeka", remStreak:"Niz od {n} dana je u opasnosti — odigraj današnji kviz!", remNew:"10 pitanja, 15 sekundi za svako. Koliko znaš danas?",
   yearErr:"Upiši godinu od 1900. do {y}.", accT:"Nalog (neobavezno)", accP:"Prijavi se Google nalogom: tvoje države, putovanja i rezultati čuvaju se u oblaku i prenose na novi telefon.", accIn:"Prijavi se preko Google-a", accInWait:"Prijavljivanje…", accInErr:"Prijava nije uspela. Proveri internet i pokušaj ponovo.", accEdit:"Izmeni profil", accOut:"Odjavi se", accFirst:"Ime", accLast:"Prezime", accSave:"Sačuvaj", accCancel:"Otkaži", accSaving:"Čuvanje u oblaku…", accSaved:"Sačuvano u oblaku · {t}", accErr:"Nije sačuvano u oblaku (nema interneta?). Pokušaću ponovo.", accHello:"Prijavljen nalog: {n}. Podaci se čuvaju u oblaku.", accOutDone:"Odjava je uspela. Podaci ostaju na ovom telefonu.", accMerged:"Podaci iz oblaka su spojeni sa podacima na telefonu.", accLoaded:"Podaci su preuzeti iz oblaka.", accDel:"Obriši nalog i podatke iz oblaka", accDelQ:"Nalog i sve kopije u oblaku biće trajno obrisani. Podaci na ovom telefonu ostaju. Ovo se ne može poništiti.", accDelYes:"Obriši trajno", accDelDone:"Nalog je obrisan.", accDelErr:"Brisanje nije uspelo. Proveri internet i pokušaj ponovo.", autoBk:"Automatska rezervna kopija je uključena: Android je čuva na tvom Google nalogu i vraća je kad instaliraš aplikaciju na novom telefonu.", autoRestored:"Podaci su vraćeni iz automatske rezervne kopije.", cmpClear:"Ukloni poređenje",
-  stCaps:"prestonica", stCityList:"Gradovi", stCityNone:"Upiši gradove u Dnevnik i ovde će se pojaviti.",
+  stCaps:"prestonica", stCityList:"Gradovi", cost:"Trošak", costPh:"npr. 850", cur:"Valuta", stampShare:"Podeli pečat", fileStamp:"pecat-putovanja.png", stBudget:"Budžet putovanja", stBudNone:"Upiši trošak putovanja u Dnevnik i ovde ćeš videti ukupan budžet.", stBudTotal:"Ukupno", stBudAvg:"Prosek po putovanju", stBudMax:"Najskuplje", stBudYear:"Najviše potrošeno", stBudN:"Putovanja sa troškom: {n}", tlTitle:"Mapa kroz godine", tlNone:"Upiši godine putovanja u Dnevnik i gledaj kako se tvoja mapa puni.", tlPlay:"Pusti", tlPause:"Pauza", tlYear:"Godina", tlNew:"nove", tlNoYear:"bez upisane godine", stampStory:"Moj pečat",  stCityNone:"Upiši gradove u Dnevnik i ovde će se pojaviti.",
   wDanger:"Ne putovati (savet za putovanja)", wRisk:"Preispitajte putovanje (savet za putovanja)", wNote:"Predlozi ne obuhvataju države sa upozorenjem za putovanja (stanje: novembar 2026).",
   mTitle:"Ovog meseca", mText:"Države sa tvoje liste želja kojima je ovo najbolje vreme za posetu.", mNone:"Nijednoj državi sa tvoje liste želja ovo nije najbolje vreme za posetu.", mOther:"Još država kojima je ovo najbolje vreme", privacy:"Politika privatnosti",
   qCap:"Koji je glavni grad ove države?", qCapRev:"Kojoj državi je ovo glavni grad?", qRight:"Tačno.", qWrong:"Netačno. Tačan odgovor: {a}", qNext:"Dalje", qFinish:"Rezultat",
@@ -1371,7 +1378,7 @@ const T = {
   cmpQr:"QR code", cmpJump:"Compare", shareBtn:"Share", shareMenuAria:"What would you like to share?", shareFlatS:"flat world map, image for a post", shareGlobeS:"the globe as you see it now", shareStoryS:"9:16 for Instagram or WhatsApp status", qpT:"Where have you been?", natOnly:"Works in the Android app.", meTabs:"Sections of the Me page", meStats:"Stats", cmpInvite:"Invite a friend", cmpMore:"Have a friend\'s code or need yours?", jEmptyT:"This is what your journal looks like", a11yMap:"World map: you have visited {b} of 195 countries ({p}%), {w} are on your wish list.", a11yList:"Visited: {c}.", a11yMore:" and {n} more", a11yHow:"You can also mark countries with the list below the map or the Quick-mark countries button.", yrOpenT:"Your {y}", yrOpenS:"Your year of travel in review", yrHello:"Year in review", yrIntro:"Here is what your year on the road looked like. Tap right to continue.", yrCountriesK:"Countries you visited", yrFresh:"{n} of them for the first time", yrNoFresh:"you had been to all of them before", yrTripsK:"Trips", yrCities:"and {n} cities", yrContsK:"Continents", yrTotal:"In total you have visited {n} countries, {p}% of the world.", yrQuizK:"Days of quiz", yrQuizS:"Your world knowledge is growing.", yrMapK:"Your {y} map", yrShare:"Share as a story", yrStoryK:"MY YEAR OF TRAVEL", yrStC:"countries", yrStN:"new", yrStT:"trips", yrStG:"cities", yrFile:"my-{y}-travels.png", wishT:"Wish-list suggestion", wishHint:"On the 1st of each month, see which wish-list countries are best to visit then.", wishTitle:"Where to this month? 🌍", wishBody:"Now is a great time for: {c}.", wishMore:" and {n} more", wishSet:"Wish-list suggestion is on.", qpP:"Tap the countries you\'ve visited. You can always add more later.", qpSearch:"Search for a country", qpDone:"Done", qpClose:"Close", qpOpen:"Quick-mark countries", qpCount:"Visited: {n}", qpNone:"No such country.", cmpQrHint:"Let your friend scan it with their phone camera.", cmpOpened:"Your friend's map is open — see the comparison.", cmpMapAria:"Comparison map", cmpLegBoth:"both", cmpLegMe:"only you", cmpLegThem:"only {f}",
   remT:"Daily quiz reminder", remOff:"Off", remOn:"On", remAt:"at", remHint:"A daily nudge for the new challenge so your streak doesn't break.", remDenied:"Notifications are off for the app. Turn them on in your phone settings.", remSet:"Reminder set for {t}.", remTitle:"Your daily challenge is waiting", remStreak:"Your {n}-day streak is at risk — play today's quiz!", remNew:"10 questions, 15 seconds each. How much do you know today?",
   yearErr:"Enter a year from 1900 to {y}.", accT:"Account (optional)", accP:"Sign in with Google: your countries, trips and scores are kept in the cloud and move with you to a new phone.", accIn:"Sign in with Google", accInWait:"Signing in…", accInErr:"Sign-in failed. Check your connection and try again.", accEdit:"Edit profile", accOut:"Sign out", accFirst:"First name", accLast:"Last name", accSave:"Save", accCancel:"Cancel", accSaving:"Saving to the cloud…", accSaved:"Saved to the cloud · {t}", accErr:"Not saved to the cloud (offline?). Will retry.", accHello:"Signed in as {n}. Your data is kept in the cloud.", accOutDone:"Signed out. Your data stays on this phone.", accMerged:"Cloud data was merged with the data on this phone.", accLoaded:"Your data was loaded from the cloud.", accDel:"Delete account and cloud data", accDelQ:"Your account and all cloud copies will be permanently deleted. Data on this phone stays. This can't be undone.", accDelYes:"Delete permanently", accDelDone:"Account deleted.", accDelErr:"Couldn't delete. Check your connection and try again.", autoBk:"Automatic backup is on: Android keeps it in your Google account and restores it when you install the app on a new phone.", autoRestored:"Your data was restored from the automatic backup.", cmpClear:"Clear comparison",
-  stCaps:"capitals", stCityList:"Cities", stCityNone:"Add cities to your Journal and they'll show up here.",
+  stCaps:"capitals", stCityList:"Cities", cost:"Cost", costPh:"e.g. 850", cur:"Currency", stampShare:"Share stamp", fileStamp:"travel-stamp.png", stBudget:"Travel budget", stBudNone:"Add the cost of your trips in the Journal to see your total budget here.", stBudTotal:"Total", stBudAvg:"Average per trip", stBudMax:"Most expensive", stBudYear:"Biggest year", stBudN:"Trips with a cost: {n}", tlTitle:"Map through the years", tlNone:"Add trip years in the Journal and watch your map fill up.", tlPlay:"Play", tlPause:"Pause", tlYear:"Year", tlNew:"new", tlNoYear:"without a year", stampStory:"My stamp",  stCityNone:"Add cities to your Journal and they'll show up here.",
   wDanger:"Do not travel (travel advisory)", wRisk:"Reconsider travel (travel advisory)", wNote:"Suggestions leave out countries with a travel warning (as of November 2026).",
   mTitle:"This month", mText:"Countries on your wish list that are best to visit right now.", mNone:"None of the countries on your wish list are at their best this month.", mOther:"More countries at their best right now", privacy:"Privacy policy",
   qCap:"What is the capital of this country?", qCapRev:"Which country has this capital?", qRight:"Correct.", qWrong:"Not quite. Correct answer: {a}", qNext:"Next", qFinish:"See result",
@@ -1993,10 +2000,15 @@ function journalHTML(code, where){
       <label for="${id}-y">${t("year")}<input id="${id}-y" data-j="year" data-code="${code}" data-i="${i}" inputmode="numeric" maxlength="4" placeholder="2024" value="${esc(n.year)}"></label>
       <label for="${id}-c">${t("cities")}<input id="${id}-c" data-j="cities" data-code="${code}" data-i="${i}" placeholder="${t("citiesPh")}" value="${esc(n.cities)}"></label>
     </div>
+    <div class="jrow jcost">
+      <label for="${id}-k">${t("cost")}<input id="${id}-k" data-j="cost" data-code="${code}" data-i="${i}" inputmode="decimal" maxlength="10" placeholder="${t("costPh")}" value="${esc(n.cost)}"></label>
+      <label for="${id}-u">${t("cur")}<select id="${id}-u" data-j="cur" data-code="${code}" data-i="${i}">${CURS.map(c=>`<option ${c===(n.cur||curDef()) ? "selected" : ""}>${c}</option>`).join("")}</select></label>
+    </div>
     ${photosHTML(n, code, i, key)}
     <label for="${id}-n">${t("note")}<textarea id="${id}-n" data-j="note" data-code="${code}" data-i="${i}" rows="2" placeholder="${t("notePh")}">${esc(n.note)}</textarea></label>
     <div class="jfoot"><span class="jsaved" role="status">${savedFlash===key ? "✓ " + t("tripSaved") : ""}</span>
       <button class="jsave" type="button" data-savetrip="${code}" data-i="${i}" ${saved ? "hidden" : ""}>${t("saveTrip")}</button>
+      ${downloads && saved ? `<button class="link jshare" type="button" data-sharestamp="${code}" data-i="${i}">${t("stampShare")}</button>` : ""}
       <button class="jdel" type="button" data-deltrip="${code}" data-i="${i}" ${saved ? "" : "hidden"}>${t("delTrip")}</button></div>
   </div>`; }).join("")}<div class="jfoot"><button class="link" type="button" data-addtrip="${code}">+ ${t("addTrip")}</button>${where==="n"||where==="t" ? `<button class="link jclose" type="button" data-jclose="${code}">${t("jClose")}</button>` : ""}</div></div>`;
 }
@@ -2004,7 +2016,20 @@ function moreHTML(code, where){ return (isBeen(code) ? journalHTML(code, where) 
 
 /* ---------- putovanja (više po državi) i prioriteti ---------- */
 const tripsOf = code => (notes[code] && Array.isArray(notes[code].trips)) ? notes[code].trips : [];
-const tripFilled = tr => !!(tr && (tr.year || tr.cities || tr.note || (tr.ph && tr.ph.length)));
+const tripFilled = tr => !!(tr && (tr.year || tr.cities || tr.note || tr.cost || (tr.ph && tr.ph.length)));
+// budžet putovanja: iznos i valuta po putovanju
+const CURS = ["EUR","RSD","USD","GBP","CHF","BAM","MKD","HUF","CZK","PLN","SEK","NOK","DKK","TRY","JPY","CAD","AUD"];
+const curDef = () => { try{ const c = localStorage.getItem("atlas-cur"); if(CURS.includes(c)) return c; }catch(e){} return lang==="en" ? "EUR" : "EUR"; };
+// „1.200,50“, „1,200.50“, „1200,5“ i „1.200“ (hiljade) se čitaju kako ih ljudi pišu
+const costNum = v => {
+  if(typeof v === "number") return isFinite(v) && v > 0 && v < 1e8 ? Math.round(v*100)/100 : 0;
+  let s = String(v==null ? "" : v).replace(/[^\d.,]/g, ""); if(!s) return 0;
+  const lc = s.lastIndexOf(","), ld = s.lastIndexOf(".");
+  if(lc >= 0 && ld >= 0){ const dec = lc > ld ? "," : "."; s = s.split(dec === "," ? "." : ",").join(""); s = s.replace(dec, "."); }
+  else if(lc >= 0) s = /^\d{1,3}(,\d{3})+$/.test(s) && s.split(",").length > 2 ? s.split(",").join("") : s.replace(/,(?=.*,)/g, "").replace(",", ".");
+  else if(ld >= 0 && (/^\d{1,3}(\.\d{3})+$/.test(s))) s = s.split(".").join("");
+  const x = parseFloat(s); return isFinite(x) && x > 0 && x < 1e8 ? Math.round(x*100)/100 : 0;
+};
 function normNotes(raw){            // prihvata i stari oblik {year, cities, note}
   const out = {};
   if(!raw || typeof raw !== "object") return out;
@@ -2017,6 +2042,7 @@ function normNotes(raw){            // prihvata i stari oblik {year, cities, not
       if(x.year) o.year = String(x.year).replace(/\D/g,"").slice(0,4);
       if(x.cities) o.cities = String(x.cities).slice(0,300);
       if(x.note) o.note = String(x.note).slice(0,5000);
+      const cost = costNum(x.cost); if(cost){ o.cost = cost; o.cur = CURS.includes(x.cur) ? x.cur : "EUR"; }
       if(Array.isArray(x.ph)){ const ph = [...new Set(x.ph.filter(id=>typeof id==="string" && PH_ID.test(id)))]; if(ph.length) o.ph = ph;
         if(ph.length && x.pd && typeof x.pd==="object"){ const pd = {}; for(const id of ph) if(/^\d{4}-\d\d-\d\d$/.test(x.pd[id]||"")) pd[id] = x.pd[id]; if(Object.keys(pd).length) o.pd = pd; } }
       if(tripFilled(o)){ if(+x.t > 0) o.t = Math.round(+x.t); trips.push(o); }
@@ -2092,7 +2118,7 @@ function renderJournal(){
     const es = entries.filter(e=>(e.tr.year||"")===y), fresh = y ? Object.values(first).filter(v=>v===y).length : 0;
     const shareBtn = y && downloads && VB0 ? `<button type="button" class="yshare" data-shareyear="${esc(y)}" aria-label="${t("yShare")}: ${esc(y)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 10V2.5m-3 3L8 2.5l3 3M4 7.5H3v6h10v-6h-1"/></svg>${t("yShare")}</button>` : "";
     html += `<section class="yblock"><div class="yhead"><b>${y ? esc(y) : t("jNoYear")}</b><span>${fill(t("jTrips"), {n:es.length})}${fresh ? " · " + fill(t("jNew"), {n:fresh}) : ""}</span>${shareBtn}</div><ul class="tl stamps">` +
-      es.map(({c, tr, key})=>{ const h = stampHash(c.code); return `<li class="${openJ===key ? "open" : ""}" style="--st:var(--st${h % 5});--rot:${(h % 9) - 4}deg"><button type="button" class="tli stamp${h % 2 ? " round" : ""}${tr.ph && tr.ph.length ? " ph" : ""}" data-jopen="${key}" aria-label="${esc(c.name)}${tr.year ? ", " + tr.year : ""}${tr.cities ? ", " + esc(tr.cities) : ""}" aria-expanded="${openJ===key}"${tr.ph && tr.ph.length ? ` data-phid="${tr.ph[0]}" data-th="1"` : ""} aria-expanded="${openJ===key}"><span class="sflag" aria-hidden="true">${c.flag}</span><b class="scode">${c.code}</b><span class="sname">${esc(stampName(c))}</span>${tr.cities ? `<small class="scity">${esc(tr.cities)}</small>` : ""}<span class="syear">${tr.year ? esc(tr.year) : "· · ·"}</span>${tr.note ? `<small class="tln">${esc(tr.note)}</small>` : ""}</button>${openJ===key ? `<div class="more jedit">${journalHTML(c.code, "t")}</div>` : ""}</li>`; }).join("") + `</ul></section>`;
+      es.map(({c, tr, key})=>{ const h = stampHash(c.code); return `<li class="${openJ===key ? "open" : ""}" style="--st:var(--st${h % 5});--rot:${(h % 9) - 4}deg"><button type="button" class="tli stamp${h % 2 ? " round" : ""}${tr.ph && tr.ph.length ? " ph" : ""}" data-jopen="${key}" aria-label="${esc(c.name)}${tr.year ? ", " + tr.year : ""}${tr.cities ? ", " + esc(tr.cities) : ""}"${tr.ph && tr.ph.length ? ` data-phid="${tr.ph[0]}" data-th="1"` : ""} aria-expanded="${openJ===key}"><span class="sflag" aria-hidden="true">${c.flag}</span><b class="scode">${c.code}</b><span class="sname">${esc(stampName(c))}</span>${tr.cities ? `<small class="scity">${esc(tr.cities)}</small>` : ""}<span class="syear">${tr.year ? esc(tr.year) : "· · ·"}</span>${tr.note ? `<small class="tln">${esc(tr.note)}</small>` : ""}</button>${openJ===key ? `<div class="more jedit">${journalHTML(c.code, "t")}</div>` : ""}</li>`; }).join("") + `</ul></section>`;
   }
   box.innerHTML = html;
 }
@@ -2655,10 +2681,67 @@ function renderStatsPage(){
   const shown = ys.slice().reverse(), mx = Math.max(1, ...shown.map(y=>perY[y]));
   box.innerHTML = goalCardHTML() + `<h2><span>${t("stTitle")}</span></h2><div class="stgrid">${tiles.map(([n,l])=>`<div class="st"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
     <div class="yrs"><h3>${t("stByYear")}</h3>${shown.length ? shown.map(y=>`<div class="yr2"><b>${esc(y)}</b><span class="yb"><i style="width:${perY[y]/mx*100}%"></i></span><em>${perY[y]}</em></div>`).join("") : `<small class="secp" style="margin:0">${t("stNoTrips")}</small>`}</div>
+    ${tlHTML()}${budgetHTML(sn)}
     <div class="yrs"><h3>${t("stCityList")}${vc.length ? ` (${vc.length})` : ""}</h3>${vc.length ? `<div class="cities">${vc.slice().sort((x,y)=>(y.cap-x.cap) || x.name.localeCompare(y.name, lang==="en" ? "en" : "sr-Latn")).map(x=>`<span class="${x.cap ? "cap" : ""}" title="${esc(BY_CODE[x.code].name)}">${BY_CODE[x.code].flag} ${esc(x.name)}</span>`).join("")}</div>` : `<small class="secp" style="margin:0">${t("stCityNone")}</small>`}</div>`;
 }
+/* ---------- budžet putovanja ---------- */
+function money(v, cur){ try{ return new Intl.NumberFormat(lang==="en" ? "en-GB" : "sr-Latn-RS", {style:"currency", currency:cur, maximumFractionDigits: v >= 100 ? 0 : 2}).format(v); }catch(e){ return Math.round(v) + " " + cur; } }
+function budgetHTML(sn){
+  const by = {};
+  for(const code in sn){ if(!isBeen(code)) continue; sn[code].trips.forEach(tr=>{ if(!tr.cost) return; const b = by[tr.cur] || (by[tr.cur] = {sum:0, n:0, max:null, years:{}}); b.sum += tr.cost; b.n++;
+    if(!b.max || tr.cost > b.max.tr.cost) b.max = {code, tr}; if(tr.year) b.years[tr.year] = (b.years[tr.year]||0) + tr.cost; }); }
+  const curs = Object.keys(by).sort((a,b)=>by[b].n - by[a].n || by[b].sum - by[a].sum);
+  if(!curs.length) return `<div class="yrs"><h3>${t("stBudget")}</h3><small class="secp" style="margin:0">${t("stBudNone")}</small></div>`;
+  const m = by[curs[0]], c0 = curs[0], mc = BY_CODE[m.max.code];
+  const topY = Object.keys(m.years).sort((a,b)=>m.years[b]-m.years[a] || b.localeCompare(a))[0];
+  const rows = [[t("stBudAvg"), money(m.sum/m.n, c0)], [t("stBudMax"), `${mc.flag} ${esc(mc.name)}${m.max.tr.year ? " " + esc(m.max.tr.year) : ""} · ${money(m.max.tr.cost, c0)}`]];
+  if(topY) rows.push([t("stBudYear"), `${esc(topY)} · ${money(m.years[topY], c0)}`]);
+  return `<div class="yrs bud"><h3>${t("stBudget")}</h3><div class="budtot"><span>${t("stBudTotal")}</span><b>${curs.map(c=>money(by[c].sum, c)).join(" + ")}</b><small>${fill(t("stBudN"), {n: curs.reduce((x,c)=>x+by[c].n, 0)})}</small></div>
+    ${rows.map(([l,v])=>`<div class="budrow"><span>${l}</span><b>${v}</b></div>`).join("")}</div>`;
+}
+/* ---------- mapa kroz godine ---------- */
+let tlYear = null, tlTimer = null, tlPaths = null;
+function tlData(){
+  const sn = cleanNotes(), first = {}; let noYear = 0;
+  for(const c of COUNTRIES){ if(!isBeen(c.code)) continue; const ys = ((sn[c.code]||{}).trips||[]).map(x=>x.year).filter(y=>y && +y >= 1900).sort(); if(ys.length) first[c.code] = +ys[0]; else noYear++; }
+  const vals = Object.values(first), now = new Date().getFullYear();
+  return {first, noYear, min: vals.length ? Math.min(...vals) : null, max: now};
+}
+function tlHTML(){
+  const d = tlData();
+  if(d.min==null || !VB0) return `<div class="yrs"><h3>${t("tlTitle")}</h3><small class="secp" style="margin:0">${t("tlNone")}</small></div>`;
+  if(tlYear==null || tlYear < d.min || tlYear > d.max) tlYear = d.max;
+  return `<div class="yrs tl2"><h3>${t("tlTitle")}</h3><canvas id="tlCv" width="640" height="${Math.round(640*VB0.h/VB0.w)}" role="img"></canvas>
+    <div class="tlrow"><button type="button" class="savebtn" id="tlPlay" data-tlplay>${tlTimer ? t("tlPause") : t("tlPlay")}</button><b id="tlY">${tlYear}</b><span id="tlN" aria-live="polite" aria-atomic="true"></span></div>
+    <input type="range" id="tlR" min="${d.min}" max="${d.max}" step="1" value="${tlYear}" aria-label="${t("tlYear")}"><div class="tlax"><span>${d.min}</span><span>${d.max}</span></div></div>`;
+}
+function tlDraw(){
+  const cv = $("tlCv"); if(!cv || !VB0) return;
+  const d = tlData(), y = tlYear, g = cv.getContext("2d"), cs = getComputedStyle(document.documentElement), V = n => cs.getPropertyValue(n).trim();
+  if(!tlPaths){ tlPaths = []; for(const el of $("map").children){ if(el.tagName !== "path") continue; try{ tlPaths.push({code: el.dataset.code || "", cover: el.classList.contains("cover"), p: new Path2D(el.getAttribute("d"))}); }catch(e){} } }
+  const sc = cv.width / VB0.w; g.setTransform(1,0,0,1,0,0); g.fillStyle = V("--ocean") || "#C9DFEA"; g.fillRect(0, 0, cv.width, cv.height);
+  g.setTransform(sc, 0, 0, sc, -VB0.x*sc, -VB0.y*sc); g.lineWidth = .6/sc; g.strokeStyle = V("--surface") || "#fff";
+  const on = code => code && isBeen(code) && (d.first[code] ? d.first[code] <= y : y === d.max);
+  const fresh = [];
+  for(const o of tlPaths){ g.fillStyle = on(o.code) ? (V("--been") || "#4A7A00") : (V("--land") || "#F7F9F0"); g.fill(o.p); if(!o.cover) g.stroke(o.p); }
+  for(const code in d.first) if(d.first[code] === y) fresh.push(code);
+  const n = COUNTRIES.filter(c=>on(c.code)).length, en = lang==="en";
+  const word = en ? (n===1 ? "country" : "countries") : srPl(n, "država", "države", "država");
+  $("tlY").textContent = y;
+  $("tlN").textContent = `${n} ${word}` + (fresh.length ? ` · +${fresh.length} ${t("tlNew")}: ${fresh.slice(0,6).map(c=>BY_CODE[c].flag).join(" ")}${fresh.length>6 ? "…" : ""}` : "") + (y===d.max && d.noYear ? ` · ${d.noYear} ${t("tlNoYear")}` : "");
+  cv.setAttribute("aria-label", `${t("tlTitle")}: ${y}, ${n} ${word}`);
+}
+function tlStop(){ if(tlTimer){ clearInterval(tlTimer); tlTimer = null; } const b = $("tlPlay"); if(b) b.textContent = t("tlPlay"); }
+function tlPlay(){
+  if(tlTimer){ tlStop(); return; }
+  const r = $("tlR"); if(!r) return;
+  if(+r.value >= +r.max){ tlYear = +r.min; r.value = tlYear; tlDraw(); }
+  $("tlPlay").textContent = t("tlPause");
+  tlTimer = setInterval(()=>{ const rr = $("tlR"); if(!rr || !rr.offsetParent){ tlStop(); return; } if(tlYear >= +rr.max){ tlStop(); return; } tlYear++; rr.value = tlYear; tlDraw(); }, 700);
+}
+document.addEventListener("input", e=>{ if(e.target && e.target.id==="tlR"){ tlStop(); tlYear = +e.target.value; tlDraw(); } });
 function renderAch(){
-  renderStatsPage(); mapA11y(); if(typeof yrUpdateEntry==="function") yrUpdateEntry(); if(document.getElementById("cmpRes") && typeof $ === "function") renderCompare();
+  renderStatsPage(); tlDraw(); mapA11y(); if(typeof yrUpdateEntry==="function") yrUpdateEntry(); if(document.getElementById("cmpRes") && typeof $ === "function") renderCompare();
   const st = achState(); let on = 0;
   const now = new Set(st.filter(x=>x.done).map(x=>x.a.t));
   if(announce && achKnown){ const fresh = st.filter(x=>x.done && !achKnown.has(x.a.t)); if(fresh.length) toast(t("achToast") + ": " + fresh.map(x=>lang==="en" ? x.a.te : x.a.t).join(", ")); }
@@ -3742,8 +3825,11 @@ document.addEventListener("input", e=>{
   const code = e.target.dataset.code, i = +e.target.dataset.i || 0;
   let v = e.target.value;
   if(f==="year"){ v = v.replace(/\D/g,"").slice(0,4); if(e.target.value !== v) e.target.value = v; e.target.removeAttribute("aria-invalid"); }
+  if(f==="cost"){ v = v.replace(/[^\d.,]/g,"").slice(0,10); if(e.target.value !== v) e.target.value = v; }
+  if(f==="cur"){ try{ localStorage.setItem("atlas-cur", v); }catch(er){} }
   const n = notes[code] || (notes[code] = {trips:[]});
   while(n.trips.length <= i) n.trips.push({});
+  if(f==="cost" && v && !n.trips[i].cur){ const sel = e.target.closest(".trip") && e.target.closest(".trip").querySelector("[data-j=cur]"); n.trips[i].cur = sel ? sel.value : curDef(); }
   if(v.trim()) n.trips[i][f] = v; else delete n.trips[i][f];
   document.querySelectorAll(`[data-j="${f}"][data-code="${code}"][data-i="${i}"]`).forEach(o=>{ if(o!==e.target) o.value = v; });
   if(f==="cities"){ drawCities(); if(view==="globe") drawGlobe(); }
@@ -3817,6 +3903,8 @@ document.addEventListener("click", e=>{
   if(b.dataset.jclose){ openJ = null; jStart = null; discardDrafts(); renderJournal(); renderMap(); return; }
   if(b.dataset.jopen){ openJ = openJ===b.dataset.jopen ? null : b.dataset.jopen; discardDrafts(); renderJournal(); renderMap(); return; }
   if(b.dataset.goto){ gotoCountry(b.dataset.goto); return; }
+  if(b.hasAttribute("data-tlplay")){ tlPlay(); return; }
+  if(b.dataset.sharestamp){ exportStamp(b.dataset.sharestamp, +b.dataset.i || 0, b); return; }
   if(b.dataset.savetrip){
     const code = b.dataset.savetrip, tr = tripsOf(code)[+b.dataset.i];
     // godina mora biti stvarna i ne u budućnosti (za buduća putovanja je „Sledeće putovanje“)
@@ -4002,6 +4090,84 @@ async function exportInsta(){
     const c = e && (e.code || (e.name==="AbortError" ? "declined" : ""));
     msg.textContent = c==="declined" ? "" : c==="rate_limited" ? t("wait") : t("cantSave");
   }finally{ if(url) URL.revokeObjectURL(url); btns.forEach(b=>{ b.disabled = false; }); }
+}
+// Pečat jednog putovanja kao slika za priču (1080×1920): fotografija (ako postoji), pečat, potpis aplikacije.
+async function exportStamp(code, i, btn){
+  const c = BY_CODE[code], tr = (cleanNotes()[code] || {trips:[]}).trips[i];
+  if(!c || !tr || !downloads) return;
+  if(btn) btn.disabled = true;
+  try{
+    const CW = 1080, CH = 1920, PAD = 80, h = stampHash(code), round = h % 2 === 1;
+    const INK = ["#B9E35A","#5FD3B4","#FF8A6B","#D7A6FF","#E8C46A"][h % 5], BG = "#0B1220";
+    const F = (w, px) => `${w} ${px}px Manrope, system-ui, sans-serif`;
+    const cv = document.createElement("canvas"); cv.width = CW; cv.height = CH; const g = cv.getContext("2d");
+    g.fillStyle = BG; g.fillRect(0, 0, CW, CH);
+    let gr = g.createRadialGradient(CW*.85, -120, 0, CW*.85, -120, 1100); gr.addColorStop(0, "rgba(30,58,107,1)"); gr.addColorStop(1, "rgba(30,58,107,0)"); g.fillStyle = gr; g.fillRect(0, 0, CW, CH);
+    const rnd = seeded("st-" + code);
+    for(let k=0;k<110;k++){ g.fillStyle = `rgba(255,255,255,${.12 + rnd()*.4})`; g.beginPath(); g.arc(rnd()*CW, rnd()*CH, .6 + rnd()*1.4, 0, 7); g.fill(); }
+    g.textBaseline = "alphabetic"; g.textAlign = "left"; g.fillStyle = "#fff"; g.font = F(800, 64); g.fillText(t("stampStory"), PAD, 190);
+    g.fillStyle = INK; g.fillText(".", PAD + g.measureText(t("stampStory")).width + 2, 190);
+    // fotografija putovanja (prva), isečena da popuni okvir
+    let img = null;
+    if(tr.ph && tr.ph.length){ try{ const u = await photoUrl(tr.ph[0]); if(u) img = await new Promise((ok, bad)=>{ const im = new Image(); im.onload = ()=>ok(im); im.onerror = bad; im.src = u; }); }catch(e){ img = null; } }
+    const note = String(tr.note || "").replace(/\s+/g, " ").trim();
+    let cy = note ? 860 : 940;
+    if(img){
+      const fx = PAD, fy = 250, fw = CW - PAD*2, fh = 700, r = Math.max(fw/img.width, fh/img.height), sw = fw/r, sh = fh/r;
+      g.save(); g.beginPath(); g.roundRect(fx, fy, fw, fh, 40); g.clip(); g.drawImage(img, (img.width-sw)/2, (img.height-sh)/2, sw, sh, fx, fy, fw, fh); g.restore();
+      g.strokeStyle = "rgba(255,255,255,.18)"; g.lineWidth = 2; g.beginPath(); g.roundRect(fx, fy, fw, fh, 40); g.stroke();
+      cy = 1170;
+    }
+    // pečat
+    const S = img ? .72 : 1, W = (round ? 640 : 620)*S, H = (round ? 640 : 700)*S;
+    g.save(); g.translate(CW/2, cy); g.rotate(((h % 9) - 4) * Math.PI / 180 * 1.2);
+    const shape = inset => { g.beginPath(); if(round) g.arc(0, 0, W/2 - inset, 0, 7); else g.roundRect(-W/2 + inset, -H/2 + inset, W - inset*2, H - inset*2, 46*S); };
+    g.fillStyle = BG; shape(0); g.fill();
+    g.fillStyle = INK + "1F"; shape(0); g.fill();
+    g.strokeStyle = INK; g.lineWidth = 12*S; shape(6*S); g.stroke();
+    g.lineWidth = 3*S; g.setLineDash([14*S, 10*S]); shape(30*S); g.stroke(); g.setLineDash([]);
+    const inner = (round ? W*.62 : W - 110*S), fit = (txt, w, px, min) => { let sz = px; g.font = F(w, sz); while(sz > min && g.measureText(txt).width > inner){ sz -= 2; g.font = F(w, sz); } return sz; };
+    g.textAlign = "center"; g.fillStyle = INK;
+    const name = stampName(c), city = String(tr.cities || "").trim();
+    const lines = [];
+    lines.push(["flag", c.flag, 400, 110*S]); lines.push(["code", c.code, 800, 170*S]); lines.push(["name", name, 800, 58*S]);
+    if(city) lines.push(["city", city.length > 40 ? city.slice(0, 39) + "…" : city, 600, 36*S]);
+    lines.push(["year", tr.year ? "★  " + tr.year + "  ★" : "★  ★  ★", 800, 54*S]);
+    const gapY = 18*S; let tot = 0; lines.forEach(l=>{ tot += l[3]; }); tot += gapY*(lines.length-1);
+    let y = -tot/2;
+    for(const [k, txt, w, px] of lines){
+      y += px; if(k==="flag"){ g.font = F(400, px); g.fillText(txt, 0, y - px*.12); }
+      else { fit(txt, w, px, Math.round(px*(k==="city" ? .8 : .55))); let tx = txt; if(g.measureText(tx).width > inner){ while(tx.length > 1 && g.measureText(tx + "…").width > inner) tx = tx.slice(0, -1); tx = tx.replace(/[\s,]+$/, "") + "…"; } g.fillStyle = k==="city" ? "rgba(255,255,255,.85)" : INK; g.fillText(tx, 0, y - px*.1); }
+      y += gapY;
+    }
+    g.restore();
+    // beleška ispod pečata (najviše 3 reda)
+    if(note){
+      g.textAlign = "center"; g.fillStyle = "rgba(255,255,255,.88)"; g.font = F(500, img ? 34 : 40);
+      const maxW = CW - PAD*2 - 40, words = note.split(" "), out = []; let ln = "";
+      for(const w of words){ const tst = ln ? ln + " " + w : w; if(g.measureText(tst).width > maxW && ln){ out.push(ln); ln = w; if(out.length === 3) break; } else ln = tst; }
+      if(out.length < 3 && ln) out.push(ln);
+      if(out.length === 3 && out.join(" ").length < note.length){ let l3 = out[2]; while(l3 && g.measureText(l3 + "…").width > maxW) l3 = l3.slice(0, -1); out[2] = l3.replace(/\s+$/, "") + "…"; }
+      const top = cy + H/2 + (img ? 70 : 110), lh = img ? 48 : 56;
+      out.forEach((l, k)=>g.fillText(k===0 ? "„" + l + (out.length===1 ? "“" : "") : l + (k===out.length-1 && !l.endsWith("…") ? "“" : ""), CW/2, top + k*lh));
+    }
+    // potpis aplikacije
+    const fy = CH - 110;
+    g.textAlign = "left"; g.fillStyle = "#12223E"; g.beginPath(); g.roundRect(PAD, fy - 64, 76, 76, 20); g.fill();
+    g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.arc(PAD + 38, fy - 26, 22, 0, 7); g.stroke();
+    g.beginPath(); g.ellipse(PAD + 38, fy - 26, 10, 22, 0, 0, 7); g.stroke(); g.beginPath(); g.moveTo(PAD + 16, fy - 26); g.lineTo(PAD + 60, fy - 26); g.stroke();
+    g.fillStyle = "#fff"; g.font = F(800, 34); g.fillText(t("igApp"), PAD + 96, fy - 30);
+    g.fillStyle = "rgba(255,255,255,.7)"; g.font = F(500, 24); g.fillText("Google Play", PAD + 96, fy + 4);
+    const cta = t("igCta") + " →"; g.font = F(800, 26); const cwid = g.measureText(cta).width + 56;
+    g.fillStyle = INK; g.beginPath(); g.roundRect(CW - PAD - cwid, fy - 58, cwid, 64, 32); g.fill();
+    g.fillStyle = BG; g.textAlign = "center"; g.fillText(cta, CW - PAD - cwid/2, fy - 17);
+    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    await downloads.save({filename:t("fileStamp"), data:blob});
+    toast(window.__nativeShareImage ? t("shareSent") : t("saved"));
+  }catch(e){
+    const k = e && (e.code || (e.name==="AbortError" ? "declined" : ""));
+    if(k!=="declined") toast(k==="rate_limited" ? t("wait") : t("cantSave"), true);
+  }finally{ if(btn) btn.disabled = false; }
 }
 async function exportMap(kind){
   const svg = $("map"), story = kind==="story", globeMode = kind==="globe" || story;
