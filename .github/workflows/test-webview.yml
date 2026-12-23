@@ -49,8 +49,10 @@ jobs:
           S=$(adb shell cat /proc/net/unix | grep -oE "webview_devtools_remote_[0-9]+" | head -1)
           echo "socket: $S"
           adb forward tcp:9222 localabstract:$S
-          (sleep 75; adb shell input keyevent KEYCODE_BACK) &
+          (sleep 80; adb shell input keyevent KEYCODE_BACK) &
           timeout 170 node .github/webview/cdp.mjs .github/webview/probe.js || echo "CDP NIJE USPEO"
+          echo "== slike u telefonu =="; adb shell ls -la "/sdcard/Pictures/Atlas\ putovanja/" || true; adb shell ls -la "/sdcard/Documents/Atlas\ putovanja/" || true
+          echo "== galerija =="; adb shell content query --uri content://media/external/images/media --projection _display_name:relative_path | grep -i "atlas\|pecat\|probe" | head || true
           echo "== widget fajl =="; adb shell run-as rs.atlasputovanja.app ls -la files/widget || true
           adb logcat -d > logcat.txt
           echo "== padovi =="; grep -E "FATAL EXCEPTION|AndroidRuntime" logcat.txt | head -30 || true

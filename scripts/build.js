@@ -163,6 +163,16 @@ const bridge = `<script>
     window.__nativeShareText = function (text, title) {
       return SH.share({ title: title, text: text, dialogTitle: title });
     };
+    // Slike i PDF se čuvaju i u telefon (Pictures › Atlas putovanja, a ako to ne može: Documents › Atlas putovanja)
+    window.__nativeSaveImage = function (name, b64, pdf) {
+      var ask = FS.requestPermissions ? FS.requestPermissions().catch(function () { return null; }) : Promise.resolve(null);
+      var docs = function () { return FS.writeFile({ path: "Atlas putovanja/" + name, data: b64, directory: "DOCUMENTS", recursive: true }).then(function () { return "Documents › Atlas putovanja"; }); };
+      return ask.then(function () {
+        if (pdf) return docs();
+        return FS.writeFile({ path: "Pictures/Atlas putovanja/" + name, data: b64, directory: "EXTERNAL_STORAGE", recursive: true })
+          .then(function () { return "Pictures › Atlas putovanja"; }, docs);
+      });
+    };
     window.__nativeShareImage = function (name, b64, title) {
       return FS.writeFile({ path: name, data: b64, directory: "CACHE" }).then(function (r) {
         return SH.share({ title: title, files: [r.uri], dialogTitle: title });
