@@ -26,6 +26,7 @@ public class AtlasWidget extends AppWidgetProvider {
             int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, AtlasWidget.class));
             if (ids != null && ids.length > 0) mgr.updateAppWidget(ids, build(ctx));
         } catch (Exception e) { /* widget nije postavljen */ }
+        AtlasWidgetWide.refresh(ctx);
     }
 
     static String srPl(int n, String one, String few, String many) {

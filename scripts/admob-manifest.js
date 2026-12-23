@@ -68,20 +68,33 @@ if (fs.existsSync(gs)) {
   put("atlas_widget_bg.xml", path.join(root, "res", "drawable", "atlas_widget_bg.xml"));
   put("atlas_widget_ring.xml", path.join(root, "res", "drawable", "atlas_widget_ring.xml"));
   put("atlas_widget_info.xml", path.join(root, "res", "xml", "atlas_widget_info.xml"));
-  const str = (dir, label, desc) => {
+  put("AtlasWidgetWide.java", path.join(root, "java", "rs", "atlasputovanja", "app", "AtlasWidgetWide.java"));
+  put("atlas_widget_wide.xml", path.join(root, "res", "layout", "atlas_widget_wide.xml"));
+  put("atlas_widget_wide_info.xml", path.join(root, "res", "xml", "atlas_widget_wide_info.xml"));
+  const str = (dir, label, desc, wide) => {
     fs.mkdirSync(path.join(root, "res", dir), { recursive: true });
     fs.writeFileSync(path.join(root, "res", dir, "atlas_widget_strings.xml"),
-      `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="atlas_widget_label">${label}</string>\n    <string name="atlas_widget_desc">${desc}</string>\n</resources>\n`);
+      `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="atlas_widget_label">${label}</string>\n    <string name="atlas_widget_desc">${desc}</string>\n    <string name="atlas_widget_wide_desc">${wide}</string>\n</resources>\n`);
   };
-  str("values", "Atlas putovanja", "Obiđene države i sledeće putovanje");
-  str("values-en", "Travel Atlas", "Countries visited and your next trip");
+  str("values", "Atlas putovanja", "Obiđene države i sledeće putovanje", "Mapa obiđenih država i odbrojavanje do sledećeg putovanja");
+  str("values-en", "Travel Atlas", "Countries visited and your next trip", "Map of countries visited and a countdown to your next trip");
   let mx = fs.readFileSync(file, "utf8");
-  if (!mx.includes(".AtlasWidget")) {
+  if (!mx.includes('".AtlasWidget"')) {
     mx = mx.replace("</application>", `    <receiver android:name=".AtlasWidget" android:exported="false" android:label="@string/atlas_widget_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/atlas_widget_info" />
+        </receiver>
+    </application>`);
+    fs.writeFileSync(file, mx);
+  }
+  if (!mx.includes('".AtlasWidgetWide"')) {
+    mx = mx.replace("</application>", `    <receiver android:name=".AtlasWidgetWide" android:exported="false" android:label="@string/atlas_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/atlas_widget_wide_info" />
         </receiver>
     </application>`);
     fs.writeFileSync(file, mx);
@@ -103,7 +116,7 @@ if (fs.existsSync(gs)) {
       else console.log("MainActivity nije podrazumevana — widget se osvežava samo periodično");
     }
   }
-  console.log("Widget: AtlasWidget 2×2");
+  console.log("Widget: AtlasWidget 2×2 + AtlasWidgetWide 4×2");
 }
 
 // Slike iz dnevnika (files/photos) ne idu u Google rezervnu kopiju u oblaku (ostaju samo na telefonu);

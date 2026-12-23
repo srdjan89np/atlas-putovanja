@@ -128,6 +128,8 @@ const bridge = `<script>
 
   // Slike iz dnevnika: unutrašnja memorija aplikacije (files/photos), bez slanja u oblak.
   if (FS) {
+    // Slika mape za widget 4×2 (files/widget/map.png)
+    window.__nativeWidgetMap = function (b64) { return FS.writeFile({ path: "widget/map.png", data: b64, directory: "DATA", recursive: true }); };
     var PDIR = "photos/";
     var okName = function (n) { return /^[a-z0-9]{8,24}(_t)?$/.test(n); };
     window.__nativePhotos = {

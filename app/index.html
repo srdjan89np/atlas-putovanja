@@ -193,9 +193,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-
 .tl2 canvas{display:block;width:100%;height:auto;border-radius:10px;margin:4px 0 8px}
 .tlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tlrow b{font-size:22px;font-weight:800;min-width:3.2em}.tlrow span{font-size:13px;color:var(--muted);flex:1 1 140px;min-width:0}
 .tl2 input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--been)}.tlax{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.budh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.budh h3{margin:0}.budcur{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}.budcur select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+.budrate{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
 .budtot{display:grid;gap:2px;padding:12px;border-radius:12px;background:var(--been-soft);margin:4px 0 6px}.budtot span,.budtot small{font-size:12px;color:var(--muted)}.budtot b{font-size:22px;font-weight:800;overflow-wrap:anywhere}
 .budrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.budrow span{color:var(--muted);flex:1 1 auto;min-width:0}.budrow b{font-weight:700;text-align:right;flex:0 1 auto;max-width:62%;overflow-wrap:anywhere}
 .jshare{margin-right:auto}
+.jpdf{margin:-4px 0 12px}
+.qregs{margin:4px 0 12px}.qregs>span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.qtimem{grid-column:1/-1}
+.jrow.jdates{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.jdays{display:block;min-height:0;margin:-4px 0 8px;font-size:12px;color:var(--muted)}.jdays:empty{display:none}
+.journal input[type=date]{min-width:0;width:100%}
 .jrow.jcost{grid-template-columns:minmax(0,1.2fr) minmax(84px,1fr)}
 .journal input,.journal textarea,.journal select{font:inherit;font-size:15px;width:100%;padding:7px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
 .journal input:focus,.journal textarea:focus,.journal select:focus{outline:2px solid var(--accent);outline-offset:0}
@@ -476,6 +482,8 @@ html.native .rate{bottom:calc(var(--ad-h) + var(--nav-h) + 12px)}
 .flagset{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:22px;line-height:1.2}
 .flagset span{cursor:default}
 .flagset em{font-style:normal;font-size:12.5px;color:var(--muted);align-self:center}
+.cmpfr{margin:0}.cmpscore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cmpscore div{display:grid;gap:2px;padding:10px;border-radius:12px;background:var(--been-soft);text-align:center;min-width:0}.cmpscore span{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}.cmpscore b{font-size:20px;font-weight:800}
+.cmplead{margin:0;font-weight:700;font-size:14px}.cmpold{color:var(--muted)}.cmpact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .cmpsub{font-size:13px;font-weight:700;margin:4px 0 0}
 /* Gradovi */
 .cities{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
@@ -940,7 +948,7 @@ html.has-native p.nat-only{display:flex!important}
 .yr-bars i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:yrbar 6s linear forwards}
 @keyframes yrbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .yr-x{position:absolute;right:10px;top:calc(22px + env(safe-area-inset-top));z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:rgb(255 255 255 / .14);color:#fff;font-size:18px}
-.yr-slide{flex:1;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px 24px 60px;text-align:center;animation:yrin .45s ease}
+.yr-slide{flex:1;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px 24px 104px;text-align:center;animation:yrin .45s ease}
 @keyframes yrin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .yr-k{margin:0;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:rgb(255 255 255 / .75)}
 .yr-big{margin:0;font-size:min(34vw,150px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--pop,#7FEAF5)}
@@ -954,6 +962,13 @@ html.has-native p.nat-only{display:flex!important}
 .yr-slide canvas{width:min(78vw,340px);height:auto}
 .yr-share{position:relative;z-index:3}
 .yr-msg{color:rgb(255 255 255 / .75)}
+.yr-one{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(28px + env(safe-area-inset-bottom));z-index:3;min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid rgb(255 255 255 / .5);background:rgb(255 255 255 / .1);color:#fff;font:inherit;font-weight:800;font-size:15px}
+.yr-one[hidden]{display:none}
+.yr-years{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;max-width:340px}
+.yr-years button{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid rgb(255 255 255 / .35);background:transparent;color:#fff;font:inherit;font-weight:800}
+.yr-years button[aria-pressed="true"]{background:var(--pop,#7FEAF5);color:#06162a;border-color:transparent}
+.yr-money{font-size:min(15vw,68px);letter-spacing:-.03em;overflow-wrap:anywhere}
+.yr-flagbig{font-size:min(36vw,150px);line-height:1}
 .yr-nav{position:absolute;top:80px;bottom:120px;width:35%;border:0;background:transparent;z-index:1}
 .yr-prev{left:0}.yr-next{right:0;width:65%}
 .yrv .s6 ~ .yr-nav{bottom:200px}
@@ -1207,6 +1222,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
   <div class="yr-slide" id="yrSlide" aria-live="polite"></div>
   <button type="button" class="yr-nav yr-prev" id="yrPrev" data-i18n-aria="back" aria-label="Nazad"></button>
   <button type="button" class="yr-nav yr-next" id="yrNext" data-i18n-aria="next" aria-label="Dalje"></button>
+  <button type="button" class="yr-one" id="yrOne" hidden>Podeli ovu sliku</button>
 </div>
 
 <div class="qp" id="qp" role="dialog" aria-modal="true" aria-labelledby="qpTitle" hidden>
@@ -1290,7 +1306,7 @@ const T = {
   pTitle:"Lista želja po prioritetu", pEmpty:"Lista želja je prazna. Označi zvezdicom države koje želiš da posetiš.", prio:"Prioritet", pNext:"sledeće",
   sTitle:"Predlozi", sText:"Neobiđene države blizu onih koje su već na tvojoj mapi.", sNear:"Blizu", sEmpty:"Predlozi se pojavljuju kad označiš bar jednu obiđenu državu.",
   sNoMap:"Predlozi su dostupni kad se učita mapa.", sNone:"Nema predloga: sve države u blizini su već obiđene.", onWishShort:"na listi želja", addWish:"Dodaj na listu želja",
-  qTitle:"Kviz", qIntro:"Deset pitanja, 15 sekundi za svako. Izaberi vrstu kviza.", qFlags:"Zastave", qCaps:"Glavni gradovi", qMix:"Mešano", qShapes:"Oblik države", qShape:"Koja je ovo država?", qShapeAria:"Obris države", qFlag:"Čija je ovo zastava?", qFlagAria:"Zastava",
+  pdfBtn:"Izvezi dnevnik u PDF", pdfTitle:"Moj putni dnevnik", pdfFile:"moj-putni-dnevnik.pdf", pdfC:"država", pdfT:"putovanja", pdfG:"gradova", pdfK:"kontinenata", pdfD:"dana na putu", pdfEmpty:"Još nema upisanih putovanja.", cmpFriends:"Prijatelji", cmpMatch:"Poklapanje", cmpScore:"Država", cmpConts:"Kontinenata", cmpLeadMe:"Vodiš za {n}. Samo nastavi!", cmpLeadThem:"{f} vodi za {n}. Vreme je za put!", cmpLeadTie:"Izjednačeno! Ko će prvi dalje?", cmpWishNext:"Sledeće zajedno: oboje želite", cmpAsk:"{f} je bio/la tamo, a ti želiš: pitaj za savete", cmpTell:"Ti si bio/la tamo, a {f} želi: preporuči mesta", cmpOld:"Kod koji si dobio/la ({f}) je star {n} dana. Zamoli za novi da vidiš šta je novo.", cmpImg:"Podeli kao sliku", cmpRemove:"Ukloni prijatelja ({f})", cmpFile:"poredjenje-mapa.png", yrOne:"Podeli ovu sliku", yrS1:"Države: {c} · Gradovi: {n}", yrPick:"Izaberi godinu", yrDaysK:"Dana na putu", yrDaysU:" dana", yrDaysS:"Najduže: {c}, {n}", yrCostK:"Potrošeno na putovanja", yrCostS:"Putovanja sa upisanim troškom: {n}", yrTopK:"Omiljena država", yrTopS:"{n} putovanja ove godine", qRegion:"Region", qWorld:"Ceo svet", qTime:"Brza runda", qTimeHint:"Što više tačnih za 60 sekundi", qBestT:"Najbolje: {s} tačnih", qTimeOf:"tačnih za 60 sekundi", qTimeProg:"Tačnih: {s}", qAcc:"Tačnost", qTitle:"Kviz", qIntro:"Deset pitanja, 15 sekundi za svako. Izaberi vrstu kviza.", qFlags:"Zastave", qCaps:"Glavni gradovi", qMix:"Mešano", qShapes:"Oblik države", qShape:"Koja je ovo država?", qShapeAria:"Obris države", qFlag:"Čija je ovo zastava?", qFlagAria:"Zastava",
   toTop:"Na vrh", grpAria:"Prikaži države: {c}", sortLbl:"Redosled", sortAz:"Abecedno", sortYear:"Po godini posete", sortPrio:"Po prioritetu",
   remind:"Dodato je 10 novih oznaka. Sačuvaj rezervnu kopiju podataka.", remindBtn:"Sačuvaj kopiju",
   stTitle:"Statistika", stArea:"površine sveta", stPop:"stanovništva sveta", stConts:"kontinenata", stTrips:"putovanja", stCities:"gradova", stFirst:"prvo putovanje", stTop:"najviše putovanja", stByYear:"Putovanja po godinama", stNoTrips:"Upiši putovanja u Dnevnik i ovde će se pojaviti godine.",
@@ -1305,7 +1321,7 @@ const T = {
   cmpQr:"QR kod", cmpJump:"Uporedi", shareBtn:"Podeli", shareMenuAria:"Šta želiš da podeliš?", shareFlatS:"ravna mapa sveta, slika za objavu", shareGlobeS:"globus kako ga sada vidiš", shareStoryS:"9:16 za Instagram ili WhatsApp status", qpT:"Koje države su već iza tebe?", natOnly:"Radi u Android aplikaciji.", meTabs:"Delovi stranice Ja", meStats:"Statistika", cmpInvite:"Pozovi prijatelja", cmpMore:"Imaš kod od prijatelja ili ti treba tvoj kod?", jEmptyT:"Ovako izgleda tvoj dnevnik", a11yMap:"Mapa sveta: obiđeno {b} od 195 država ({p}%), na listi želja je {w}.", a11yList:"Obiđene: {c}.", a11yMore:" i još {n}", a11yHow:"Države možeš da označiš i preko liste ispod mape ili dugmeta Brzo označi države.", yrOpenT:"Tvoja {y}", yrOpenS:"Godišnji pregled tvojih putovanja", yrHello:"Godišnji pregled", yrIntro:"Ovako je izgledala tvoja godina na putu. Dodirni desno za dalje.", yrCountriesK:"Obiđene države", yrFresh:"od toga {n} prvi put", yrNoFresh:"sve su ti već bile poznate", yrTripsK:"Putovanja", yrCities:"i {n} gradova", yrContsK:"Kontinenti", yrTotal:"Ukupno obiđeno: {n} država, {p}% sveta.", yrQuizK:"Dana u kvizu", yrQuizS:"Znanje o svetu raste.", yrMapK:"Tvoja mapa {y}.", yrShare:"Podeli kao priču", yrStoryK:"MOJA GODINA NA PUTU", yrStC:"država", yrStN:"novih", yrStT:"putovanja", yrStG:"gradova", yrFile:"moja-{y}-putovanja.png", wishT:"Predlog sa liste želja", wishHint:"Prvog u mesecu javi koje države sa liste želja je tada najlepše posetiti.", wishTitle:"Gde ovog meseca? 🌍", wishBody:"Sada je idealno vreme za: {c}.", wishMore:" i još {n}", wishSet:"Predlog sa liste želja je uključen.", qpP:"Dodirni države koje želiš da označiš kao obiđene. Uvek možeš da dodaš još kasnije.", qpSearch:"Pretraži državu", qpDone:"Gotovo", qpClose:"Izađi", qpOpen:"Brzo označi države", qpCount:"Obiđeno: {n}", qpNone:"Nema takve države.", cmpQrHint:"Neka prijatelj skenira kod kamerom telefona.", cmpOpened:"Prijateljeva mapa je otvorena — pogledaj poređenje.", cmpMapAria:"Mapa poređenja", cmpLegBoth:"oboje", cmpLegMe:"samo ti", cmpLegThem:"samo {f}",
   remT:"Podsetnik za dnevni kviz", remOff:"Isključen", remOn:"Uključen", remAt:"u", remHint:"Svakog dana te podseti na novi izazov i da ne prekineš niz.", remDenied:"Obaveštenja su isključena za aplikaciju. Uključi ih u podešavanjima telefona.", remSet:"Podsetnik je uključen u {t}.", remTitle:"Dnevni izazov te čeka", remStreak:"Niz od {n} dana je u opasnosti — odigraj današnji kviz!", remNew:"10 pitanja, 15 sekundi za svako. Koliko znaš danas?",
   yearErr:"Upiši godinu od 1900. do {y}.", accT:"Nalog (neobavezno)", accP:"Prijavi se Google nalogom: tvoje države, putovanja i rezultati čuvaju se u oblaku i prenose na novi telefon.", accIn:"Prijavi se preko Google-a", accInWait:"Prijavljivanje…", accInErr:"Prijava nije uspela. Proveri internet i pokušaj ponovo.", accEdit:"Izmeni profil", accOut:"Odjavi se", accFirst:"Ime", accLast:"Prezime", accSave:"Sačuvaj", accCancel:"Otkaži", accSaving:"Čuvanje u oblaku…", accSaved:"Sačuvano u oblaku · {t}", accErr:"Nije sačuvano u oblaku (nema interneta?). Pokušaću ponovo.", accHello:"Prijavljen nalog: {n}. Podaci se čuvaju u oblaku.", accOutDone:"Odjava je uspela. Podaci ostaju na ovom telefonu.", accMerged:"Podaci iz oblaka su spojeni sa podacima na telefonu.", accLoaded:"Podaci su preuzeti iz oblaka.", accDel:"Obriši nalog i podatke iz oblaka", accDelQ:"Nalog i sve kopije u oblaku biće trajno obrisani. Podaci na ovom telefonu ostaju. Ovo se ne može poništiti.", accDelYes:"Obriši trajno", accDelDone:"Nalog je obrisan.", accDelErr:"Brisanje nije uspelo. Proveri internet i pokušaj ponovo.", autoBk:"Automatska rezervna kopija je uključena: Android je čuva na tvom Google nalogu i vraća je kad instaliraš aplikaciju na novom telefonu.", autoRestored:"Podaci su vraćeni iz automatske rezervne kopije.", cmpClear:"Ukloni poređenje",
-  stCaps:"prestonica", stCityList:"Gradovi", cost:"Trošak", costPh:"npr. 850", cur:"Valuta", stampShare:"Podeli pečat", fileStamp:"pecat-putovanja.png", stBudget:"Budžet putovanja", stBudNone:"Upiši trošak putovanja u Dnevnik i ovde ćeš videti ukupan budžet.", stBudTotal:"Ukupno", stBudAvg:"Prosek po putovanju", stBudMax:"Najskuplje", stBudYear:"Najviše potrošeno", stBudN:"Putovanja sa troškom: {n}", tlTitle:"Mapa kroz godine", tlNone:"Upiši godine putovanja u Dnevnik i gledaj kako se tvoja mapa puni.", tlPlay:"Pusti", tlPause:"Pauza", tlYear:"Godina", tlNew:"nove", tlNoYear:"bez upisane godine", stampStory:"Moj pečat",  stCityNone:"Upiši gradove u Dnevnik i ovde će se pojaviti.",
+  stCaps:"prestonica", stCityList:"Gradovi", dFrom:"Od", dTo:"Do", dErr:"Datum „Do“ ne može biti pre datuma „Od“.", stDays:"Dani na putovanjima", stDaysTot:"Ukupno dana", stDaysLong:"Najduže putovanje", stDaysAvg:"Prosečno trajanje", stDaysNone:"Upiši datume putovanja (od–do) u Dnevnik i ovde ćeš videti koliko si dana proveo na putu.", stBudDay:"Prosek po danu", cost:"Trošak", costPh:"npr. 850", cur:"Valuta", stampShare:"Podeli pečat", fileStamp:"pecat-putovanja.png", stBudget:"Budžet putovanja", stBudNone:"Upiši trošak putovanja u Dnevnik i ovde ćeš videti ukupan budžet.", stBudTotal:"Ukupno", stBudAvg:"Prosek po putovanju", stBudMax:"Najskuplje", stBudYear:"Najviše potrošeno", stBudN:"Putovanja sa troškom: {n}", stBudN2:"Putovanja sa datumima: {n}", budIn:"Prikaži u", ratesApprox:"Približan kurs", ratesFrom:"Kurs od {d}", ratesRefresh:"Osveži kurs", ratesOk:"Kurs je osvežen.", ratesErr:"Kurs nije osvežen. Proveri internet.", tlTitle:"Mapa kroz godine", tlNone:"Upiši godine putovanja u Dnevnik i gledaj kako se tvoja mapa puni.", tlPlay:"Pusti", tlPause:"Pauza", tlYear:"Godina", tlNew:"nove", tlNoYear:"bez upisane godine", stampStory:"Moj pečat",  stCityNone:"Upiši gradove u Dnevnik i ovde će se pojaviti.",
   wDanger:"Ne putovati (savet za putovanja)", wRisk:"Preispitajte putovanje (savet za putovanja)", wNote:"Predlozi ne obuhvataju države sa upozorenjem za putovanja (stanje: novembar 2026).",
   mTitle:"Ovog meseca", mText:"Države sa tvoje liste želja kojima je ovo najbolje vreme za posetu.", mNone:"Nijednoj državi sa tvoje liste želja ovo nije najbolje vreme za posetu.", mOther:"Još država kojima je ovo najbolje vreme", privacy:"Politika privatnosti",
   qCap:"Koji je glavni grad ove države?", qCapRev:"Kojoj državi je ovo glavni grad?", qRight:"Tačno.", qWrong:"Netačno. Tačan odgovor: {a}", qNext:"Dalje", qFinish:"Rezultat",
@@ -1363,7 +1379,7 @@ const T = {
   pTitle:"Wish list by priority", pEmpty:"Your wish list is empty. Star the countries you want to visit.", prio:"Priority", pNext:"next",
   sTitle:"Suggestions", sText:"Countries you haven't visited that are close to ones you have.", sNear:"Near", sEmpty:"Suggestions appear once you mark at least one visited country.",
   sNoMap:"Suggestions are available once the map loads.", sNone:"No suggestions: you've visited every country nearby.", onWishShort:"on the wish list", addWish:"Add to wish list",
-  qTitle:"Quiz", qIntro:"Ten questions, 15 seconds each. Pick a quiz type.", qFlags:"Flags", qCaps:"Capitals", qMix:"Mixed", qShapes:"Country shapes", qShape:"Which country is this?", qShapeAria:"Country outline", qFlag:"Whose flag is this?", qFlagAria:"Flag",
+  pdfBtn:"Export journal as PDF", pdfTitle:"My travel journal", pdfFile:"my-travel-journal.pdf", pdfC:"countries", pdfT:"trips", pdfG:"cities", pdfK:"continents", pdfD:"days travelling", pdfEmpty:"No trips written down yet.", cmpFriends:"Friends", cmpMatch:"Match", cmpScore:"Countries", cmpConts:"Continents", cmpLeadMe:"You lead by {n}. Keep going!", cmpLeadThem:"{f} leads by {n}. Time for a trip!", cmpLeadTie:"It's a tie! Who goes next?", cmpWishNext:"Next together: you both want to go", cmpAsk:"Ask {f} for tips: they've been, you want to go", cmpTell:"Recommend to {f}: you've been, they want to go", cmpOld:"{f}'s code is {n} days old. Ask for a new one to see what's changed.", cmpImg:"Share as image", cmpRemove:"Remove {f}", cmpFile:"map-comparison.png", yrOne:"Share this slide", yrS1:"Countries: {c} · Cities: {n}", yrPick:"Pick a year", yrDaysK:"Days travelling", yrDaysU:" days", yrDaysS:"Longest: {c}, {n}", yrCostK:"Spent on travel", yrCostS:"Trips with a cost: {n}", yrTopK:"Favourite country", yrTopS:"{n} trips this year", qRegion:"Region", qWorld:"Whole world", qTime:"Speed round", qTimeHint:"As many right answers as you can in 60 seconds", qBestT:"Best: {s} correct", qTimeOf:"correct in 60 seconds", qTimeProg:"Correct: {s}", qAcc:"Accuracy", qTitle:"Quiz", qIntro:"Ten questions, 15 seconds each. Pick a quiz type.", qFlags:"Flags", qCaps:"Capitals", qMix:"Mixed", qShapes:"Country shapes", qShape:"Which country is this?", qShapeAria:"Country outline", qFlag:"Whose flag is this?", qFlagAria:"Flag",
   toTop:"Back to top", grpAria:"Show countries: {c}", sortLbl:"Order", sortAz:"A–Z", sortYear:"By year visited", sortPrio:"By priority",
   remind:"You've added 10 new marks. Save a backup of your data.", remindBtn:"Save backup",
   stTitle:"Statistics", stArea:"of the world's area", stPop:"of the world's population", stConts:"continents", stTrips:"trips", stCities:"cities", stFirst:"first trip", stTop:"most trips", stByYear:"Trips by year", stNoTrips:"Add trips to the Journal and the years will show up here.",
@@ -1378,7 +1394,7 @@ const T = {
   cmpQr:"QR code", cmpJump:"Compare", shareBtn:"Share", shareMenuAria:"What would you like to share?", shareFlatS:"flat world map, image for a post", shareGlobeS:"the globe as you see it now", shareStoryS:"9:16 for Instagram or WhatsApp status", qpT:"Where have you been?", natOnly:"Works in the Android app.", meTabs:"Sections of the Me page", meStats:"Stats", cmpInvite:"Invite a friend", cmpMore:"Have a friend\'s code or need yours?", jEmptyT:"This is what your journal looks like", a11yMap:"World map: you have visited {b} of 195 countries ({p}%), {w} are on your wish list.", a11yList:"Visited: {c}.", a11yMore:" and {n} more", a11yHow:"You can also mark countries with the list below the map or the Quick-mark countries button.", yrOpenT:"Your {y}", yrOpenS:"Your year of travel in review", yrHello:"Year in review", yrIntro:"Here is what your year on the road looked like. Tap right to continue.", yrCountriesK:"Countries you visited", yrFresh:"{n} of them for the first time", yrNoFresh:"you had been to all of them before", yrTripsK:"Trips", yrCities:"and {n} cities", yrContsK:"Continents", yrTotal:"In total you have visited {n} countries, {p}% of the world.", yrQuizK:"Days of quiz", yrQuizS:"Your world knowledge is growing.", yrMapK:"Your {y} map", yrShare:"Share as a story", yrStoryK:"MY YEAR OF TRAVEL", yrStC:"countries", yrStN:"new", yrStT:"trips", yrStG:"cities", yrFile:"my-{y}-travels.png", wishT:"Wish-list suggestion", wishHint:"On the 1st of each month, see which wish-list countries are best to visit then.", wishTitle:"Where to this month? 🌍", wishBody:"Now is a great time for: {c}.", wishMore:" and {n} more", wishSet:"Wish-list suggestion is on.", qpP:"Tap the countries you\'ve visited. You can always add more later.", qpSearch:"Search for a country", qpDone:"Done", qpClose:"Close", qpOpen:"Quick-mark countries", qpCount:"Visited: {n}", qpNone:"No such country.", cmpQrHint:"Let your friend scan it with their phone camera.", cmpOpened:"Your friend's map is open — see the comparison.", cmpMapAria:"Comparison map", cmpLegBoth:"both", cmpLegMe:"only you", cmpLegThem:"only {f}",
   remT:"Daily quiz reminder", remOff:"Off", remOn:"On", remAt:"at", remHint:"A daily nudge for the new challenge so your streak doesn't break.", remDenied:"Notifications are off for the app. Turn them on in your phone settings.", remSet:"Reminder set for {t}.", remTitle:"Your daily challenge is waiting", remStreak:"Your {n}-day streak is at risk — play today's quiz!", remNew:"10 questions, 15 seconds each. How much do you know today?",
   yearErr:"Enter a year from 1900 to {y}.", accT:"Account (optional)", accP:"Sign in with Google: your countries, trips and scores are kept in the cloud and move with you to a new phone.", accIn:"Sign in with Google", accInWait:"Signing in…", accInErr:"Sign-in failed. Check your connection and try again.", accEdit:"Edit profile", accOut:"Sign out", accFirst:"First name", accLast:"Last name", accSave:"Save", accCancel:"Cancel", accSaving:"Saving to the cloud…", accSaved:"Saved to the cloud · {t}", accErr:"Not saved to the cloud (offline?). Will retry.", accHello:"Signed in as {n}. Your data is kept in the cloud.", accOutDone:"Signed out. Your data stays on this phone.", accMerged:"Cloud data was merged with the data on this phone.", accLoaded:"Your data was loaded from the cloud.", accDel:"Delete account and cloud data", accDelQ:"Your account and all cloud copies will be permanently deleted. Data on this phone stays. This can't be undone.", accDelYes:"Delete permanently", accDelDone:"Account deleted.", accDelErr:"Couldn't delete. Check your connection and try again.", autoBk:"Automatic backup is on: Android keeps it in your Google account and restores it when you install the app on a new phone.", autoRestored:"Your data was restored from the automatic backup.", cmpClear:"Clear comparison",
-  stCaps:"capitals", stCityList:"Cities", cost:"Cost", costPh:"e.g. 850", cur:"Currency", stampShare:"Share stamp", fileStamp:"travel-stamp.png", stBudget:"Travel budget", stBudNone:"Add the cost of your trips in the Journal to see your total budget here.", stBudTotal:"Total", stBudAvg:"Average per trip", stBudMax:"Most expensive", stBudYear:"Biggest year", stBudN:"Trips with a cost: {n}", tlTitle:"Map through the years", tlNone:"Add trip years in the Journal and watch your map fill up.", tlPlay:"Play", tlPause:"Pause", tlYear:"Year", tlNew:"new", tlNoYear:"without a year", stampStory:"My stamp",  stCityNone:"Add cities to your Journal and they'll show up here.",
+  stCaps:"capitals", stCityList:"Cities", dFrom:"From", dTo:"To", dErr:"The “To” date can’t be before the “From” date.", stDays:"Days travelling", stDaysTot:"Total days", stDaysLong:"Longest trip", stDaysAvg:"Average length", stDaysNone:"Add trip dates (from–to) in the Journal to see how many days you have spent travelling.", stBudDay:"Average per day", cost:"Cost", costPh:"e.g. 850", cur:"Currency", stampShare:"Share stamp", fileStamp:"travel-stamp.png", stBudget:"Travel budget", stBudNone:"Add the cost of your trips in the Journal to see your total budget here.", stBudTotal:"Total", stBudAvg:"Average per trip", stBudMax:"Most expensive", stBudYear:"Biggest year", stBudN:"Trips with a cost: {n}", stBudN2:"Trips with dates: {n}", budIn:"Show in", ratesApprox:"Approximate rates", ratesFrom:"Rates from {d}", ratesRefresh:"Update rates", ratesOk:"Rates updated.", ratesErr:"Couldn’t update rates. Check your connection.", tlTitle:"Map through the years", tlNone:"Add trip years in the Journal and watch your map fill up.", tlPlay:"Play", tlPause:"Pause", tlYear:"Year", tlNew:"new", tlNoYear:"without a year", stampStory:"My stamp",  stCityNone:"Add cities to your Journal and they'll show up here.",
   wDanger:"Do not travel (travel advisory)", wRisk:"Reconsider travel (travel advisory)", wNote:"Suggestions leave out countries with a travel warning (as of November 2026).",
   mTitle:"This month", mText:"Countries on your wish list that are best to visit right now.", mNone:"None of the countries on your wish list are at their best this month.", mOther:"More countries at their best right now", privacy:"Privacy policy",
   qCap:"What is the capital of this country?", qCapRev:"Which country has this capital?", qRight:"Correct.", qWrong:"Not quite. Correct answer: {a}", qNext:"Next", qFinish:"See result",
@@ -2000,6 +2016,10 @@ function journalHTML(code, where){
       <label for="${id}-y">${t("year")}<input id="${id}-y" data-j="year" data-code="${code}" data-i="${i}" inputmode="numeric" maxlength="4" placeholder="2024" value="${esc(n.year)}"></label>
       <label for="${id}-c">${t("cities")}<input id="${id}-c" data-j="cities" data-code="${code}" data-i="${i}" placeholder="${t("citiesPh")}" value="${esc(n.cities)}"></label>
     </div>
+    <div class="jrow jdates">
+      <label for="${id}-f">${t("dFrom")}<input id="${id}-f" type="date" data-j="from" data-code="${code}" data-i="${i}" min="1900-01-01" max="${new Date().getFullYear()}-12-31" value="${esc(n.from)}"></label>
+      <label for="${id}-t">${t("dTo")}<input id="${id}-t" type="date" data-j="to" data-code="${code}" data-i="${i}" min="${esc(n.from || "1900-01-01")}" max="${new Date().getFullYear()}-12-31" value="${esc(n.to)}"></label>
+    </div><small class="jdays" data-jdays="${key}">${tripDays(n) ? daysTxt(tripDays(n)) : ""}</small>
     <div class="jrow jcost">
       <label for="${id}-k">${t("cost")}<input id="${id}-k" data-j="cost" data-code="${code}" data-i="${i}" inputmode="decimal" maxlength="10" placeholder="${t("costPh")}" value="${esc(n.cost)}"></label>
       <label for="${id}-u">${t("cur")}<select id="${id}-u" data-j="cur" data-code="${code}" data-i="${i}">${CURS.map(c=>`<option ${c===(n.cur||curDef()) ? "selected" : ""}>${c}</option>`).join("")}</select></label>
@@ -2016,7 +2036,10 @@ function moreHTML(code, where){ return (isBeen(code) ? journalHTML(code, where) 
 
 /* ---------- putovanja (više po državi) i prioriteti ---------- */
 const tripsOf = code => (notes[code] && Array.isArray(notes[code].trips)) ? notes[code].trips : [];
-const tripFilled = tr => !!(tr && (tr.year || tr.cities || tr.note || tr.cost || (tr.ph && tr.ph.length)));
+const tripFilled = tr => !!(tr && (tr.year || tr.cities || tr.note || tr.cost || tr.from || (tr.ph && tr.ph.length)));
+// trajanje putovanja: datumi od–do (oba dana se računaju)
+const ISO_D = /^\d{4}-\d\d-\d\d$/;
+const tripDays = tr => { if(!tr || !ISO_D.test(tr.from||"")) return 0; const a = Date.parse(tr.from + "T12:00:00Z"), b = ISO_D.test(tr.to||"") ? Date.parse(tr.to + "T12:00:00Z") : a; const d = Math.round((b - a)/864e5) + 1; return d >= 1 && d <= 3650 ? d : 0; };
 // budžet putovanja: iznos i valuta po putovanju
 const CURS = ["EUR","RSD","USD","GBP","CHF","BAM","MKD","HUF","CZK","PLN","SEK","NOK","DKK","TRY","JPY","CAD","AUD"];
 const curDef = () => { try{ const c = localStorage.getItem("atlas-cur"); if(CURS.includes(c)) return c; }catch(e){} return lang==="en" ? "EUR" : "EUR"; };
@@ -2042,6 +2065,7 @@ function normNotes(raw){            // prihvata i stari oblik {year, cities, not
       if(x.year) o.year = String(x.year).replace(/\D/g,"").slice(0,4);
       if(x.cities) o.cities = String(x.cities).slice(0,300);
       if(x.note) o.note = String(x.note).slice(0,5000);
+      if(ISO_D.test(x.from||"") && !isNaN(Date.parse(x.from))){ o.from = x.from; if(ISO_D.test(x.to||"") && x.to >= x.from && !isNaN(Date.parse(x.to))) o.to = x.to; if(!o.year) o.year = x.from.slice(0,4); }
       const cost = costNum(x.cost); if(cost){ o.cost = cost; o.cur = CURS.includes(x.cur) ? x.cur : "EUR"; }
       if(Array.isArray(x.ph)){ const ph = [...new Set(x.ph.filter(id=>typeof id==="string" && PH_ID.test(id)))]; if(ph.length) o.ph = ph;
         if(ph.length && x.pd && typeof x.pd==="object"){ const pd = {}; for(const id of ph) if(/^\d{4}-\d\d-\d\d$/.test(x.pd[id]||"")) pd[id] = x.pd[id]; if(Object.keys(pd).length) o.pd = pd; } }
@@ -2113,6 +2137,7 @@ function renderJournal(){
   if(jStart && isBeen(jStart)) html += `<div class="jnew">${journalHTML(jStart, "n")}</div>`;
   if(!entries.length){ box.innerHTML = html + (jStart ? "" : `<p class="emptyp">${t("jEmpty")}</p>`); return; }
   html += `<p class="secp">${fill(t("jSum"), {t:entries.length, c:new Set(entries.map(e=>e.c.code)).size})}${missing ? " · " + fill(t("jMissing"), {n:missing, d: lang==="en" ? (missing===1 ? "country" : "countries") : srPl(missing, "država", "države", "država")}) : ""}</p>`;
+  if(downloads) html += `<p class="jpdf"><button type="button" class="savebtn" data-jpdf>📄 ${t("pdfBtn")}</button></p>`;
   const years = [...new Set(entries.map(e=>e.tr.year || ""))].sort((a,b)=> a==="" ? 1 : b==="" ? -1 : b.localeCompare(a));
   for(const y of years){
     const es = entries.filter(e=>(e.tr.year||"")===y), fresh = y ? Object.values(first).filter(v=>v===y).length : 0;
@@ -2214,7 +2239,12 @@ function quizBest(mode, pts){
   return b[mode] || 0;
 }
 // najbolji rezultat u bilo kojoj vrsti kviza i da li je bilo kviza bez greške (za dostignuća)
-const Q_MODES = ["flags","caps","mix","shape","daily"];
+const Q_MODES = ["flags","caps","mix","shape","daily","time"];
+// kviz po regionima: "" = ceo svet; rezultati se čuvaju posebno, npr. "flags.E"
+const Q_REGS = ["","E","A","F","N","S","O"], Q_TIME = 60000;
+const quizReg = () => { try{ const r = localStorage.getItem("atlas-qreg") || ""; return Q_REGS.includes(r) ? r : ""; }catch(e){ return ""; } };
+const qKey = (m, r) => r && m !== "daily" ? m + "." + r : m;
+const Q_KEY = /^(flags|caps|mix|shape|daily|time)(\.[EAFNSO])?$/;
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 function dailyData(){ let o = {}; try{ o = JSON.parse(localStorage.getItem("atlas-quiz-daily") || "{}") || {}; }catch(e){} return o && typeof o==="object" ? o : {}; }
 function dailyStreak(){
@@ -2243,7 +2273,7 @@ function startDaily(){
   const slots = sh(["flag","flag","flag","cap","cap","capRev","capRev","shape","shape","shape"]);
   const order = sh(base), used = new Set();
   quizStop();
-  Object.assign(quiz, {mode:"daily", i:0, score:0, points:0, ms:0, ans:null, left:Q_LIMIT, last:0, recorded:false});
+  Object.assign(quiz, {mode:"daily", reg:"", timed:false, lim:Q_LIMIT, i:0, score:0, points:0, ms:0, ans:null, left:Q_LIMIT, last:0, recorded:false});
   quiz.qs = slots.map((type, i)=>{
     if(type==="flag" && !flagSupport()) type = i%2 ? "cap" : "capRev";
     if(type==="shape" && !shapeSupport()) type = i%2 ? "capRev" : "cap";
@@ -2264,7 +2294,7 @@ function quizData(){
 function mergeQuiz(q){
   if(!q || typeof q!=="object") return false;
   const cur = quizData(), src = q.points && typeof q.points==="object" ? q.points : {}; let ch = false;
-  for(const m of Q_MODES){ const v = Math.round(+src[m]); if(Number.isFinite(v) && v>0 && v<=2000 && v>(+cur.points[m]||0)){ cur.points[m] = v; ch = true; } }
+  for(const m of Object.keys(src).filter(k=>Q_KEY.test(k))){ const v = Math.round(+src[m]); if(Number.isFinite(v) && v>0 && v<=2000 && v>(+cur.points[m]||0)){ cur.points[m] = v; ch = true; } }
   if(q.perfect===true && !cur.perfect){ cur.perfect = true; ch = true; }
   if(q.daily && typeof q.daily==="object"){
     for(const [k, v] of Object.entries(q.daily)){ const n = Math.round(+v); if(/^\d{4}-\d{2}-\d{2}$/.test(k) && Number.isFinite(n) && n>=0 && n<=2000 && !(cur.daily[k]>=n)){ cur.daily[k] = n; ch = true; } }
@@ -2279,20 +2309,29 @@ function quizStats(){
 }
 const fmtTime = ms => { const s = Math.round(ms/1000); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
 const quizLive = () => !!quiz.mode && quiz.i < quiz.qs.length && quiz.ans === null;
-function quizStop(){ if(quiz.tick){ clearInterval(quiz.tick); quiz.tick = null; if(quizLive()) quiz.left = Math.max(0, quiz.left - (performance.now() - quiz.t0)); } }
+function quizStop(){ clearTimeout(quiz.adv); quiz.adv = null; if(quiz.tick){ clearInterval(quiz.tick); quiz.tick = null; if(quizLive() || (quiz.timed && quiz.mode && quiz.i < quiz.qs.length)) quiz.left = Math.max(0, quiz.left - (performance.now() - quiz.t0)); } if(quiz.timed && quiz.mode && quiz.i < quiz.qs.length && quiz.ans !== null){ quiz.i++; quiz.ans = null; } }
+function quizTimeUp(){ clearInterval(quiz.tick); quiz.tick = null; clearTimeout(quiz.adv); quiz.adv = null; quiz.left = 0; quiz.ms = Q_TIME; quiz.i = quiz.qs.length; quiz.ans = null; renderQuiz(); }
 function quizRun(){               // sat ide samo dok je pitanje na ekranu
   if(quiz.tick || !quizLive() || ui.page !== "quiz") return;
   quiz.t0 = performance.now();
+  const lim = quiz.lim || Q_LIMIT;
   const paint = () => {
     const left = Math.max(0, quiz.left - (performance.now() - quiz.t0)), bar = $("qbar"), sec = $("qsec");
-    if(bar){ bar.style.width = (left/Q_LIMIT*100) + "%"; bar.classList.toggle("low", left < 5000); }
+    if(bar){ bar.style.width = (left/lim*100) + "%"; bar.classList.toggle("low", left < (quiz.timed ? 10000 : 5000)); }
     if(sec) sec.textContent = Math.ceil(left/1000) + " s";
-    if(left <= 0) quizAnswer("");
+    if(left <= 0){ if(quiz.timed) quizTimeUp(); else quizAnswer(""); }
   };
   paint(); quiz.tick = setInterval(paint, 100);
 }
 function quizAnswer(code){
   if(!quizLive()) return;
+  if(quiz.timed){               // brza runda: sat ide dalje, posle kratke potvrde sledeće pitanje
+    quiz.ans = code; quiz.last = 0; quiz.na = (quiz.na||0) + 1;
+    if(code === quiz.qs[quiz.i].code){ quiz.score++; quiz.points++; quiz.last = 1; }
+    renderQuiz();
+    quiz.adv = setTimeout(()=>{ quiz.adv = null; if(!quiz.timed || !quiz.mode || ui.page !== "quiz") return; quiz.i++; quiz.ans = null; if(quiz.i >= quiz.qs.length) quizTimeUp(); else renderQuiz(); }, code === quiz.qs[quiz.i].code ? 350 : 900);
+    return;
+  }
   const left = quiz.tick ? Math.max(0, quiz.left - (performance.now() - quiz.t0)) : quiz.left;
   clearInterval(quiz.tick); quiz.tick = null;
   quiz.left = left; quiz.ms += Q_LIMIT - left; quiz.ans = code; quiz.last = 0;
@@ -2300,16 +2339,21 @@ function quizAnswer(code){
   renderQuiz();
 }
 // Svaka igra ima seme: isto seme + isti režim = ista pitanja, pa se rezultat može poslati prijatelju na duel.
-function startQuiz(mode, seed, duel){
+function startQuiz(mode, seed, duel, world){
   seed = /^[a-z0-9]{6,12}$/.test(seed||"") ? seed : Math.random().toString(36).slice(2,10).padEnd(8,"0");
-  const rnd = seeded("duel-" + mode + "-" + seed), shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const reg = duel || world ? "" : quizReg(), inReg = c => !reg || c.cont === reg;
+  const rnd = seeded("duel-" + mode + "-" + seed + (reg ? "-" + reg : "")), shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
   const SORTED = COUNTRIES.slice().sort((a,b)=>a.code<b.code ? -1 : 1);
   const caps = n => Array.from({length:n}, (_, i) => i%2 ? "capRev" : "cap");
   // mešano: uvek 5 zastava i 5 glavnih gradova, izmešanim redom
-  const types = shuffle(mode==="shape" ? Array(10).fill("shape") : mode==="flags" ? Array(10).fill("flag") : mode==="caps" ? caps(10) : flagSupport() ? [...Array(5).fill("flag"), ...caps(5)] : caps(10));
-  const pool = shuffle(SORTED.filter(c=>INFO[c.code] && (mode!=="shape" || shapeOf(c.code)))).slice(0,10);
+  const N = mode==="time" ? 80 : 10;
+  const mixT = () => { const o = ["cap","capRev"]; if(flagSupport()) o.push("flag", "flag"); return o; };
+  const types = mode==="time" ? Array.from({length:N}, ()=>{ const o = mixT(); return o[Math.floor(rnd()*o.length)]; }) : shuffle(mode==="shape" ? Array(10).fill("shape") : mode==="flags" ? Array(10).fill("flag") : mode==="caps" ? caps(10) : flagSupport() ? [...Array(5).fill("flag"), ...caps(5)] : caps(10));
+  let pool = shuffle(SORTED.filter(c=>INFO[c.code] && inReg(c) && (mode!=="shape" || shapeOf(c.code))));
+  if(mode==="time"){ const all = pool.slice(); while(pool.length < N) pool = pool.concat(shuffle(all)); }
+  pool = pool.slice(0, N);
   quizStop(); duelPending = null;
-  Object.assign(quiz, {mode, i:0, score:0, points:0, ms:0, ans:null, left:Q_LIMIT, last:0, recorded:false, seed, duel: duel || null, challenge:false});
+  Object.assign(quiz, {mode, reg, na:0, timed: mode==="time", lim: mode==="time" ? Q_TIME : Q_LIMIT, i:0, score:0, points:0, ms:0, ans:null, left: mode==="time" ? Q_TIME : Q_LIMIT, last:0, recorded:false, seed, duel: duel || null, challenge:false});
   quiz.qs = pool.map((c, i)=>{
     const type = types[i];
     const ok = x => x.code!==c.code && INFO[x.code] && INFO[x.code].cap!==INFO[c.code].cap;
@@ -2317,6 +2361,7 @@ function startQuiz(mode, seed, duel){
     if(same.length < 3) same = same.concat(shuffle(SORTED.filter(x=>x.cont!==c.cont && ok(x))).slice(0, 3-same.length));
     return {type, code:c.code, opts: shuffle([c.code, ...same.map(x=>x.code)])};
   });
+  if(mode==="time"){ for(let k=1;k<quiz.qs.length;k++) if(quiz.qs[k].code===quiz.qs[k-1].code){ const j = (k+1) % quiz.qs.length; [quiz.qs[k], quiz.qs[j]] = [quiz.qs[j], quiz.qs[k]]; } }
   renderQuiz();
 }
 // Duel: "AQ1.<seme>.<režim>.<poeni>.<tačnih>[.<ime>]" — prijatelj dobija ista pitanja i vidi oba rezultata.
@@ -2372,34 +2417,38 @@ function myQuizHTML(){
 function renderQuiz(){
   const box = $("tab-quiz"), max = 10*(Q_BASE+Q_BONUS);
   if(!quiz.mode){
-    const modes = [["flags", t("qFlags")], ["caps", t("qCaps")], ["shape", t("qShapes")], ["mix", t("qMix")]].filter(m=>(m[0]!=="flags" || flagSupport()) && (m[0]!=="shape" || shapeSupport()));
+    const reg = quizReg();
+    const regs = `<div class="qregs" role="group" aria-label="${t("qRegion")}"><span>${t("qRegion")}</span><div class="pk-chips">${Q_REGS.map(r=>`<button type="button" class="pk-chip" data-qreg="${r}" aria-pressed="${r===reg}">${r ? C[r] : t("qWorld")}</button>`).join("")}</div></div>`;
+    const modes = [["flags", t("qFlags")], ["caps", t("qCaps")], ["shape", t("qShapes")], ["mix", t("qMix")], ["time", t("qTime")]].filter(m=>(m[0]!=="flags" || flagSupport()) && (m[0]!=="shape" || shapeSupport()));
     const dd = dailyData()[dayKey()], streak = dailyStreak();
     const dayTxt = new Intl.DateTimeFormat(lang==="en" ? "en-GB" : "sr-Latn", {day:"numeric", month:"long"}).format(new Date());
     const stTxt = [streakTxt(streak), bestTxtD(dailyBest())].filter(Boolean).join(" · ");
     const daily = `<div class="daily"><div class="drow"><strong>${t("dTitle")} · ${esc(dayTxt)}</strong>${stTxt ? `<small>${esc(stTxt)}</small>` : ""}</div>
       ${dd!=null ? `<div class="drow"><span class="dres">${fill(t("dDone"), {s:nf.format(dd)})}</span><small>${t("dTomorrow")}</small></div>`
         : `<small>${t("dText")}</small><div class="drow"><span></span><button type="button" class="onb-next" data-daily>${t("dPlay")}</button></div>`}</div>`;
-    box.innerHTML = `<h2 class="sech">${t("qTitle")}</h2>${duelCardHTML()}${daily}${duelPending ? "" : duelInviteHTML()}${myQuizHTML()}<p class="secp">${t("qIntro")}</p><div class="qmodes">` +
-      modes.map(([m,l])=>{ const b = quizBest(m); return `<button type="button" class="qmode" data-qmode="${m}"><strong>${l}</strong><small>${b ? fill(t("qBest"), {s:nf.format(b)}) : t("qNoBest")}</small></button>`; }).join("") +
+    box.innerHTML = `<h2 class="sech">${t("qTitle")}</h2>${duelCardHTML()}${daily}${duelPending ? "" : duelInviteHTML()}${myQuizHTML()}<p class="secp">${t("qIntro")}</p>${regs}<div class="qmodes">` +
+      modes.map(([m,l])=>{ const b = quizBest(qKey(m, reg)); return `<button type="button" class="qmode${m==="time" ? " qtimem" : ""}" data-qmode="${m}"><strong>${m==="time" ? "⏱ " : ""}${l}</strong><small>${m==="time" ? (b ? fill(t("qBestT"), {s:nf.format(b)}) : t("qTimeHint")) : b ? fill(t("qBest"), {s:nf.format(b)}) : t("qNoBest")}</small></button>`; }).join("") +
       `</div><p class="secp qrules">${fill(t("qRules"), {b:Q_BASE, x:Q_BONUS, s:Q_LIMIT/1000})}</p>`;
     return;
   }
   if(quiz.i >= quiz.qs.length){
-    const before = quizBest(quiz.mode), best = quizBest(quiz.mode, quiz.points);
+    const qk = qKey(quiz.mode, quiz.reg), before = quizBest(qk), best = quizBest(qk, quiz.points);
     if(!quiz.recorded){
       quiz.recorded = true;
-      if(quiz.score===quiz.qs.length) try{ localStorage.setItem("atlas-quiz-perfect", "1"); }catch(e){}
-      if(quiz.score >= 8) reviewMoment("quiz");
+      if(!quiz.timed && quiz.score===quiz.qs.length) try{ localStorage.setItem("atlas-quiz-perfect", "1"); }catch(e){}
+      if(quiz.timed ? quiz.score >= 15 : quiz.score >= 8) reviewMoment("quiz");
       if(quiz.mode==="daily"){ const dd = dailyData(); if(dd[dayKey()]==null){ dd[dayKey()] = quiz.points; try{ localStorage.setItem("atlas-quiz-daily", JSON.stringify(dd)); }catch(e){} } }
       announce = true; renderAch(); changed();
     }
-    box.innerHTML = `<h2 class="sech">${t("qTitle")}</h2><div class="qcard qend"><div class="qbig">${nf.format(quiz.points)}</div><p class="qof">${fill(t("qOf"), {n:nf.format(max)})}</p>
-      <div class="qstats"><div><b>${quiz.score}/${quiz.qs.length}</b><span>${t("qCorrect")}</span></div><div><b>${fmtTime(quiz.ms)}</b><span>${t("qTimeUsed")}</span></div></div>
+    const answered = quiz.timed ? (quiz.na||0) : quiz.qs.length;
+    const regTag = quiz.reg ? `<p class="qof">${esc(C[quiz.reg])}</p>` : "";
+    box.innerHTML = `<h2 class="sech">${t("qTitle")}</h2><div class="qcard qend">${quiz.timed ? `<div class="qbig">${quiz.score}</div><p class="qof">${t("qTimeOf")}</p>` : `<div class="qbig">${nf.format(quiz.points)}</div><p class="qof">${fill(t("qOf"), {n:nf.format(max)})}</p>`}${regTag}
+      <div class="qstats">${quiz.timed ? `<div><b>${quiz.score}/${answered}</b><span>${t("qCorrect")}</span></div><div><b>${answered ? Math.round(quiz.score/answered*100) : 0}%</b><span>${t("qAcc")}</span></div>` : `<div><b>${quiz.score}/${quiz.qs.length}</b><span>${t("qCorrect")}</span></div><div><b>${fmtTime(quiz.ms)}</b><span>${t("qTimeUsed")}</span></div>`}</div>
       ${duelResultHTML()}
-      <p class="secp">${quiz.points > before && quiz.points > 0 ? t("qNewBest") : fill(t("qBest"), {s:nf.format(best)})}</p>
+      <p class="secp">${quiz.points > before && quiz.points > 0 ? t("qNewBest") : fill(t(quiz.timed ? "qBestT" : "qBest"), {s:nf.format(best)})}</p>
       ${quiz.mode==="daily" ? `<p class="secp">${t("dTomorrow")}${dailyStreak() ? " " + esc(streakTxt(dailyStreak())) : ""}${dailyBest() ? " · " + esc(bestTxtD(dailyBest())) : ""}</p>` : ""}
       <div class="qrow">${quiz.mode==="daily" ? "" : `<button type="button" class="onb-next" data-qmode="${quiz.mode}">${t("qAgain")}</button>`}<button type="button" class="onb-back" data-qquit>${t("qOther")}</button></div>
-      ${DUEL_MODES.includes(quiz.mode) ? `<button type="button" class="savebtn primary qduel-btn" data-qduel>⚔️ ${t(quiz.duel ? "dlBack" : "dlChallenge")}</button>` : ""}</div>`;
+      ${DUEL_MODES.includes(quiz.mode) && !quiz.reg ? `<button type="button" class="savebtn primary qduel-btn" data-qduel>⚔️ ${t(quiz.duel ? "dlBack" : "dlChallenge")}</button>` : ""}</div>`;
     return;
   }
   const q = quiz.qs[quiz.i], c = BY_CODE[q.code], done = quiz.ans !== null;
@@ -2408,12 +2457,16 @@ function renderQuiz(){
   const sh = q.type==="shape" ? shapeOf(q.code) : null;
   const subject = sh ? `<svg class="qshape" viewBox="${sh.vb}" role="img" aria-label="${t("qShapeAria")}"><path d="${sh.d}"/></svg>` : q.type==="flag" ? `<div class="qflag" aria-label="${t("qFlagAria")}">${c.flag}</div>` : `<div class="qsubj">${q.type==="cap" ? c.name : L(INFO[q.code],"cap")}</div>`;
   const fb = !done ? "" : quiz.ans===q.code ? `${t("qRight")} <b>+${quiz.last}</b>` : quiz.ans==="" ? t("qTimeout") + " " + fill(t("qAnswer"), {a: label(q.code)}) : fill(t("qWrong"), {a: label(q.code)});
-  box.innerHTML = `<div class="qtop"><span>${fill(t("qProg"), {i:quiz.i+1, n:quiz.qs.length})}</span><span class="qpts">${nf.format(quiz.points)} ${t("qPts")}</span><button type="button" class="link" data-qquit>${t("qQuit")}</button></div>
-    <div class="qclock"><div class="qtime" role="presentation"><i id="qbar" style="width:${quiz.left/Q_LIMIT*100}%"></i></div><span id="qsec">${Math.ceil(quiz.left/1000)} s</span></div>
+  const lim = quiz.lim || Q_LIMIT;
+  const live = quiz.timed && quiz.tick ? Math.max(0, quiz.left - (performance.now() - quiz.t0)) : quiz.left;
+  box.innerHTML = `<div class="qtop"><span>${quiz.timed ? fill(t("qTimeProg"), {s:quiz.score}) : fill(t("qProg"), {i:quiz.i+1, n:quiz.qs.length})}</span>${quiz.timed ? "" : `<span class="qpts">${nf.format(quiz.points)} ${t("qPts")}</span>`}<button type="button" class="link" data-qquit>${t("qQuit")}</button></div>
+    <div class="qclock"><div class="qtime" role="presentation"><i id="qbar" style="width:${live/lim*100}%"></i></div><span id="qsec">${Math.ceil(live/1000)} s</span></div>
     <div class="qcard"><p class="qprompt">${prompt}</p>${subject}
     <div class="qopts">${q.opts.map(o=>{ const right = o===q.code, chosen = quiz.ans===o; return `<button type="button" class="qopt${done && right ? " ok" : ""}${done && chosen && !right ? " bad" : ""}" data-qopt="${o}" ${done ? "disabled" : ""}>${done && right ? "✓ " : done && chosen ? "✕ " : ""}${label(o)}</button>`; }).join("")}</div>
-    ${done ? `<div class="qfb" role="status">${fb}</div><div class="qrow"><button type="button" class="onb-next" data-qnext>${quiz.i===quiz.qs.length-1 ? t("qFinish") : t("qNext")}</button></div>` : ""}</div>`;
+    ${done && quiz.timed ? `<div class="qfb" role="status">${quiz.ans===q.code ? t("qRight") : fill(t("qWrong"), {a: label(q.code)})}</div>` : ""}
+    ${done && !quiz.timed ? `<div class="qfb" role="status">${fb}</div><div class="qrow"><button type="button" class="onb-next" data-qnext>${quiz.i===quiz.qs.length-1 ? t("qFinish") : t("qNext")}</button></div>` : ""}</div>`;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  if(done && quiz.timed) return;
   if(done){ const n = box.querySelector("[data-qnext]"); if(n){ n.focus({preventScroll:true}); n.scrollIntoView({block:"nearest", behavior:reduce}); } }
   else {
     // novo pitanje: vrh kviza ide na vrh ekrana, da pitanje, odgovori i dugme Dalje stanu iznad donje trake
@@ -2591,29 +2644,88 @@ function openFriendLink(url){
   let u = String(url||""); try{ u = decodeURIComponent(u); }catch(e){ /* pokvaren link: koristi ga takav kakav je */ }
   const du = readDuel(u); if(du){ openDuel(du); return true; }
   const fr = readCode(u); if(!fr) return false;
-  try{ localStorage.setItem("atlas-friend", fr.code); }catch(e){}
+  friendAdd(fr.code);
   setMeTab("stats"); setPage("ach"); const md = document.querySelector(".cmpmore"); if(md) md.open = false; renderCompare(); toast(t("cmpOpened"));
   setTimeout(()=>{ const r = $("cmpRes"); if(r) r.scrollIntoView({block:"center", behavior:"smooth"}); }, 350);
   return true;
 }
 window.__atlasOpenUrl = openFriendLink;
+// Sačuvani prijatelji (do 10): kod sa njihovim stanjem; isto ime = ista osoba, noviji kod zamenjuje stari
+function friendsGet(){
+  let L = []; try{ L = JSON.parse(localStorage.getItem("atlas-friends") || "[]"); }catch(e){}
+  L = Array.isArray(L) ? L.filter(x=>x && typeof x.code==="string" && readCode(x.code)) : [];
+  let one = null; try{ one = localStorage.getItem("atlas-friend"); }catch(e){}
+  if(one && readCode(one) && !L.some(x=>x.code===one)){ L.unshift({code: one, t: Date.now()}); friendsSet(L); }
+  return L;
+}
+function friendsSet(L){ try{ localStorage.setItem("atlas-friends", JSON.stringify(L.slice(0, 10))); }catch(e){} }
+function friendAdd(code){
+  const fr = readCode(code); if(!fr) return;
+  const key = fold(fr.name || ""), L = friendsGet().filter(x=>{ const o = readCode(x.code); return x.code !== fr.code && !(key && o && fold(o.name || "") === key); });
+  L.unshift({code: fr.code, t: Date.now()}); friendsSet(L);
+  try{ localStorage.setItem("atlas-friend", fr.code); }catch(e){}
+}
+function friendActive(){ let a = null; try{ a = localStorage.getItem("atlas-friend"); }catch(e){} const L = friendsGet(); return L.find(x=>x.code===a) || L[0] || null; }
 function renderCompare(){
   cmpRefreshMine();
-  let saved = null; try{ saved = localStorage.getItem("atlas-friend"); }catch(e){}
-  const fr = saved ? readCode(saved) : null, box = $("cmpRes");
+  const L = friendsGet(), act = friendActive(), box = $("cmpRes");
+  const fr = act ? readCode(act.code) : null;
   if(!fr){ box.innerHTML = ""; return; }
   const f = fr.name || t("cmpFriend");
   const mine = new Set(COUNTRIES.filter(c=>isBeen(c.code)).map(c=>c.code));
   const both = [...mine].filter(c=>fr.been.has(c)), onlyMe = [...mine].filter(c=>!fr.been.has(c)), onlyThem = [...fr.been].filter(c=>!mine.has(c));
-  const wish = COUNTRIES.filter(c=>isWant(c.code) && fr.want.has(c.code)).map(c=>c.code);
-  box.innerHTML = `<div class="cmpres"><h4>${esc(fill(t("cmpVs"), {f}))}</h4>
+  const wish = COUNTRIES.filter(c=>isWant(c.code) && fr.want.has(c.code) && !mine.has(c.code) && !fr.been.has(c.code)).map(c=>c.code);
+  const askThem = COUNTRIES.filter(c=>isWant(c.code) && !mine.has(c.code) && fr.been.has(c.code)).map(c=>c.code);
+  const tellThem = COUNTRIES.filter(c=>fr.want.has(c.code) && !fr.been.has(c.code) && mine.has(c.code)).map(c=>c.code);
+  const uni = new Set([...mine, ...fr.been]).size, match = uni ? Math.round(both.length / uni * 100) : 0;
+  const cMe = new Set([...mine].map(c=>BY_CODE[c].cont)).size, cTh = new Set([...fr.been].filter(c=>BY_CODE[c]).map(c=>BY_CODE[c].cont)).size;
+  const lead = mine.size > fr.been.size ? fill(t("cmpLeadMe"), {n: mine.size - fr.been.size}) : mine.size < fr.been.size ? fill(t("cmpLeadThem"), {f, n: fr.been.size - mine.size}) : t("cmpLeadTie");
+  const ago = act && act.t ? Math.floor((Date.now() - act.t) / 864e5) : 0;
+  const chips = L.length > 1 ? `<div class="pk-chips cmpfr" role="group" aria-label="${t("cmpFriends")}">${L.map(x=>{ const o = readCode(x.code); return `<button type="button" class="pk-chip" data-cmpfr="${esc(x.code)}" aria-pressed="${x.code===act.code}">${esc(o.name || t("cmpFriend"))}</button>`; }).join("")}</div>` : "";
+  box.innerHTML = `<div class="cmpres">${chips}<h4>${esc(fill(t("cmpVs"), {f}))}</h4>
     ${cmpMapSVG(new Set(both), new Set(onlyMe), new Set(onlyThem), f)}
     <div class="cmpgrid"><div class="st"><b>${both.length}</b><span>${t("cmpBoth")}</span></div><div class="st"><b>${onlyMe.length}</b><span>${t("cmpMe")}</span></div><div class="st"><b>${onlyThem.length}</b><span>${esc(fill(t("cmpThem"), {f}))}</span></div></div>
+    <div class="cmpscore"><div><span>${t("cmpMatch")}</span><b>${match}%</b></div><div><span>${t("cmpScore")}</span><b>${mine.size} : ${fr.been.size}</b></div><div><span>${t("cmpConts")}</span><b>${cMe} : ${cTh}</b></div></div>
+    <p class="cmplead">${esc(lead)}</p>
+    ${wish.length ? `<p class="cmpsub">✈️ ${t("cmpWishNext")}</p>${flagsHTML(wish)}` : ""}
+    ${askThem.length ? `<p class="cmpsub">💬 ${esc(fill(t("cmpAsk"), {f}))}</p>${flagsHTML(askThem)}` : ""}
+    ${tellThem.length ? `<p class="cmpsub">⭐ ${esc(fill(t("cmpTell"), {f}))}</p>${flagsHTML(tellThem)}` : ""}
     ${both.length ? `<p class="cmpsub">${t("cmpBoth")}</p>${flagsHTML(both)}` : ""}
     ${onlyThem.length ? `<p class="cmpsub">${esc(fill(t("cmpThem"), {f}))}</p>${flagsHTML(onlyThem)}` : ""}
-    ${wish.length ? `<p class="cmpsub">${t("cmpWish")}</p>${flagsHTML(wish)}` : ""}
-    <div><button type="button" class="link" id="cmpClear">${t("cmpClear")}</button></div></div>`;
-  $("cmpClear").onclick = ()=>{ try{ localStorage.removeItem("atlas-friend"); }catch(e){} $("cmpIn").value = ""; renderCompare(); };
+    ${onlyMe.length ? `<p class="cmpsub">${t("cmpMe")}</p>${flagsHTML(onlyMe)}` : ""}
+    ${ago >= 30 ? `<small class="cmpold">${esc(fill(t("cmpOld"), {f, n: ago}))}</small>` : ""}
+    <div class="cmpact">${downloads && VB0 ? `<button type="button" class="savebtn" id="cmpImg">${t("cmpImg")}</button>` : ""}<button type="button" class="link" id="cmpClear">${esc(fill(t("cmpRemove"), {f}))}</button></div></div>`;
+  $("cmpClear").onclick = ()=>{ const rest = friendsGet().filter(x=>x.code !== act.code); friendsSet(rest); try{ if(rest[0]) localStorage.setItem("atlas-friend", rest[0].code); else localStorage.removeItem("atlas-friend"); }catch(e){} $("cmpIn").value = ""; renderCompare(); };
+  box.querySelectorAll("[data-cmpfr]").forEach(b=>b.onclick = ()=>{ try{ localStorage.setItem("atlas-friend", b.dataset.cmpfr); }catch(e){} renderCompare(); const n = box.querySelector(`[data-cmpfr="${b.dataset.cmpfr}"]`); if(n) n.focus(); });
+  const ib = $("cmpImg"); if(ib) ib.onclick = ()=>exportCompare(fr, {both, onlyMe, onlyThem, match, cMe, cTh, f}, ib);
+}
+// Slika poređenja (1080×1350) za deljenje: mapa u tri boje i brojke
+async function exportCompare(fr, d, btn){
+  btn.disabled = true;
+  try{
+    const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
+    const F = (w, px) => `${w} ${px}px Manrope, system-ui, sans-serif`, BG = "#0B1220", CB = "#B9E35A", CM = "#38E1F2", CT = "#FF8A6B";
+    g.fillStyle = BG; g.fillRect(0, 0, W, H);
+    const me = ($("cmpName").value || "").trim() || t("dlYou");
+    g.textAlign = "center"; g.fillStyle = "rgba(255,255,255,.7)"; g.font = F(800, 34); g.fillText(t("cmpTitle").toUpperCase(), W/2, 120);
+    let tt = me + "  vs  " + d.f, sz = 84; g.font = F(800, sz); while(sz > 40 && g.measureText(tt).width > W - 140){ sz -= 4; g.font = F(800, sz); }
+    g.fillStyle = "#fff"; g.fillText(tt, W/2, 230);
+    if(!tlPaths){ tlPaths = []; for(const el of $("map").children){ if(el.tagName !== "path") continue; try{ tlPaths.push({code: el.dataset.code || "", cover: el.classList.contains("cover"), p: new Path2D(el.getAttribute("d"))}); }catch(e){} } }
+    const mw = W - 120, mh = Math.round(mw * VB0.h / VB0.w), my = 300, sc = mw / VB0.w, B = new Set(d.both), Me = new Set(d.onlyMe), Th = new Set(d.onlyThem);
+    g.save(); g.setTransform(sc, 0, 0, sc, 60 - VB0.x*sc, my - VB0.y*sc); g.lineWidth = .8/sc; g.strokeStyle = BG;
+    for(const o of tlPaths){ g.fillStyle = B.has(o.code) ? CB : Me.has(o.code) ? CM : Th.has(o.code) ? CT : "rgba(255,255,255,.14)"; g.fill(o.p); if(!o.cover) g.stroke(o.p); }
+    g.restore();
+    const ly = my + mh + 60, leg = [[CB, t("cmpLegBoth")], [CM, t("cmpLegMe")], [CT, fill(t("cmpLegThem"), {f: d.f})]];
+    g.font = F(700, 28); let tot = leg.reduce((a, [, l])=>a + g.measureText(l).width + 70, 0), x = (W - tot)/2; g.textAlign = "left";
+    for(const [c, l] of leg){ g.fillStyle = c; g.beginPath(); g.roundRect(x, ly - 22, 26, 26, 6); g.fill(); g.fillStyle = "#fff"; g.fillText(l, x + 36, ly); x += g.measureText(l).width + 70; }
+    g.textAlign = "center";
+    const st = [[d.both.length, t("cmpBoth")], [d.match + "%", t("cmpMatch")], [`${d.onlyMe.length + d.both.length} : ${d.onlyThem.length + d.both.length}`, t("cmpScore")]];
+    st.forEach(([n, l], i)=>{ const cx = 180 + i*360; g.fillStyle = CM; g.font = F(800, 80); g.fillText(String(n), cx, ly + 170); g.fillStyle = "rgba(255,255,255,.75)"; g.font = F(600, 28); g.fillText(l, cx, ly + 215); });
+    g.fillStyle = "rgba(255,255,255,.72)"; g.font = F(700, 30); g.fillText(t("storyFoot"), W/2, H - 70);
+    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    await downloads.save({filename: t("cmpFile"), data: blob});
+  }catch(e){ const k = e && e.code; if(k !== "declined") toast(t("cantSave"), true); }
+  finally{ btn.disabled = false; }
 }
 function initCompare(){
 try{ $("cmpName").value = localStorage.getItem("atlas-name") || ""; }catch(e){}
@@ -2644,7 +2756,7 @@ $("cmpGo").addEventListener("click", ()=>{
   const fr = readCode($("cmpIn").value);
   if(!fr){ $("cmpMsg").textContent = t("cmpBad"); $("cmpMsg").classList.add("err"); return; }
   $("cmpMsg").textContent = ""; $("cmpMsg").classList.remove("err");
-  try{ localStorage.setItem("atlas-friend", fr.code); }catch(e){}
+  friendAdd(fr.code);
   renderCompare(); $("cmpRes").scrollIntoView({block:"nearest", behavior:"smooth"});
 });
 }
@@ -2681,23 +2793,56 @@ function renderStatsPage(){
   const shown = ys.slice().reverse(), mx = Math.max(1, ...shown.map(y=>perY[y]));
   box.innerHTML = goalCardHTML() + `<h2><span>${t("stTitle")}</span></h2><div class="stgrid">${tiles.map(([n,l])=>`<div class="st"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
     <div class="yrs"><h3>${t("stByYear")}</h3>${shown.length ? shown.map(y=>`<div class="yr2"><b>${esc(y)}</b><span class="yb"><i style="width:${perY[y]/mx*100}%"></i></span><em>${perY[y]}</em></div>`).join("") : `<small class="secp" style="margin:0">${t("stNoTrips")}</small>`}</div>
-    ${tlHTML()}${budgetHTML(sn)}
+    ${tlHTML()}${daysHTML(sn)}${budgetHTML(sn)}
     <div class="yrs"><h3>${t("stCityList")}${vc.length ? ` (${vc.length})` : ""}</h3>${vc.length ? `<div class="cities">${vc.slice().sort((x,y)=>(y.cap-x.cap) || x.name.localeCompare(y.name, lang==="en" ? "en" : "sr-Latn")).map(x=>`<span class="${x.cap ? "cap" : ""}" title="${esc(BY_CODE[x.code].name)}">${BY_CODE[x.code].flag} ${esc(x.name)}</span>`).join("")}</div>` : `<small class="secp" style="margin:0">${t("stCityNone")}</small>`}</div>`;
 }
 /* ---------- budžet putovanja ---------- */
 function money(v, cur){ try{ return new Intl.NumberFormat(lang==="en" ? "en-GB" : "sr-Latn-RS", {style:"currency", currency:cur, maximumFractionDigits: v >= 100 ? 0 : 2}).format(v); }catch(e){ return Math.round(v) + " " + cur; } }
+// kurs prema evru: ugrađen približan kurs, može da se osveži (open.er-api.com, bez ličnih podataka)
+const RATES0 = {EUR:1, USD:1.16, RSD:117.2, GBP:0.87, CHF:0.93, BAM:1.9558, MKD:61.5, HUF:390, CZK:24.3, PLN:4.25, SEK:11, NOK:11.7, DKK:7.46, TRY:48, JPY:175, CAD:1.61, AUD:1.77};
+function ratesGet(){ try{ const o = JSON.parse(localStorage.getItem("atlas-rates")||"null"); if(o && o.r && typeof o.r==="object"){ const r = {...RATES0}; for(const c of CURS) if(+o.r[c] > 0 && isFinite(+o.r[c])) r[c] = +o.r[c]; r.EUR = 1; return {r, d: /^\d{4}-\d\d-\d\d$/.test(o.d||"") ? o.d : ""}; } }catch(e){} return {r: RATES0, d: ""}; }
+const fmtDate = d => { try{ return new Intl.DateTimeFormat(lang==="en" ? "en-GB" : "sr-Latn-RS", {day:"numeric", month:"short", year:"numeric"}).format(new Date(d + "T12:00:00")); }catch(e){ return d; } };
+const budCur = () => { try{ const c = localStorage.getItem("atlas-budcur"); if(CURS.includes(c)) return c; }catch(e){} return curDef(); };
+let ratesBusy = false;
+async function ratesRefresh(btn){
+  if(ratesBusy) return; ratesBusy = true; if(btn) btn.disabled = true;
+  try{
+    const ctl = new AbortController(), tm = setTimeout(()=>ctl.abort(), 10000);
+    const res = await fetch("https://open.er-api.com/v6/latest/EUR", {signal: ctl.signal, credentials:"omit", referrerPolicy:"no-referrer"}); clearTimeout(tm);
+    const j = await res.json(); if(!j || j.result !== "success" || !j.rates) throw 0;
+    const r = {}; for(const c of CURS){ const v = +j.rates[c]; if(v > 0 && isFinite(v)) r[c] = v; }
+    if(Object.keys(r).length < 5) throw 0;
+    localStorage.setItem("atlas-rates", JSON.stringify({d: new Date().toISOString().slice(0,10), r}));
+    toast(t("ratesOk")); renderAch();
+  }catch(e){ toast(t("ratesErr"), true); }
+  finally{ ratesBusy = false; if(btn && btn.isConnected) btn.disabled = false; }
+}
 function budgetHTML(sn){
-  const by = {};
-  for(const code in sn){ if(!isBeen(code)) continue; sn[code].trips.forEach(tr=>{ if(!tr.cost) return; const b = by[tr.cur] || (by[tr.cur] = {sum:0, n:0, max:null, years:{}}); b.sum += tr.cost; b.n++;
-    if(!b.max || tr.cost > b.max.tr.cost) b.max = {code, tr}; if(tr.year) b.years[tr.year] = (b.years[tr.year]||0) + tr.cost; }); }
-  const curs = Object.keys(by).sort((a,b)=>by[b].n - by[a].n || by[b].sum - by[a].sum);
-  if(!curs.length) return `<div class="yrs"><h3>${t("stBudget")}</h3><small class="secp" style="margin:0">${t("stBudNone")}</small></div>`;
-  const m = by[curs[0]], c0 = curs[0], mc = BY_CODE[m.max.code];
-  const topY = Object.keys(m.years).sort((a,b)=>m.years[b]-m.years[a] || b.localeCompare(a))[0];
-  const rows = [[t("stBudAvg"), money(m.sum/m.n, c0)], [t("stBudMax"), `${mc.flag} ${esc(mc.name)}${m.max.tr.year ? " " + esc(m.max.tr.year) : ""} · ${money(m.max.tr.cost, c0)}`]];
-  if(topY) rows.push([t("stBudYear"), `${esc(topY)} · ${money(m.years[topY], c0)}`]);
-  return `<div class="yrs bud"><h3>${t("stBudget")}</h3><div class="budtot"><span>${t("stBudTotal")}</span><b>${curs.map(c=>money(by[c].sum, c)).join(" + ")}</b><small>${fill(t("stBudN"), {n: curs.reduce((x,c)=>x+by[c].n, 0)})}</small></div>
-    ${rows.map(([l,v])=>`<div class="budrow"><span>${l}</span><b>${v}</b></div>`).join("")}</div>`;
+  const R = ratesGet(), to = budCur(), cv = (v, c) => v / (R.r[c] || 1) * (R.r[to] || 1);
+  let sum = 0, n = 0, mixed = false, max = null, dSum = 0, dCost = 0; const years = {}, used = new Set();
+  for(const code in sn){ if(!isBeen(code)) continue; sn[code].trips.forEach(tr=>{ if(!tr.cost) return; used.add(tr.cur); if(tr.cur !== to) mixed = true;
+    const v = cv(tr.cost, tr.cur); sum += v; n++; if(!max || v > max.v) max = {v, code, tr}; if(tr.year) years[tr.year] = (years[tr.year]||0) + v;
+    const d = tripDays(tr); if(d){ dSum += d; dCost += v; } }); }
+  if(!n) return `<div class="yrs"><h3>${t("stBudget")}</h3><small class="secp" style="margin:0">${t("stBudNone")}</small></div>`;
+  const ap = mixed ? "≈\u00a0" : "", mc = BY_CODE[max.code];
+  const topY = Object.keys(years).sort((a,b)=>years[b]-years[a] || b.localeCompare(a))[0];
+  const rows = [[t("stBudAvg"), ap + money(sum/n, to)]];
+  if(dSum) rows.push([t("stBudDay"), ap + money(dCost/dSum, to)]);
+  rows.push([t("stBudMax"), `${mc.flag} ${esc(mc.name)}${max.tr.year ? " " + esc(max.tr.year) : ""} · ${max.tr.cur !== to ? "≈\u00a0" : ""}${money(max.v, to)}`]);
+  if(topY) rows.push([t("stBudYear"), `${esc(topY)} · ${ap}${money(years[topY], to)}`]);
+  const curSel = `<label class="budcur">${t("budIn")} <select id="budCur" aria-label="${t("budIn")}">${CURS.map(c=>`<option ${c===to ? "selected" : ""}>${c}</option>`).join("")}</select></label>`;
+  const rateNote = mixed || used.size > 1 || [...used][0] !== to ? `<div class="budrate"><small>${R.d ? fill(t("ratesFrom"), {d: fmtDate(R.d)}) : t("ratesApprox")}</small><button type="button" class="link" data-ratesref>${t("ratesRefresh")}</button></div>` : "";
+  return `<div class="yrs bud"><div class="budh"><h3>${t("stBudget")}</h3>${curSel}</div><div class="budtot"><span>${t("stBudTotal")}</span><b>${ap}${money(sum, to)}</b><small>${fill(t("stBudN"), {n})}</small></div>
+    ${rows.map(([l,v])=>`<div class="budrow"><span>${l}</span><b>${v}</b></div>`).join("")}${rateNote}</div>`;
+}
+function daysHTML(sn){
+  let tot = 0, n = 0, long = null;
+  for(const code in sn){ if(!isBeen(code)) continue; sn[code].trips.forEach(tr=>{ const d = tripDays(tr); if(!d) return; tot += d; n++; if(!long || d > long.d) long = {d, code, tr}; }); }
+  if(!n) return `<div class="yrs"><h3>${t("stDays")}</h3><small class="secp" style="margin:0">${t("stDaysNone")}</small></div>`;
+  const c = BY_CODE[long.code];
+  return `<div class="yrs bud"><h3>${t("stDays")}</h3><div class="budtot"><span>${t("stDaysTot")}</span><b>${daysTxt(tot)}</b><small>${fill(t("stBudN2"), {n})}</small></div>
+    <div class="budrow"><span>${t("stDaysLong")}</span><b>${c.flag} ${esc(c.name)}${long.tr.year ? " " + esc(long.tr.year) : ""} · ${daysTxt(long.d)}</b></div>
+    <div class="budrow"><span>${t("stDaysAvg")}</span><b>${daysTxt(Math.round(tot/n))}</b></div></div>`;
 }
 /* ---------- mapa kroz godine ---------- */
 let tlYear = null, tlTimer = null, tlPaths = null;
@@ -2739,7 +2884,7 @@ function tlPlay(){
   $("tlPlay").textContent = t("tlPause");
   tlTimer = setInterval(()=>{ const rr = $("tlR"); if(!rr || !rr.offsetParent){ tlStop(); return; } if(tlYear >= +rr.max){ tlStop(); return; } tlYear++; rr.value = tlYear; tlDraw(); }, 700);
 }
-document.addEventListener("input", e=>{ if(e.target && e.target.id==="tlR"){ tlStop(); tlYear = +e.target.value; tlDraw(); } });
+document.addEventListener("input", e=>{ if(e.target && e.target.id==="budCur"){ try{ localStorage.setItem("atlas-budcur", e.target.value); }catch(er){} renderAch(); const s2 = $("budCur"); if(s2) s2.focus(); return; } if(e.target && e.target.id==="tlR"){ tlStop(); tlYear = +e.target.value; tlDraw(); } });
 function renderAch(){
   renderStatsPage(); tlDraw(); mapA11y(); if(typeof yrUpdateEntry==="function") yrUpdateEntry(); if(document.getElementById("cmpRes") && typeof $ === "function") renderCompare();
   const st = achState(); let on = 0;
@@ -3772,8 +3917,24 @@ function widgetSync(){
   const x = extraGet(), nx = x.next && BY_CODE[x.next.code] && x.next.date ? x.next : null;
   const data = JSON.stringify({v:1, lang, been: COUNTRIES.filter(c=>isBeen(c.code)).length, want: COUNTRIES.filter(c=>isWant(c.code)).length,
     total: COUNTRIES.length, nextName: nx ? BY_CODE[nx.code].name : "", nextDate: nx ? nx.date : ""});
+  widgetMap();
   if(data === widgetLast) return; widgetLast = data;
   window.__nativeKV.set("atlas-widget", data).catch(()=>{});
+}
+// slika mape za widget 4×2: crta se samo kad se promene obiđene države
+function widgetMap(){
+  if(!window.__nativeWidgetMap || !VB0 || !$("map").children.length) return;
+  const key = "v1:" + COUNTRIES.filter(c=>isBeen(c.code)).map(c=>c.code).join("");
+  try{ if(localStorage.getItem("atlas-wmap") === key) return; }catch(e){}
+  try{
+    if(!tlPaths){ tlPaths = []; for(const el of $("map").children){ if(el.tagName !== "path") continue; try{ tlPaths.push({code: el.dataset.code || "", cover: el.classList.contains("cover"), p: new Path2D(el.getAttribute("d"))}); }catch(e){} } }
+    const W = 640, H = Math.round(W * VB0.h / VB0.w), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const g = cv.getContext("2d"), sc = W / VB0.w; g.setTransform(sc, 0, 0, sc, -VB0.x*sc, -VB0.y*sc);
+    g.lineWidth = .8/sc; g.strokeStyle = "rgba(11,18,32,.9)";
+    for(const o of tlPaths){ g.fillStyle = o.code && isBeen(o.code) ? "#38E1F2" : "rgba(255,255,255,.18)"; g.fill(o.p); if(!o.cover) g.stroke(o.p); }
+    const b64 = cv.toDataURL("image/png").split(",")[1];
+    window.__nativeWidgetMap(b64).then(()=>{ try{ localStorage.setItem("atlas-wmap", key); }catch(e){} }).catch(()=>{});
+  }catch(e){}
 }
 function nativeReady(){
   document.documentElement.classList.toggle("has-native", !!(window.__nativeNotify || window.__nativeKV));
@@ -3827,12 +3988,19 @@ document.addEventListener("input", e=>{
   if(f==="year"){ v = v.replace(/\D/g,"").slice(0,4); if(e.target.value !== v) e.target.value = v; e.target.removeAttribute("aria-invalid"); }
   if(f==="cost"){ v = v.replace(/[^\d.,]/g,"").slice(0,10); if(e.target.value !== v) e.target.value = v; }
   if(f==="cur"){ try{ localStorage.setItem("atlas-cur", v); }catch(er){} }
+  if(f==="from" || f==="to"){ e.target.removeAttribute("aria-invalid"); }
   const n = notes[code] || (notes[code] = {trips:[]});
   while(n.trips.length <= i) n.trips.push({});
   if(f==="cost" && v && !n.trips[i].cur){ const sel = e.target.closest(".trip") && e.target.closest(".trip").querySelector("[data-j=cur]"); n.trips[i].cur = sel ? sel.value : curDef(); }
   if(v.trim()) n.trips[i][f] = v; else delete n.trips[i][f];
   document.querySelectorAll(`[data-j="${f}"][data-code="${code}"][data-i="${i}"]`).forEach(o=>{ if(o!==e.target) o.value = v; });
   if(f==="cities"){ drawCities(); if(view==="globe") drawGlobe(); }
+  if(f==="from" || f==="to"){
+    const tr = n.trips[i];
+    if(f==="from" && ISO_D.test(v) && !tr.year){ tr.year = v.slice(0,4); document.querySelectorAll(`[data-j="year"][data-code="${code}"][data-i="${i}"]`).forEach(o=>{ o.value = tr.year; }); }
+    document.querySelectorAll(`[data-j="to"][data-code="${code}"][data-i="${i}"]`).forEach(o=>{ o.min = tr.from || "1900-01-01"; });
+    document.querySelectorAll(`[data-jdays="${code}:${i}"]`).forEach(o=>{ const d = tripDays(tr); o.textContent = tr.to && tr.from && tr.to < tr.from ? t("dErr") : (d ? daysTxt(d) : ""); });
+  }
   editing.add(`${code}:${i}`);       // izmena: ponovo se nudi „Sačuvaj“ umesto „Ukloni“
   document.querySelectorAll(`.trip[data-trip="${code}:${i}"]`).forEach(el=>{
     el.querySelector(".jsave").hidden = false; const d = el.querySelector(".jdel"); d.hidden = true; delete d.dataset.sure; d.textContent = t("delTrip");
@@ -3903,6 +4071,8 @@ document.addEventListener("click", e=>{
   if(b.dataset.jclose){ openJ = null; jStart = null; discardDrafts(); renderJournal(); renderMap(); return; }
   if(b.dataset.jopen){ openJ = openJ===b.dataset.jopen ? null : b.dataset.jopen; discardDrafts(); renderJournal(); renderMap(); return; }
   if(b.dataset.goto){ gotoCountry(b.dataset.goto); return; }
+  if(b.hasAttribute("data-jpdf")){ exportPdf(b); return; }
+  if(b.hasAttribute("data-ratesref")){ ratesRefresh(b); return; }
   if(b.hasAttribute("data-tlplay")){ tlPlay(); return; }
   if(b.dataset.sharestamp){ exportStamp(b.dataset.sharestamp, +b.dataset.i || 0, b); return; }
   if(b.dataset.savetrip){
@@ -3915,6 +4085,14 @@ document.addEventListener("click", e=>{
       if(msg){ msg.textContent = fill(t("yearErr"), {y:yNow}); msg.classList.add("jerr"); }
       return;
     }
+    if(tr && tr.from && tr.to && (tr.to < tr.from || !ISO_D.test(tr.to) || !ISO_D.test(tr.from))){
+      const box = b.closest(".trip"), inp = box && box.querySelector("[data-j=to]"), msg = box && box.querySelector(".jsaved");
+      if(inp){ inp.setAttribute("aria-invalid", "true"); inp.focus(); }
+      if(msg){ msg.textContent = t("dErr"); msg.classList.add("jerr"); }
+      return;
+    }
+    if(tr && tr.from && !tr.year) tr.year = tr.from.slice(0,4);
+    if(tr && tr.from && tr.year && tr.year !== tr.from.slice(0,4)) tr.year = tr.from.slice(0,4);
     const prevN = savedNotes[code] ? savedNotes[code].trips.length : 0;
     for(const k of [...editing]) if(k.startsWith(code+":")) editing.delete(k);
     if(notes[code]){
@@ -3965,7 +4143,7 @@ document.addEventListener("click", e=>{
   }
   if(b.dataset.share){ if(b.dataset.share==="insta") exportInsta(); else exportMap(b.dataset.share); return; }
   if(b.dataset.page){ if(b.hasAttribute("data-goset")) setMeTab("set"); else if(b.dataset.page==="ach" && b.closest(".bnav")) setMeTab(meTab); setPage(b.dataset.page); if(b.hasAttribute("data-goset")) window.scrollTo({top:0}); return; }
-  if(b.dataset.qmode){ startQuiz(b.dataset.qmode); if(b.hasAttribute("data-dch")) quiz.challenge = true; return; }
+  if(b.dataset.qmode){ const dch = b.hasAttribute("data-dch"); startQuiz(b.dataset.qmode, null, null, dch || b.hasAttribute("data-qworld")); if(dch) quiz.challenge = true; return; }
   if(b.hasAttribute("data-qduel")){ shareDuel(); return; }
   if(b.hasAttribute("data-duelgo")){ const d = duelPending; if(d) startQuiz(d.mode, d.seed, d); return; }
   if(b.hasAttribute("data-duelno")){ duelPending = null; renderQuiz(); return; }
@@ -3975,6 +4153,7 @@ document.addEventListener("click", e=>{
     quizStop(); quiz.mode = null; renderQuiz(); return; }
   if(b.dataset.qopt){ quizAnswer(b.dataset.qopt); return; }
   if(b.hasAttribute("data-qnext")){ quiz.i++; quiz.ans = null; quiz.left = Q_LIMIT; renderQuiz(); return; }
+  if(b.dataset.qreg != null && b.closest(".qregs")){ try{ localStorage.setItem("atlas-qreg", b.dataset.qreg); }catch(e){} renderQuiz(); const f = document.querySelector(`.qregs [data-qreg="${b.dataset.qreg}"]`); if(f) f.focus(); return; }
   if(b.dataset.set){
     const code=b.dataset.code, v=b.dataset.set;
     let b2 = isBeen(code), w2 = isWant(code);
@@ -4091,6 +4270,106 @@ async function exportInsta(){
     msg.textContent = c==="declined" ? "" : c==="rate_limited" ? t("wait") : t("cantSave");
   }finally{ if(url) URL.revokeObjectURL(url); btns.forEach(b=>{ b.disabled = false; }); }
 }
+/* ---------- putni dnevnik kao PDF (A4, stranice su slike, bez dodatnih biblioteka) ---------- */
+function pdfFromJpegs(pages){            // pages: [{w, h, bytes: Uint8Array JPEG}], A4 u tačkama 595×842
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const put = x => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (n, body, stream) => { offs[n] = len; put(`${n} 0 obj\n${body}\n`); if(stream){ put("stream\n"); put(stream); put("\nendstream\n"); } put("endobj\n"); };
+  put("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  const N = pages.length, kids = pages.map((_, i)=>`${3 + i*3} 0 R`).join(" ");
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, `<< /Type /Pages /Kids [${kids}] /Count ${N} >>`);
+  pages.forEach((pg, i)=>{
+    const P = 3 + i*3, I = P + 1, C = P + 2, cs = `q 595 0 0 842 0 0 cm /Im0 Do Q`;
+    obj(P, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 ${I} 0 R >> >> /Contents ${C} 0 R >>`);
+    obj(I, `<< /Type /XObject /Subtype /Image /Width ${pg.w} /Height ${pg.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.bytes.length} >>`, pg.bytes);
+    obj(C, `<< /Length ${cs.length} >>`, cs);
+  });
+  const total = 3 + N*3, xref = len;
+  put(`xref\n0 ${total}\n0000000000 65535 f \n` + Array.from({length: total-1}, (_, k)=>String(offs[k+1]).padStart(10, "0") + " 00000 n \n").join(""));
+  put(`trailer\n<< /Size ${total} /Root 1 0 R /Info << /Producer (Atlas putovanja) >> >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, {type:"application/pdf"});
+}
+async function exportPdf(btn){
+  if(pdfBusy || !downloads) return; pdfBusy = true; if(btn) btn.disabled = true; toast(t("making"));
+  try{
+    const W = 1240, H = 1754, M = 96, CWd = W - M*2, F = (w, px) => `${w} ${px}px Manrope, system-ui, sans-serif`;
+    const INK = "#1A2109", MUT = "#5D6650", ACC = "#3E6B00", LINE = "#DCE4C6";
+    const sn = cleanNotes(), R = ratesGet();
+    const entries = [];
+    for(const c of COUNTRIES) if(isBeen(c.code)) ((sn[c.code]||{}).trips||[]).forEach(tr=>entries.push({c, tr}));
+    entries.sort((a, b)=>((a.tr.from || a.tr.year || "9999") < (b.tr.from || b.tr.year || "9999") ? -1 : 1));
+    const been = COUNTRIES.filter(c=>isBeen(c.code));
+    const pages = []; let cv, g, pageNo = 0;
+    const newPage = () => { cv = document.createElement("canvas"); cv.width = W; cv.height = H; g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); pageNo++; };
+    const finish = async () => {
+      g.fillStyle = MUT; g.font = F(600, 22); g.textAlign = "left"; g.fillText(t("pdfTitle") + " · " + t("title"), M, H - 56); g.textAlign = "right"; g.fillText(String(pageNo), W - M, H - 56); g.textAlign = "left";
+      const blob = await new Promise(ok => cv.toBlob(ok, "image/jpeg", .86));
+      pages.push({w: W, h: H, bytes: new Uint8Array(await blob.arrayBuffer())});
+    };
+    const wrap = (txt, px, w, maxW, max) => { g.font = F(w, px); const out = []; for(const para of String(txt).split(/\n+/)){ let ln = ""; for(const word of para.split(/\s+/).filter(Boolean)){ const tt = ln ? ln + " " + word : word; if(g.measureText(tt).width > maxW && ln){ out.push(ln); ln = word; } else ln = tt; } if(ln) out.push(ln); } if(out.length > max){ out.length = max; out[max-1] = out[max-1].replace(/.{0,2}$/, "…"); } return out; };
+    // naslovna strana: naslov, brojke i mapa sveta
+    newPage();
+    g.fillStyle = ACC; g.font = F(800, 30); g.fillText(t("title").toUpperCase(), M, M + 30);
+    g.fillStyle = INK; g.font = F(800, 92); g.fillText(t("pdfTitle"), M, M + 150);
+    const ys = entries.map(e=>e.tr.year).filter(Boolean).sort();
+    g.fillStyle = MUT; g.font = F(600, 34); g.fillText(ys.length ? (ys[0] === ys[ys.length-1] ? ys[0] : ys[0] + " – " + ys[ys.length-1]) : fmtDate(new Date().toISOString().slice(0,10)), M, M + 210);
+    if(VB0){
+      if(!tlPaths){ tlPaths = []; for(const el of $("map").children){ if(el.tagName !== "path") continue; try{ tlPaths.push({code: el.dataset.code || "", cover: el.classList.contains("cover"), p: new Path2D(el.getAttribute("d"))}); }catch(e){} } }
+      const mh = Math.round(CWd * VB0.h / VB0.w), my = M + 270, sc = CWd / VB0.w;
+      g.save(); g.beginPath(); g.roundRect(M, my, CWd, mh, 24); g.clip(); g.fillStyle = "#E4EEF2"; g.fillRect(M, my, CWd, mh);
+      g.setTransform(sc, 0, 0, sc, M - VB0.x*sc, my - VB0.y*sc); g.lineWidth = .7/sc; g.strokeStyle = "#fff";
+      for(const o of tlPaths){ g.fillStyle = o.code && isBeen(o.code) ? "#6E9F1F" : "#F2F5EA"; g.fill(o.p); if(!o.cover) g.stroke(o.p); }
+      g.restore();
+      var coverY = my + mh + 70;
+    } else var coverY = M + 300;
+    const cities = new Set(); let days = 0; entries.forEach(e=>{ String(e.tr.cities||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean).forEach(x=>cities.add(e.c.code + ":" + fold(x))); days += tripDays(e.tr); });
+    const st = [[been.length, t("pdfC")], [entries.length, t("pdfT")], [cities.size, t("pdfG")], [new Set(been.map(c=>c.cont)).size + "/6", t("pdfK")]];
+    if(days) st.push([days, t("pdfD")]);
+    const cw = CWd / st.length;
+    st.forEach(([n, l], i)=>{ g.fillStyle = ACC; g.font = F(800, 76); g.fillText(String(n), M + i*cw, coverY + 70); g.fillStyle = MUT; g.font = F(600, 26); g.fillText(l, M + i*cw, coverY + 112); });
+    g.fillStyle = INK; g.font = "54px system-ui, sans-serif"; const fl = been.map(c=>c.flag); let fy = coverY + 210;
+    const fw = g.measureText(fl[0] + " ").width || 80, per = Math.max(6, Math.floor((CWd + 10) / fw)), cap = per * 4;
+    for(let r=0; r*per < Math.min(fl.length, cap); r++){ g.fillText(fl.slice(r*per, Math.min(r*per+per, cap)).join(" "), M, fy); fy += 74; }
+    if(fl.length > cap){ g.fillStyle = MUT; g.font = F(700, 28); g.fillText("+" + (fl.length - cap), M, fy); }
+    await finish();
+    // putovanja: blokovi jedan ispod drugog, nova strana kad ponestane mesta
+    newPage(); let y = M;
+    const loadImg = async id => { try{ const u = await photoUrl(id); if(!u) return null; return await new Promise(ok=>{ const im = new Image(); im.onload = ()=>ok(im); im.onerror = ()=>ok(null); im.src = u; }); }catch(e){ return null; } };
+    if(!entries.length){ g.fillStyle = MUT; g.font = F(600, 34); g.fillText(t("pdfEmpty"), M, y + 40); }
+    for(const {c, tr} of entries){
+      const note = tr.note ? wrap(tr.note, 28, 500, CWd - 40, 12) : [];
+      const ph = (tr.ph || []).slice(0, 3), phH = ph.length ? 300 : 0;
+      const meta = [];
+      if(tr.from) meta.push(fmtDate(tr.from) + (tr.to && tr.to !== tr.from ? " – " + fmtDate(tr.to) : "") + (tripDays(tr) ? " · " + daysTxt(tripDays(tr)) : ""));
+      if(tr.cost) meta.push(money(tr.cost, tr.cur));
+      const cityL = tr.cities ? wrap(tr.cities, 30, 700, CWd - 40, 2) : [];
+      const hgt = 120 + cityL.length*42 + (meta.length ? 44 : 0) + note.length*40 + (phH ? phH + 24 : 0) + 40;
+      if(y + hgt > H - 120 && y > M){ await finish(); newPage(); y = M; }
+      g.fillStyle = "#F6F9EE"; g.strokeStyle = LINE; g.lineWidth = 2; g.beginPath(); g.roundRect(M, y, CWd, hgt - 24, 22); g.fill(); g.stroke();
+      let yy = y + 30;
+      g.fillStyle = INK; g.font = "60px system-ui, sans-serif"; g.fillText(c.flag, M + 24, yy + 56);
+      g.font = F(800, 44); let nm = c.name; while(g.measureText(nm).width > CWd - 240 && nm.length > 3) nm = nm.slice(0, -2) + "…"; g.fillText(nm, M + 112, yy + 50);
+      if(tr.year){ g.fillStyle = ACC; g.font = F(800, 40); g.textAlign = "right"; g.fillText(tr.year, M + CWd - 24, yy + 50); g.textAlign = "left"; }
+      yy += 90;
+      g.fillStyle = INK; g.font = F(700, 30); cityL.forEach(l=>{ g.fillText(l, M + 24, yy + 10); yy += 42; });
+      if(meta.length){ g.fillStyle = MUT; g.font = F(600, 26); g.fillText(meta.join("  ·  "), M + 24, yy + 10); yy += 44; }
+      g.fillStyle = INK; g.font = F(500, 28); note.forEach(l=>{ g.fillText(l, M + 24, yy + 14); yy += 40; });
+      if(phH){ yy += 10; const gap = 16, pw = (CWd - 48 - gap*2) / 3;
+        for(let k=0; k<ph.length; k++){ const im = await loadImg(ph[k]); const x = M + 24 + k*(pw + gap);
+          g.save(); g.beginPath(); g.roundRect(x, yy, pw, phH - 20, 16); g.clip();
+          if(im){ const r = Math.max(pw/im.width, (phH-20)/im.height), sw = pw/r, sh = (phH-20)/r; g.drawImage(im, (im.width-sw)/2, (im.height-sh)/2, sw, sh, x, yy, pw, phH - 20); } else { g.fillStyle = LINE; g.fillRect(x, yy, pw, phH - 20); }
+          g.restore(); } }
+      y += hgt;
+    }
+    await finish();
+    const pdf = pdfFromJpegs(pages);
+    await downloads.save({filename: t("pdfFile"), data: pdf});
+    toast(window.__nativeShareImage ? t("shareSent") : t("saved"));
+  }catch(e){ const k = e && (e.code || (e.name==="AbortError" ? "declined" : "")); if(k !== "declined") toast(t("cantSave"), true); }
+  finally{ pdfBusy = false; if(btn && btn.isConnected) btn.disabled = false; }
+}
+let pdfBusy = false;
 // Pečat jednog putovanja kao slika za priču (1080×1920): fotografija (ako postoji), pečat, potpis aplikacije.
 async function exportStamp(code, i, btn){
   const c = BY_CODE[code], tr = (cleanNotes()[code] || {trips:[]}).trips[i];
@@ -4438,7 +4717,14 @@ function yearData(y){
   const fresh = list.filter(c=>first[c.code]===y);
   const conts = new Set(list.map(c=>c.cont));
   const quizDays = Object.keys(dailyData()).filter(k=>k.startsWith(y)).length;
-  return {y, codes, list, fresh, conts, trips, cityNames, quizDays, total: COUNTRIES.filter(c=>isBeen(c.code)).length};
+  // dani na putu, najduže putovanje i budžet te godine (u valuti iz Statistike)
+  const Rt = ratesGet(), to = budCur(); let days = 0, long = null, cost = 0, nCost = 0, mixed = false; const per = {};
+  for(const code in sn){ if(!isBeen(code) || !BY_CODE[code]) continue; for(const tr of sn[code].trips){ if(String(tr.year||"")!==y) continue; per[code] = (per[code]||0) + 1;
+    const dd = tripDays(tr); if(dd){ days += dd; if(!long || dd > long.d) long = {d:dd, code}; }
+    if(tr.cost){ cost += tr.cost / (Rt.r[tr.cur]||1) * (Rt.r[to]||1); nCost++; if(tr.cur !== to) mixed = true; } } }
+  const top = Object.keys(per).sort((a,b)=>per[b]-per[a])[0];
+  const years = [...new Set(Object.values(sn).flatMap(v=>v.trips.map(x=>String(x.year||""))).filter(Boolean))].sort().reverse();
+  return {y, codes, list, fresh, conts, trips, cityNames, quizDays, days, long, cost, nCost, mixed, cur: to, top: top && per[top] > 1 ? {code: top, n: per[top]} : null, years, total: COUNTRIES.filter(c=>isBeen(c.code)).length};
 }
 let yrI = 0, yrSlides = [], yrT = null, yrD = null;
 function yrRender(){
@@ -4446,17 +4732,25 @@ function yrRender(){
   $("yrBars").innerHTML = yrSlides.map((_,i)=>`<i class="${i<yrI?"done":i===yrI?"on":""}"></i>`).join("");
   $("yrSlide").className = "yr-slide " + s.cls; $("yrSlide").innerHTML = s.html;
   $("yrPrev").disabled = yrI===0;
+  const one = $("yrOne"); one.hidden = !downloads || !s.card; one.textContent = t("yrOne"); one.disabled = false;
   clearTimeout(yrT); if(yrI < yrSlides.length-1) yrT = setTimeout(()=>{ yrI++; yrRender(); }, 6000);
   if(s.globe) yrGlobe($("yrGlobe"));
 }
 function yrBuild(d){
   const L = lang==="en" ? "en" : "sr", flags = arr => arr.slice(0,18).map(c=>`<span title="${esc(c.name)}">${c.flag}</span>`).join("") + (arr.length>18 ? `<em>+${arr.length-18}</em>` : "");
   const S = [];
-  S.push({cls:"s1", html:`<p class="yr-k">${t("yrHello")}</p><h2 id="yrTitle" class="yr-big">${esc(d.y)}</h2><p class="yr-sub">${t("yrIntro")}</p>`});
-  S.push({cls:"s2", html:`<p class="yr-k">${t("yrCountriesK")}</p><div class="yr-num">${d.list.length}</div><p class="yr-sub">${fill(t(d.fresh.length ? "yrFresh" : "yrNoFresh"), {n:d.fresh.length})}</p><div class="yr-flags">${flags(d.list)}</div>`});
-  S.push({cls:"s3", html:`<p class="yr-k">${t("yrTripsK")}</p><div class="yr-num">${d.trips}</div><p class="yr-sub">${fill(t("yrCities"), {n:d.cityNames.length}).replace(/gradova$/, srPl(d.cityNames.length, "grad", "grada", "gradova")).replace(/cities$/, d.cityNames.length===1 ? "city" : "cities")}</p><div class="yr-chips">${d.cityNames.slice(0,10).map(x=>`<span>${BY_CODE[x.code].flag} ${esc(x.x)}</span>`).join("")}</div>`});
-  S.push({cls:"s4", html:`<p class="yr-k">${t("yrContsK")}</p><div class="yr-num">${d.conts.size}<small>/6</small></div><div class="yr-chips">${[...d.conts].map(k=>`<span>${esc(CONT[L][k])}</span>`).join("")}</div><p class="yr-sub">${fill(t("yrTotal"), {n:d.total, p:pctTxt(d.total)})}</p>`});
-  if(d.quizDays) S.push({cls:"s5", html:`<p class="yr-k">${t("yrQuizK")}</p><div class="yr-num">${d.quizDays}</div><p class="yr-sub">${t("yrQuizS")}</p>`});
+  const yrs = d.years.length > 1 ? `<div class="yr-years" role="group" aria-label="${t("yrPick")}">${d.years.slice(0,6).map(x=>`<button type="button" data-yrpick="${esc(x)}" aria-pressed="${x===d.y}">${esc(x)}</button>`).join("")}</div>` : "";
+  S.push({cls:"s1", card:{k:t("yrStoryK"), num:d.y, sub:fill(t("yrS1"), {c:d.list.length, n:d.cityNames.length})}, html:`<p class="yr-k">${t("yrHello")}</p><h2 id="yrTitle" class="yr-big">${esc(d.y)}</h2><p class="yr-sub">${t("yrIntro")}</p>${yrs}`});
+  S.push({cls:"s2", card:{k:t("yrCountriesK"), num:String(d.list.length), sub:fill(t(d.fresh.length ? "yrFresh" : "yrNoFresh"), {n:d.fresh.length}), flags:d.list.map(c=>c.flag)}, html:`<p class="yr-k">${t("yrCountriesK")}</p><div class="yr-num">${d.list.length}</div><p class="yr-sub">${fill(t(d.fresh.length ? "yrFresh" : "yrNoFresh"), {n:d.fresh.length})}</p><div class="yr-flags">${flags(d.list)}</div>`});
+  S.push({cls:"s3", card:{k:t("yrTripsK"), num:String(d.trips), sub:fill(t("yrCities"), {n:d.cityNames.length}).replace(/gradova$/, srPl(d.cityNames.length, "grad", "grada", "gradova")).replace(/cities$/, d.cityNames.length===1 ? "city" : "cities"), chips:d.cityNames.slice(0,8).map(x=>BY_CODE[x.code].flag + " " + x.x)}, html:`<p class="yr-k">${t("yrTripsK")}</p><div class="yr-num">${d.trips}</div><p class="yr-sub">${fill(t("yrCities"), {n:d.cityNames.length}).replace(/gradova$/, srPl(d.cityNames.length, "grad", "grada", "gradova")).replace(/cities$/, d.cityNames.length===1 ? "city" : "cities")}</p><div class="yr-chips">${d.cityNames.slice(0,10).map(x=>`<span>${BY_CODE[x.code].flag} ${esc(x.x)}</span>`).join("")}</div>`});
+  S.push({cls:"s4", card:{k:t("yrContsK"), num:d.conts.size + "/6", sub:fill(t("yrTotal"), {n:d.total, p:pctTxt(d.total)}), chips:[...d.conts].map(k=>CONT[L][k])}, html:`<p class="yr-k">${t("yrContsK")}</p><div class="yr-num">${d.conts.size}<small>/6</small></div><div class="yr-chips">${[...d.conts].map(k=>`<span>${esc(CONT[L][k])}</span>`).join("")}</div><p class="yr-sub">${fill(t("yrTotal"), {n:d.total, p:pctTxt(d.total)})}</p>`});
+  if(d.days){ const lc = d.long && BY_CODE[d.long.code], sub = lc ? fill(t("yrDaysS"), {c: lc.flag + " " + lc.name, n: daysTxt(d.long.d)}) : "";
+    S.push({cls:"s7", card:{k:t("yrDaysK"), num:String(d.days), small:t("yrDaysU"), sub}, html:`<p class="yr-k">${t("yrDaysK")}</p><div class="yr-num">${d.days}<small>${t("yrDaysU")}</small></div><p class="yr-sub">${esc(sub)}</p>`}); }
+  if(d.nCost){ const m = (d.mixed ? "≈\u00a0" : "") + money(d.cost, d.cur), sub = fill(t("yrCostS"), {n:d.nCost});
+    S.push({cls:"s8", card:{k:t("yrCostK"), num:m, sub}, html:`<p class="yr-k">${t("yrCostK")}</p><div class="yr-num yr-money">${esc(m)}</div><p class="yr-sub">${esc(sub)}</p>`}); }
+  if(d.top){ const c = BY_CODE[d.top.code], sub = fill(t("yrTopS"), {n:d.top.n});
+    S.push({cls:"s9", card:{k:t("yrTopK"), num:c.flag, sub: c.name + " · " + sub}, html:`<p class="yr-k">${t("yrTopK")}</p><div class="yr-flagbig">${c.flag}</div><p class="yr-sub"><b>${esc(c.name)}</b><br>${esc(sub)}</p>`}); }
+  if(d.quizDays) S.push({cls:"s5", card:{k:t("yrQuizK"), num:String(d.quizDays), sub:t("yrQuizS")}, html:`<p class="yr-k">${t("yrQuizK")}</p><div class="yr-num">${d.quizDays}</div><p class="yr-sub">${t("yrQuizS")}</p>`});
   S.push({cls:"s6", globe:true, html:`<p class="yr-k">${fill(t("yrMapK"), {y:d.y})}</p><canvas id="yrGlobe" width="600" height="600" aria-hidden="true"></canvas><button type="button" class="onb-next yr-share" id="yrShare" data-i18n="yrShare">${t("yrShare")}</button><small class="yr-msg" id="yrMsg" aria-live="polite"></small>`});
   return S;
 }
@@ -4466,8 +4760,8 @@ async function yrGlobe(cv){
   const S = cv.width, gx = cv.getContext("2d"), pr = d3.geoOrthographic().clipAngle(90).precision(0.3).rotate(shareRot(yrD.codes)).translate([S/2, S/2]).scale(S/2/1.12);
   gx.clearRect(0,0,S,S); onlyHs = true; try{ paintGlobe(gx, pr, d3.geoPath(pr, gx), S, S, yrD.codes, null, S / Math.max(300, G.W || 300)); } finally{ onlyHs = false; }
 }
-async function openYear(){
-  const y = yearOf(); if(!y) return;
+async function openYear(pick){
+  const y = typeof pick === "string" ? pick : yearOf(); if(!y) return;
   yrD = yearData(y); yrSlides = yrBuild(yrD); yrI = 0;
   $("yr").hidden = false; document.body.classList.add("noscroll"); yrRender(); $("yrNext").focus({preventScroll:true});
 }
@@ -4499,6 +4793,43 @@ async function exportYearStory(){
   }catch(e){ const c = e && e.code; msg.textContent = c==="declined" ? "" : t("cantSave"); }
   finally{ btn.disabled = false; }
 }
+// jedna slika priče (1080×1920) za trenutni slajd
+async function exportYearSlide(){
+  const s = yrSlides[yrI], c = s && s.card, btn = $("yrOne"); if(!c || !downloads) return;
+  clearTimeout(yrT); btn.disabled = true;
+  try{
+    const cs = getComputedStyle(document.documentElement), tk = n => cs.getPropertyValue(n).trim();
+    const CW = 1080, CH = 1920, cv = document.createElement("canvas"); cv.width = CW; cv.height = CH; const g = cv.getContext("2d");
+    const gr = g.createRadialGradient(CW/2, CH*0.4, 80, CW/2, CH*0.4, CH*0.8); gr.addColorStop(0, tk("--sky1") || "#1B2E5C"); gr.addColorStop(.55, tk("--sky2") || "#0A1430"); gr.addColorStop(1, tk("--sky3") || "#03060F");
+    g.fillStyle = gr; g.fillRect(0, 0, CW, CH);
+    const F = (w, px) => `${w} ${px}px Manrope, system-ui, sans-serif`, pop = tk("--pop") || "#7FEAF5", PAD = 90, maxW = CW - PAD*2;
+    const wrap = (txt, px, w, max) => { g.font = F(w, px); const out = []; let ln = ""; for(const word of String(txt).split(/\s+/)){ const tt = ln ? ln + " " + word : word; if(g.measureText(tt).width > maxW && ln){ out.push(ln); ln = word; if(out.length === max) break; } else ln = tt; } if(out.length < max && ln) out.push(ln); return out; };
+    g.textAlign = "center";
+    // dva prolaza: prvo se izmeri visina sadržaja, pa se crta centrirano po visini
+    const paint = (top, on) => {
+      const T = (txt, x, y) => { if(on) g.fillText(txt, x, y); };
+      let y = top;
+      g.fillStyle = "rgba(255,255,255,.72)"; g.font = F(800, 38); T(String(c.k).toUpperCase(), CW/2, y + 38);
+      if(c.num !== yrD.y){ g.fillStyle = "rgba(255,255,255,.55)"; g.font = F(700, 34); T(yrD.y, CW/2, y + 98); y += 130; } else y += 70;
+      let sz = /^[\d/]+$/.test(c.num) ? 420 : c.num.length <= 3 ? 360 : 230; g.font = F(800, sz); while(sz > 90 && g.measureText(c.num).width > maxW){ sz -= 10; g.font = F(800, sz); }
+      g.fillStyle = pop; T(c.num, CW/2, y + sz*.8); y += sz*.8 + 70;
+      if(c.small){ g.fillStyle = "rgba(255,255,255,.7)"; g.font = F(700, 56); T(c.small.trim(), CW/2, y + 20); y += 100; }
+      if(c.sub){ g.fillStyle = "#fff"; const ls = wrap(c.sub, 50, 700, 3); g.font = F(700, 50); ls.forEach((l, i)=>T(l, CW/2, y + 40 + i*66)); y += 40 + ls.length*66 + 40; }
+      if(c.flags && c.flags.length){ g.font = "76px system-ui, sans-serif"; g.fillStyle = "#fff"; const per = 8, fl = c.flags.slice(0, 24); for(let r=0; r*per < fl.length; r++) T(fl.slice(r*per, r*per+per).join(" "), CW/2, y + 60 + r*100); y += 60 + Math.ceil(fl.length/per)*100; if(c.flags.length > 24){ g.font = F(800, 40); T("+" + (c.flags.length - 24), CW/2, y + 10); y += 50; } }
+      if(c.chips && c.chips.length){ g.font = F(700, 38); let x0 = PAD, row = [], rows = []; for(const ch of c.chips.slice(0, 10)){ const w = Math.min(maxW, g.measureText(ch).width + 56); if(x0 + w > CW - PAD && row.length){ rows.push(row); row = []; x0 = PAD; } row.push({ch, w}); x0 += w + 16; } if(row.length) rows.push(row);
+        rows = rows.slice(0, 5);
+        if(on) rows.forEach((r, i)=>{ const tot = r.reduce((a, o)=>a + o.w, 0) + 16*(r.length-1); let x = (CW - tot)/2; for(const o of r){ g.fillStyle = "rgba(255,255,255,.14)"; g.beginPath(); g.roundRect(x, y + 20 + i*88, o.w, 70, 35); g.fill(); g.fillStyle = "#fff"; let tx = o.ch; while(g.measureText(tx).width > o.w - 56 && tx.length > 2) tx = tx.slice(0, -2) + "…"; g.fillText(tx, x + o.w/2, y + 68 + i*88); x += o.w + 16; } });
+        y += 20 + rows.length*88; }
+      return y - top;
+    };
+    const hgt = paint(0, false); paint(Math.max(200, (CH - 200 - hgt)/2), true);
+    g.fillStyle = "rgba(255,255,255,.72)"; g.font = F(700, 30); g.fillText(t("storyFoot"), CW/2, CH - 90);
+    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    await downloads.save({filename: fill(t("yrFile"), {y: yrD.y}), data: blob});
+  }catch(e){ const k = e && e.code; if(k !== "declined") toast(t("cantSave"), true); }
+  finally{ btn.disabled = false; }
+}
+$("yrOne").addEventListener("click", exportYearSlide);
 function yrUpdateEntry(){
   const y = yearOf(), b = $("yrOpen"); if(!b) return;
   b.hidden = !y || !downloads; if(y) $("yrOpenT").textContent = fill(t("yrOpenT"), {y});
@@ -4507,7 +4838,7 @@ $("yrOpen").addEventListener("click", openYear);
 $("yrClose").addEventListener("click", closeYear);
 $("yrNext").addEventListener("click", ()=>{ if(yrI < yrSlides.length-1){ yrI++; yrRender(); } else closeYear(); });
 $("yrPrev").addEventListener("click", ()=>{ if(yrI>0){ yrI--; yrRender(); } });
-$("yrSlide").addEventListener("click", e=>{ if(e.target.closest("#yrShare")){ clearTimeout(yrT); exportYearStory(); } });
+$("yrSlide").addEventListener("click", e=>{ if(e.target.closest("#yrShare")){ clearTimeout(yrT); exportYearStory(); } const yp = e.target.closest("[data-yrpick]"); if(yp){ openYear(yp.dataset.yrpick); } });
 // slike u dnevniku
 document.addEventListener("change", e=>{
   const inp = e.target.closest && e.target.closest("[data-phadd]"); if(!inp) return;
@@ -5106,7 +5437,7 @@ $("adPrivacyBtn").addEventListener("click", ()=>{ if(window.__adPrivacy) window.
     // mobilna aplikacija (i lokalno testiranje): deljenje preko sistema ili preuzimanje
     downloads = {save: async ({filename, data})=>{
       // Android aplikacija: datoteka ide u keš aplikacije, pa se otvara sistemski meni „Deli“
-      if(window.__nativeShareImage && /^image\//.test(data.type)){
+      if(window.__nativeShareImage && /^image\/|^application\/pdf$/.test(data.type)){
         const b64 = await new Promise((ok, bad)=>{ const r = new FileReader(); r.onload = ()=>ok(String(r.result).split(",")[1]); r.onerror = ()=>bad(r.error); r.readAsDataURL(data); });
         await window.__nativeShareImage(filename, b64, t("title")); return {status:"saved"};
       }
