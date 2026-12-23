@@ -5467,11 +5467,10 @@ $("adPrivacyBtn").addEventListener("click", ()=>{ if(window.__adPrivacy) window.
         // prvo se sačuva u telefon (galerija / Documents), pa se otvori „Deli“; zatvoren „Deli“ nije greška
         let where = null;
         if(window.__nativeSaveImage){ const d = new Date(), st = d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "-" + String(d.getHours()).padStart(2,"0") + String(d.getMinutes()).padStart(2,"0") + String(d.getSeconds()).padStart(2,"0");
-          try{ where = await window.__nativeSaveImage(filename.replace(/(\.[a-z]+)$/i, "-" + st + "$1"), b64, data.type === "application/pdf"); }catch(e){ where = null; } }
+          try{ where = await window.__nativeSaveImage(filename.replace(/(\.[a-z]+)$/i, "-" + st + "$1"), b64, data.type === "application/pdf"); }catch(e){ where = null; }  if(where) toast(fill(t("imgSaved"), {w: where})); }
         try{ await window.__nativeShareImage(filename, b64, t("title")); }
         catch(e){ const m = String((e && (e.message || e.errorMessage)) || e || "");
           if(!where){ if(/cancel/i.test(m)) throw Object.assign(new Error("declined"), {code:"declined"}); throw e; } }
-        if(where) toast(fill(t("imgSaved"), {w: where}));
         return {status:"saved", where};
       }
       if(!/^image\//.test(data.type)){
