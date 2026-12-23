@@ -2724,7 +2724,7 @@ async function exportCompare(fr, d, btn){
     g.fillStyle = "rgba(255,255,255,.72)"; g.font = F(700, 30); g.fillText(t("storyFoot"), W/2, H - 70);
     const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
     await downloads.save({filename: t("cmpFile"), data: blob});
-  }catch(e){ const k = e && e.code; if(k !== "declined") toast(t("cantSave"), true); }
+  }catch(e){ console.warn("export:", e && (e.name + " " + e.message)); const k = e && e.code; if(k !== "declined") toast(t("cantSave"), true); }
   finally{ btn.disabled = false; }
 }
 function initCompare(){
@@ -4304,7 +4304,7 @@ async function exportPdf(btn){
     const newPage = () => { cv = document.createElement("canvas"); cv.width = W; cv.height = H; g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); pageNo++; };
     const finish = async () => {
       g.fillStyle = MUT; g.font = F(600, 22); g.textAlign = "left"; g.fillText(t("pdfTitle") + " · " + t("title"), M, H - 56); g.textAlign = "right"; g.fillText(String(pageNo), W - M, H - 56); g.textAlign = "left";
-      const blob = await new Promise(ok => cv.toBlob(ok, "image/jpeg", .86));
+      let blob; try{ blob = await canvasBlob(cv, "image/jpeg", .86); }catch(e){ throw Object.assign(new Error("pdf page"), {code:"page"}); }
       pages.push({w: W, h: H, bytes: new Uint8Array(await blob.arrayBuffer())});
     };
     const wrap = (txt, px, w, maxW, max) => { g.font = F(w, px); const out = []; for(const para of String(txt).split(/\n+/)){ let ln = ""; for(const word of para.split(/\s+/).filter(Boolean)){ const tt = ln ? ln + " " + word : word; if(g.measureText(tt).width > maxW && ln){ out.push(ln); ln = word; } else ln = tt; } if(ln) out.push(ln); } if(out.length > max){ out.length = max; out[max-1] = out[max-1].replace(/.{0,2}$/, "…"); } return out; };
@@ -4335,7 +4335,7 @@ async function exportPdf(btn){
     await finish();
     // putovanja: blokovi jedan ispod drugog, nova strana kad ponestane mesta
     newPage(); let y = M;
-    const loadImg = async id => { try{ const u = await photoUrl(id); if(!u) return null; return await new Promise(ok=>{ const im = new Image(); im.onload = ()=>ok(im); im.onerror = ()=>ok(null); im.src = u; }); }catch(e){ return null; } };
+    const loadImg = canvasPhoto;
     if(!entries.length){ g.fillStyle = MUT; g.font = F(600, 34); g.fillText(t("pdfEmpty"), M, y + 40); }
     for(const {c, tr} of entries){
       const note = tr.note ? wrap(tr.note, 28, 500, CWd - 40, 12) : [];
@@ -4366,11 +4366,32 @@ async function exportPdf(btn){
     const pdf = pdfFromJpegs(pages);
     await downloads.save({filename: t("pdfFile"), data: pdf});
     toast(window.__nativeShareImage ? t("shareSent") : t("saved"));
-  }catch(e){ const k = e && (e.code || (e.name==="AbortError" ? "declined" : "")); if(k !== "declined") toast(t("cantSave"), true); }
+  }catch(e){ console.warn("export:", e && (e.name + " " + e.message)); const k = e && (e.code || (e.name==="AbortError" ? "declined" : "")); if(k !== "declined") toast(t("cantSave"), true); }
   finally{ pdfBusy = false; if(btn && btn.isConnected) btn.disabled = false; }
 }
 let pdfBusy = false;
 // Pečat jednog putovanja kao slika za priču (1080×1920): fotografija (ako postoji), pečat, potpis aplikacije.
+// Fotografija iz dnevnika za crtanje na platnu: preko blob-a, da platno nikad ne bude „zaprljano“ tuđim poreklom
+async function canvasPhoto(id){
+  if(!id) return null;
+  try{
+    const u = await photoUrl(id); if(!u) return null;
+    let blob = null; try{ const r = await fetch(u); if(r.ok) blob = await r.blob(); }catch(e){ blob = null; }
+    if(blob && window.createImageBitmap){ try{ return await createImageBitmap(blob); }catch(e){} }
+    const src = blob ? URL.createObjectURL(blob) : u;
+    const im = await new Promise(ok=>{ const x = new Image(); x.onload = ()=>ok(x); x.onerror = ()=>ok(null); x.src = src; });
+    if(blob) setTimeout(()=>URL.revokeObjectURL(src), 30000);
+    return im;
+  }catch(e){ return null; }
+}
+// toBlob sa proverom: baca grešku umesto da vrati prazno
+function canvasBlob(cv, type, q){
+  return new Promise((ok, bad)=>{ try{ cv.toBlob(b=>b && b.size ? ok(b) : bad(new Error("empty")), type, q); }catch(e){ bad(e); } });
+}
+// roundRect za starije Android WebView (Chrome < 99)
+if(window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r){ r = Math.max(0, Math.min(+r || 0, Math.abs(w)/2, Math.abs(h)/2)); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); return this; };
+}
 async function exportStamp(code, i, btn){
   const c = BY_CODE[code], tr = (cleanNotes()[code] || {trips:[]}).trips[i];
   if(!c || !tr || !downloads) return;
@@ -4379,6 +4400,7 @@ async function exportStamp(code, i, btn){
     const CW = 1080, CH = 1920, PAD = 80, h = stampHash(code), round = h % 2 === 1;
     const INK = ["#B9E35A","#5FD3B4","#FF8A6B","#D7A6FF","#E8C46A"][h % 5], BG = "#0B1220";
     const F = (w, px) => `${w} ${px}px Manrope, system-ui, sans-serif`;
+    const render = async usePhoto => {
     const cv = document.createElement("canvas"); cv.width = CW; cv.height = CH; const g = cv.getContext("2d");
     g.fillStyle = BG; g.fillRect(0, 0, CW, CH);
     let gr = g.createRadialGradient(CW*.85, -120, 0, CW*.85, -120, 1100); gr.addColorStop(0, "rgba(30,58,107,1)"); gr.addColorStop(1, "rgba(30,58,107,0)"); g.fillStyle = gr; g.fillRect(0, 0, CW, CH);
@@ -4387,8 +4409,7 @@ async function exportStamp(code, i, btn){
     g.textBaseline = "alphabetic"; g.textAlign = "left"; g.fillStyle = "#fff"; g.font = F(800, 64); g.fillText(t("stampStory"), PAD, 190);
     g.fillStyle = INK; g.fillText(".", PAD + g.measureText(t("stampStory")).width + 2, 190);
     // fotografija putovanja (prva), isečena da popuni okvir
-    let img = null;
-    if(tr.ph && tr.ph.length){ try{ const u = await photoUrl(tr.ph[0]); if(u) img = await new Promise((ok, bad)=>{ const im = new Image(); im.onload = ()=>ok(im); im.onerror = bad; im.src = u; }); }catch(e){ img = null; } }
+    const img = usePhoto ? await canvasPhoto(tr.ph && tr.ph[0]) : null;
     const note = String(tr.note || "").replace(/\s+/g, " ").trim();
     let cy = note ? 860 : 940;
     if(img){
@@ -4440,10 +4461,14 @@ async function exportStamp(code, i, btn){
     const cta = t("igCta") + " →"; g.font = F(800, 26); const cwid = g.measureText(cta).width + 56;
     g.fillStyle = INK; g.beginPath(); g.roundRect(CW - PAD - cwid, fy - 58, cwid, 64, 32); g.fill();
     g.fillStyle = BG; g.textAlign = "center"; g.fillText(cta, CW - PAD - cwid/2, fy - 17);
-    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    return await canvasBlob(cv, "image/png");
+    };
+    // ako fotografija ne može da se iscrta (stariji WebView, oštećena slika), slika se pravi bez nje
+    let blob = null; try{ blob = await render(true); }catch(e){ blob = null; }
+    if(!blob) blob = await render(false);
     await downloads.save({filename:t("fileStamp"), data:blob});
     toast(window.__nativeShareImage ? t("shareSent") : t("saved"));
-  }catch(e){
+  }catch(e){ console.warn("export:", e && (e.name + " " + e.message));
     const k = e && (e.code || (e.name==="AbortError" ? "declined" : ""));
     if(k!=="declined") toast(k==="rate_limited" ? t("wait") : t("cantSave"), true);
   }finally{ if(btn) btn.disabled = false; }
@@ -4826,7 +4851,7 @@ async function exportYearSlide(){
     g.fillStyle = "rgba(255,255,255,.72)"; g.font = F(700, 30); g.fillText(t("storyFoot"), CW/2, CH - 90);
     const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
     await downloads.save({filename: fill(t("yrFile"), {y: yrD.y}), data: blob});
-  }catch(e){ const k = e && e.code; if(k !== "declined") toast(t("cantSave"), true); }
+  }catch(e){ console.warn("export:", e && (e.name + " " + e.message)); const k = e && e.code; if(k !== "declined") toast(t("cantSave"), true); }
   finally{ btn.disabled = false; }
 }
 $("yrOne").addEventListener("click", exportYearSlide);

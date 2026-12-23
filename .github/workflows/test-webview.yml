@@ -1,0 +1,67 @@
+# Proba funkcija u pravom Android WebView-u: pravi DEBUG APK (bez tajni), pokrene ga na emulatoru
+# i preko DevTools protokola izvrši .github/webview/probe.js (izvoz slika, PDF, widget mapa).
+# Ručno: Actions → "Test WebView" → Run workflow. Samo pravo čitanja, bez tajni.
+
+name: Test WebView
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  webview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Debug APK
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm rebuild sharp
+          npm run build:android
+          npx cap add android
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app-debug.apk"
+      - name: KVM za emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Skripta
+        run: |
+          cat > test.sh <<'SH'
+          adb install -r app-debug.apk
+          adb logcat -c
+          adb shell monkey -p rs.atlasputovanja.app -c android.intent.category.LAUNCHER 1
+          sleep 45
+          S=$(adb shell cat /proc/net/unix | grep -oE "webview_devtools_remote_[0-9]+" | head -1)
+          echo "socket: $S"
+          adb forward tcp:9222 localabstract:$S
+          (sleep 75; adb shell input keyevent KEYCODE_BACK) &
+          timeout 170 node .github/webview/cdp.mjs .github/webview/probe.js || echo "CDP NIJE USPEO"
+          echo "== widget fajl =="; adb shell run-as rs.atlasputovanja.app ls -la files/widget || true
+          adb logcat -d > logcat.txt
+          echo "== padovi =="; grep -E "FATAL EXCEPTION|AndroidRuntime" logcat.txt | head -30 || true
+          echo "== konzola =="; grep -E "Capacitor/Console" logcat.txt | grep -iE "warn|error|export" | head -40 || true
+          SH
+      - name: Emulator i proba
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash test.sh
