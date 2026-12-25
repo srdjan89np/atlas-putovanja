@@ -32,5 +32,7 @@
   // pravi put: upis u keš i Android „Deli“ (sheet se zatvori sa BACK iz skripte)
   toasts.length = 0; exportStamp("IT", 0, null); await new Promise(r => setTimeout(r, 7000)); out.realShareOpen = toasts.slice();
   await new Promise(r => setTimeout(r, 12000)); out.afterCancel = toasts.slice();
+  try { localStorage.setItem(XKEY, JSON.stringify({ next: { code: "JP", date: "2027-03-20" }, plan: { days: ["Tokio", "Kjoto"] }, flight: { no: "JU 500", date: "2027-03-20", time: "06:30" } })); const c = await planCode(); const p = await readPlan(c); out.plan = c.slice(0, 4) + " len " + c.length + " -> " + (p && p.c + " " + p.p.length + " " + (p.f && p.f.no)); } catch (e) { out.plan = String(e); }
+  try { out.phrases = (pzHTML("JP").match(/<dt>/g) || []).length; } catch (e) { out.phrases = String(e); }
   return JSON.stringify(out);
 })()
