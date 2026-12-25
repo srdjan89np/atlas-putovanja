@@ -1063,6 +1063,15 @@ html:not(.has-native) p.nat-only{display:flex!important;opacity:.7}
 html:not(.has-native) .nat-only button,html:not(.has-native) .nat-only select{pointer-events:none}
 .natnote{display:none;font-size:12px;font-weight:700;color:var(--accent)}
 html:not(.has-native) .natnote{display:block}
+.flgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.flgrid .fl-no{grid-column:1/-1}.flgrid .cmpin{min-height:44px;font-size:15px;width:100%;box-sizing:border-box}.flgrid .fl-no .cmpin{text-transform:uppercase;font-family:var(--f-mono);letter-spacing:.04em}
+.plsec .nxrow .link{align-self:center;min-height:44px;display:inline-flex;align-items:center}
+.flok{margin:10px 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+.pz{margin:10px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.pz>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:6px 14px;font-weight:800;font-size:15px}
+.pzl{margin:0;padding:0 14px 6px;display:grid;gap:0}.pzl>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.pzl dt{font-size:13px;color:var(--muted);font-weight:600}.pzl dd{margin:0;display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:15px;overflow-wrap:anywhere}.pzl dd small{font-weight:500;font-size:12.5px;color:var(--muted)}
+.pz .ppsrc{display:block;padding:0 14px 12px}
+.spin{border-style:dashed}
+@media (max-width:370px){.flgrid{grid-template-columns:minmax(0,1fr)}.pzl>div{grid-template-columns:minmax(0,1fr);gap:2px}}
 /* mali ekrani */
 @media (max-width:370px){
 li.c{grid-template-columns:auto minmax(0,1fr);row-gap:6px}
@@ -1352,7 +1361,7 @@ const T = {
   pTitle:"Lista želja po prioritetu", pEmpty:"Lista želja je prazna. Označi zvezdicom države koje želiš da posetiš.", prio:"Prioritet", pNext:"sledeće",
   sTitle:"Predlozi", sText:"Neobiđene države blizu onih koje su već na tvojoj mapi.", sNear:"Blizu", sEmpty:"Predlozi se pojavljuju kad označiš bar jednu obiđenu državu.",
   sNoMap:"Predlozi su dostupni kad se učita mapa.", sNone:"Nema predloga: sve države u blizini su već obiđene.", onWishShort:"na listi želja", addWish:"Dodaj na listu želja",
-  imgSaved:"Sačuvano u telefon: {w}", plTitle:"Plan po danima", plNone:"još nema", plDay:"Dan {n}", plPh:"Mesta, izleti, rezervacije…", plEmpty:"Isplaniraj putovanje dan po dan: šta da vidiš, gde da jedeš, šta da rezervišeš.", plAdd:"Dodaj dan", plRm:"Ukloni poslednji dan", plHint:"Posle puta, „Kako je bilo?“ prenosi plan, datume i troškove u Dnevnik.", exTitle:"Troškovi puta", exNone:"još nema", exBudget:"Planirani budžet", exOver:"Prekoračeno za {v}", exLeft:"Ostalo je {v}", exCat:"Kategorija", exAmt:"Iznos", exNote:"Opis (neobavezno)", exDel:"Ukloni trošak", ex_stay:"Smeštaj", ex_trans:"Prevoz", ex_food:"Hrana i piće", ex_fun:"Ulaznice i izleti", ex_shop:"Kupovina", ex_other:"Ostalo", docTitle:"Dokumenta", docNone:"dodaj datume", docText:"Upiši kad ističu dokumenta. Podsetiću te 30 i 7 dana ranije.", doc_pass:"Pasoš važi do", doc_idc:"Lična karta važi do", doc_ins:"Putno osiguranje važi do", docExpired:"{d}: isteklo!", docSoon:"{d}: ističe za {n}.", docPassTrip:"Pasoš ističe pre sledećeg putovanja!", docPass6:"Pasoš važi manje od 6 meseci posle polaska. Mnoge zemlje to traže.", docInsTrip:"Putno osiguranje ističe pre polaska.", docSet:"Podsetnik je uključen.", docNTitle:"Dokument uskoro ističe", docNBody:"{d}: ističe za {n} ({date}).", ppTitle:"Pre puta", ppPlug:"Utičnica", ppPlugOk:"Naši utikači odgovaraju.", ppPlugEuro:"Tanki (euro) utikač radi, šuko ne. Ponesi adapter.", ppPlugNeed:"Treba ti adapter.", ppVolt:"Napon je niži: većina punjača radi (100–240 V), proveri fen i peglu.", ppTime:"Vreme", ppSame:"isto kao kod tebe", ppNow:"sada", ppMulti:"Više vremenskih zona, prikazano za prestonicu.", ppEm:"Hitni brojevi", ppEm2:"Policija {p} · Hitna {a}", ppEmNone:"Proveri na licu mesta", ppTip:"Napojnica", ppTip_0:"nije običaj", ppTip_R:"zaokruži račun", ppTip_5:"5–10%", ppTip_10:"oko 10%", ppTip_15:"15–20%, očekuje se", ppTip_I:"obično je uračunata u račun", ppWater:"Voda iz česme", ppWater_Y:"pitka", ppWater_N:"nije pitka, kupuj flaširanu", ppWater_P:"zavisi od mesta, sigurnije flaširana", ppAddAdapter:"+ Dodaj adapter u spisak za put", ppAdapterItem:"Adapter {p} ({c})", ppAdded:"Dodato u spisak za put.", ppSrc:"Orijentacioni podaci. Proveri pre puta.", cvTitle:"Konvertor valuta", cvAmt:"Iznos", cvFrom:"Iz valute", cvNoRate:"osveži kurs", pdfBtn:"Izvezi dnevnik u PDF", pdfTitle:"Moj putni dnevnik", pdfFile:"moj-putni-dnevnik.pdf", pdfC:"država", pdfT:"putovanja", pdfG:"gradova", pdfK:"kontinenata", pdfD:"dana na putu", pdfEmpty:"Još nema upisanih putovanja.", cmpFriends:"Prijatelji", cmpMatch:"Poklapanje", cmpScore:"Država", cmpConts:"Kontinenata", cmpLeadMe:"Vodiš za {n}. Samo nastavi!", cmpLeadThem:"{f} vodi za {n}. Vreme je za put!", cmpLeadTie:"Izjednačeno! Ko će prvi dalje?", cmpWishNext:"Sledeće zajedno: oboje želite", cmpAsk:"{f} je bio/la tamo, a ti želiš: pitaj za savete", cmpTell:"Ti si bio/la tamo, a {f} želi: preporuči mesta", cmpOld:"Kod koji si dobio/la ({f}) je star {n} dana. Zamoli za novi da vidiš šta je novo.", cmpImg:"Podeli kao sliku", cmpRemove:"Ukloni prijatelja ({f})", cmpFile:"poredjenje-mapa.png", yrOne:"Podeli ovu sliku", yrS1:"Države: {c} · Gradovi: {n}", yrPick:"Izaberi godinu", yrDaysK:"Dana na putu", yrDaysU:" dana", yrDaysS:"Najduže: {c}, {n}", yrCostK:"Potrošeno na putovanja", yrCostS:"Putovanja sa upisanim troškom: {n}", yrTopK:"Omiljena država", yrTopS:"{n} putovanja ove godine", qMapMode:"Na mapi", qMapQ:"Gde je {c}? Dodirni državu na mapi.", qMapAria:"Mapa za odgovor", qMapYou:"Dodirnuo/la si: {c}", qRegion:"Region", qWorld:"Ceo svet", qTime:"Brza runda", qTimeHint:"Što više tačnih za 60 sekundi", qBestT:"Najbolje: {s} tačnih", qTimeOf:"tačnih za 60 sekundi", qTimeProg:"Tačnih: {s}", qAcc:"Tačnost", qTitle:"Kviz", qIntro:"Deset pitanja, 15 sekundi za svako. Izaberi vrstu kviza.", qFlags:"Zastave", qCaps:"Glavni gradovi", qMix:"Mešano", qShapes:"Oblik države", qShape:"Koja je ovo država?", qShapeAria:"Obris države", qFlag:"Čija je ovo zastava?", qFlagAria:"Zastava",
+  imgSaved:"Sačuvano u telefon: {w}", flTitle:"Let", flNone:"dodaj let", flNo:"Broj leta", flNoPh:"npr. JU 500", flDate:"Datum leta", flTime:"Vreme poletanja", flText:"Upiši let i podsetiću te dan ranije na online check-in, a 3 sata pre poletanja da kreneš na aerodrom.", flCheck:"Vreme je lokalno, mesta odakle letiš. Tačno vreme check-ina proveri kod avio-kompanije.", flStatus:"Status leta", flDel:"Ukloni let", flSet:"Podsetnici za let su uključeni", flBad:"Upiši broj leta, npr. JU 500", flOn:"Podsetnici: dan pre leta i 3 sata pre poletanja ({d}, {h})", flPast:"Ovaj let je prošao.", flCkT:"✈️ Check-in za let {f}", flCkB:"Kod većine avio-kompanija online check-in se otvara 24 sata pre leta. Let je {d} u {h}.", flGoT:"✈️ Vreme je za aerodrom", flGoB:"Let {f} poleće za 3 sata, u {h}. Srećan put!", pzTitle:"Osnovne fraze", pzHint:"Radi i bez interneta.", pz_hi:"Zdravo", pz_thx:"Hvala", pz_pls:"Molim", pz_yes:"Da", pz_no:"Ne", pz_sorry:"Izvinite", pz_much:"Koliko košta?", pz_wc:"Gde je toalet?", pz_cheers:"Živeli!", spShare:"Podeli plan", spTitle:"Plan puta", spMsg:"Planiram put: {f} {c}, {d}. Pogledaj plan po danima i spisak za put u aplikaciji Atlas putovanja: {l}", spInT:"Saputnik ti šalje plan puta", spInTn:"{n} ti šalje plan puta", spInDays:"plan za {n}", spInFl:"let {f}", spReplace:"Uvoz će zameniti tvoje sledeće putovanje ({c}).", spPast:"Ovo putovanje je već prošlo.", spImport:"Uvezi plan", spNo:"Ne, hvala", spDone:"Plan puta je uvezen", spBad:"Link plana nije ispravan", spCopied:"Link plana je kopiran. Pošalji ga saputniku.", plTitle:"Plan po danima", plNone:"još nema", plDay:"Dan {n}", plPh:"Mesta, izleti, rezervacije…", plEmpty:"Isplaniraj putovanje dan po dan: šta da vidiš, gde da jedeš, šta da rezervišeš.", plAdd:"Dodaj dan", plRm:"Ukloni poslednji dan", plHint:"Posle puta, „Kako je bilo?“ prenosi plan, datume i troškove u Dnevnik.", exTitle:"Troškovi puta", exNone:"još nema", exBudget:"Planirani budžet", exOver:"Prekoračeno za {v}", exLeft:"Ostalo je {v}", exCat:"Kategorija", exAmt:"Iznos", exNote:"Opis (neobavezno)", exDel:"Ukloni trošak", ex_stay:"Smeštaj", ex_trans:"Prevoz", ex_food:"Hrana i piće", ex_fun:"Ulaznice i izleti", ex_shop:"Kupovina", ex_other:"Ostalo", docTitle:"Dokumenta", docNone:"dodaj datume", docText:"Upiši kad ističu dokumenta. Podsetiću te 30 i 7 dana ranije.", doc_pass:"Pasoš važi do", doc_idc:"Lična karta važi do", doc_ins:"Putno osiguranje važi do", docExpired:"{d}: isteklo!", docSoon:"{d}: ističe za {n}.", docPassTrip:"Pasoš ističe pre sledećeg putovanja!", docPass6:"Pasoš važi manje od 6 meseci posle polaska. Mnoge zemlje to traže.", docInsTrip:"Putno osiguranje ističe pre polaska.", docSet:"Podsetnik je uključen.", docNTitle:"Dokument uskoro ističe", docNBody:"{d}: ističe za {n} ({date}).", ppTitle:"Pre puta", ppPlug:"Utičnica", ppPlugOk:"Naši utikači odgovaraju.", ppPlugEuro:"Tanki (euro) utikač radi, šuko ne. Ponesi adapter.", ppPlugNeed:"Treba ti adapter.", ppVolt:"Napon je niži: većina punjača radi (100–240 V), proveri fen i peglu.", ppTime:"Vreme", ppSame:"isto kao kod tebe", ppNow:"sada", ppMulti:"Više vremenskih zona, prikazano za prestonicu.", ppEm:"Hitni brojevi", ppEm2:"Policija {p} · Hitna {a}", ppEmNone:"Proveri na licu mesta", ppTip:"Napojnica", ppTip_0:"nije običaj", ppTip_R:"zaokruži račun", ppTip_5:"5–10%", ppTip_10:"oko 10%", ppTip_15:"15–20%, očekuje se", ppTip_I:"obično je uračunata u račun", ppWater:"Voda iz česme", ppWater_Y:"pitka", ppWater_N:"nije pitka, kupuj flaširanu", ppWater_P:"zavisi od mesta, sigurnije flaširana", ppAddAdapter:"+ Dodaj adapter u spisak za put", ppAdapterItem:"Adapter {p} ({c})", ppAdded:"Dodato u spisak za put.", ppSrc:"Orijentacioni podaci. Proveri pre puta.", cvTitle:"Konvertor valuta", cvAmt:"Iznos", cvFrom:"Iz valute", cvNoRate:"osveži kurs", pdfBtn:"Izvezi dnevnik u PDF", pdfTitle:"Moj putni dnevnik", pdfFile:"moj-putni-dnevnik.pdf", pdfC:"država", pdfT:"putovanja", pdfG:"gradova", pdfK:"kontinenata", pdfD:"dana na putu", pdfEmpty:"Još nema upisanih putovanja.", cmpFriends:"Prijatelji", cmpMatch:"Poklapanje", cmpScore:"Država", cmpConts:"Kontinenata", cmpLeadMe:"Vodiš za {n}. Samo nastavi!", cmpLeadThem:"{f} vodi za {n}. Vreme je za put!", cmpLeadTie:"Izjednačeno! Ko će prvi dalje?", cmpWishNext:"Sledeće zajedno: oboje želite", cmpAsk:"{f} je bio/la tamo, a ti želiš: pitaj za savete", cmpTell:"Ti si bio/la tamo, a {f} želi: preporuči mesta", cmpOld:"Kod koji si dobio/la ({f}) je star {n} dana. Zamoli za novi da vidiš šta je novo.", cmpImg:"Podeli kao sliku", cmpRemove:"Ukloni prijatelja ({f})", cmpFile:"poredjenje-mapa.png", yrOne:"Podeli ovu sliku", yrS1:"Države: {c} · Gradovi: {n}", yrPick:"Izaberi godinu", yrDaysK:"Dana na putu", yrDaysU:" dana", yrDaysS:"Najduže: {c}, {n}", yrCostK:"Potrošeno na putovanja", yrCostS:"Putovanja sa upisanim troškom: {n}", yrTopK:"Omiljena država", yrTopS:"{n} putovanja ove godine", qMapMode:"Na mapi", qMapQ:"Gde je {c}? Dodirni državu na mapi.", qMapAria:"Mapa za odgovor", qMapYou:"Dodirnuo/la si: {c}", qRegion:"Region", qWorld:"Ceo svet", qTime:"Brza runda", qTimeHint:"Što više tačnih za 60 sekundi", qBestT:"Najbolje: {s} tačnih", qTimeOf:"tačnih za 60 sekundi", qTimeProg:"Tačnih: {s}", qAcc:"Tačnost", qTitle:"Kviz", qIntro:"Deset pitanja, 15 sekundi za svako. Izaberi vrstu kviza.", qFlags:"Zastave", qCaps:"Glavni gradovi", qMix:"Mešano", qShapes:"Oblik države", qShape:"Koja je ovo država?", qShapeAria:"Obris države", qFlag:"Čija je ovo zastava?", qFlagAria:"Zastava",
   toTop:"Na vrh", grpAria:"Prikaži države: {c}", sortLbl:"Redosled", sortAz:"Abecedno", sortYear:"Po godini posete", sortPrio:"Po prioritetu",
   remind:"Dodato je 10 novih oznaka. Sačuvaj rezervnu kopiju podataka.", remindBtn:"Sačuvaj kopiju",
   stTitle:"Statistika", stArea:"površine sveta", stPop:"stanovništva sveta", stConts:"kontinenata", stTrips:"putovanja", stCities:"gradova", stFirst:"prvo putovanje", stTop:"najviše putovanja", stByYear:"Putovanja po godinama", stNoTrips:"Upiši putovanja u Dnevnik i ovde će se pojaviti godine.",
@@ -1425,7 +1434,7 @@ const T = {
   pTitle:"Wish list by priority", pEmpty:"Your wish list is empty. Star the countries you want to visit.", prio:"Priority", pNext:"next",
   sTitle:"Suggestions", sText:"Countries you haven't visited that are close to ones you have.", sNear:"Near", sEmpty:"Suggestions appear once you mark at least one visited country.",
   sNoMap:"Suggestions are available once the map loads.", sNone:"No suggestions: you've visited every country nearby.", onWishShort:"on the wish list", addWish:"Add to wish list",
-  imgSaved:"Saved to your phone: {w}", plTitle:"Day-by-day plan", plNone:"none yet", plDay:"Day {n}", plPh:"Places, trips, bookings…", plEmpty:"Plan your trip day by day: what to see, where to eat, what to book.", plAdd:"Add a day", plRm:"Remove the last day", plHint:"After the trip, “How was it?” moves the plan, dates and costs into the Journal.", exTitle:"Trip costs", exNone:"none yet", exBudget:"Planned budget", exOver:"Over by {v}", exLeft:"{v} left", exCat:"Category", exAmt:"Amount", exNote:"Note (optional)", exDel:"Remove cost", ex_stay:"Accommodation", ex_trans:"Transport", ex_food:"Food and drinks", ex_fun:"Tickets and tours", ex_shop:"Shopping", ex_other:"Other", docTitle:"Documents", docNone:"add dates", docText:"Enter when your documents expire. I'll remind you 30 and 7 days before.", doc_pass:"Passport valid until", doc_idc:"ID card valid until", doc_ins:"Travel insurance valid until", docExpired:"{d}: expired!", docSoon:"{d}: expires in {n}.", docPassTrip:"Your passport expires before your next trip!", docPass6:"Your passport is valid for less than 6 months after departure. Many countries require that.", docInsTrip:"Your travel insurance expires before departure.", docSet:"Reminder is on.", docNTitle:"A document expires soon", docNBody:"{d}: expires in {n} ({date}).", ppTitle:"Before you go", ppPlug:"Plugs", ppPlugOk:"European plugs fit.", ppPlugEuro:"The thin (Euro) plug fits, Schuko doesn't. Bring an adapter.", ppPlugNeed:"You need an adapter.", ppVolt:"Lower voltage: most chargers work (100–240 V), check hair dryers and irons.", ppTime:"Time", ppSame:"same as yours", ppNow:"now", ppMulti:"Several time zones, shown for the capital.", ppEm:"Emergency", ppEm2:"Police {p} · Ambulance {a}", ppEmNone:"Check locally", ppTip:"Tipping", ppTip_0:"not customary", ppTip_R:"round up the bill", ppTip_5:"5–10%", ppTip_10:"about 10%", ppTip_15:"15–20%, expected", ppTip_I:"usually included in the bill", ppWater:"Tap water", ppWater_Y:"safe to drink", ppWater_N:"not safe, buy bottled", ppWater_P:"depends on the place, bottled is safer", ppAddAdapter:"+ Add an adapter to the packing list", ppAdapterItem:"Adapter {p} ({c})", ppAdded:"Added to the packing list.", ppSrc:"Approximate data. Check before you go.", cvTitle:"Currency converter", cvAmt:"Amount", cvFrom:"From currency", cvNoRate:"update rates", pdfBtn:"Export journal as PDF", pdfTitle:"My travel journal", pdfFile:"my-travel-journal.pdf", pdfC:"countries", pdfT:"trips", pdfG:"cities", pdfK:"continents", pdfD:"days travelling", pdfEmpty:"No trips written down yet.", cmpFriends:"Friends", cmpMatch:"Match", cmpScore:"Countries", cmpConts:"Continents", cmpLeadMe:"You lead by {n}. Keep going!", cmpLeadThem:"{f} leads by {n}. Time for a trip!", cmpLeadTie:"It's a tie! Who goes next?", cmpWishNext:"Next together: you both want to go", cmpAsk:"Ask {f} for tips: they've been, you want to go", cmpTell:"Recommend to {f}: you've been, they want to go", cmpOld:"{f}'s code is {n} days old. Ask for a new one to see what's changed.", cmpImg:"Share as image", cmpRemove:"Remove {f}", cmpFile:"map-comparison.png", yrOne:"Share this slide", yrS1:"Countries: {c} · Cities: {n}", yrPick:"Pick a year", yrDaysK:"Days travelling", yrDaysU:" days", yrDaysS:"Longest: {c}, {n}", yrCostK:"Spent on travel", yrCostS:"Trips with a cost: {n}", yrTopK:"Favourite country", yrTopS:"{n} trips this year", qMapMode:"On the map", qMapQ:"Where is {c}? Tap the country on the map.", qMapAria:"Map for your answer", qMapYou:"You tapped: {c}", qRegion:"Region", qWorld:"Whole world", qTime:"Speed round", qTimeHint:"As many right answers as you can in 60 seconds", qBestT:"Best: {s} correct", qTimeOf:"correct in 60 seconds", qTimeProg:"Correct: {s}", qAcc:"Accuracy", qTitle:"Quiz", qIntro:"Ten questions, 15 seconds each. Pick a quiz type.", qFlags:"Flags", qCaps:"Capitals", qMix:"Mixed", qShapes:"Country shapes", qShape:"Which country is this?", qShapeAria:"Country outline", qFlag:"Whose flag is this?", qFlagAria:"Flag",
+  imgSaved:"Saved to your phone: {w}", flTitle:"Flight", flNone:"add a flight", flNo:"Flight number", flNoPh:"e.g. BA 123", flDate:"Flight date", flTime:"Departure time", flText:"Add your flight and I’ll remind you a day before about online check-in, and 3 hours before take-off to leave for the airport.", flCheck:"Local time where you fly from. Check the exact check-in time with your airline.", flStatus:"Flight status", flDel:"Remove flight", flSet:"Flight reminders are on", flBad:"Enter a flight number, e.g. BA 123", flOn:"Reminders: the day before and 3 hours before take-off ({d}, {h})", flPast:"This flight has already left.", flCkT:"✈️ Check-in for flight {f}", flCkB:"Most airlines open online check-in 24 hours before the flight. Your flight is on {d} at {h}.", flGoT:"✈️ Time to head to the airport", flGoB:"Flight {f} takes off in 3 hours, at {h}. Have a great trip!", pzTitle:"Basic phrases", pzHint:"Works offline.", pz_hi:"Hello", pz_thx:"Thank you", pz_pls:"Please", pz_yes:"Yes", pz_no:"No", pz_sorry:"Excuse me", pz_much:"How much is it?", pz_wc:"Where is the toilet?", pz_cheers:"Cheers!", spShare:"Share plan", spTitle:"Trip plan", spMsg:"I’m planning a trip: {f} {c}, {d}. See the day-by-day plan and packing list in the Travel Atlas app: {l}", spInT:"A travel buddy sent you a trip plan", spInTn:"{n} sent you a trip plan", spInDays:"plan for {n}", spInFl:"flight {f}", spReplace:"Importing will replace your next trip ({c}).", spPast:"This trip is already over.", spImport:"Import plan", spNo:"No, thanks", spDone:"Trip plan imported", spBad:"This plan link isn’t valid", spCopied:"Plan link copied. Send it to your travel buddy.", plTitle:"Day-by-day plan", plNone:"none yet", plDay:"Day {n}", plPh:"Places, trips, bookings…", plEmpty:"Plan your trip day by day: what to see, where to eat, what to book.", plAdd:"Add a day", plRm:"Remove the last day", plHint:"After the trip, “How was it?” moves the plan, dates and costs into the Journal.", exTitle:"Trip costs", exNone:"none yet", exBudget:"Planned budget", exOver:"Over by {v}", exLeft:"{v} left", exCat:"Category", exAmt:"Amount", exNote:"Note (optional)", exDel:"Remove cost", ex_stay:"Accommodation", ex_trans:"Transport", ex_food:"Food and drinks", ex_fun:"Tickets and tours", ex_shop:"Shopping", ex_other:"Other", docTitle:"Documents", docNone:"add dates", docText:"Enter when your documents expire. I'll remind you 30 and 7 days before.", doc_pass:"Passport valid until", doc_idc:"ID card valid until", doc_ins:"Travel insurance valid until", docExpired:"{d}: expired!", docSoon:"{d}: expires in {n}.", docPassTrip:"Your passport expires before your next trip!", docPass6:"Your passport is valid for less than 6 months after departure. Many countries require that.", docInsTrip:"Your travel insurance expires before departure.", docSet:"Reminder is on.", docNTitle:"A document expires soon", docNBody:"{d}: expires in {n} ({date}).", ppTitle:"Before you go", ppPlug:"Plugs", ppPlugOk:"European plugs fit.", ppPlugEuro:"The thin (Euro) plug fits, Schuko doesn't. Bring an adapter.", ppPlugNeed:"You need an adapter.", ppVolt:"Lower voltage: most chargers work (100–240 V), check hair dryers and irons.", ppTime:"Time", ppSame:"same as yours", ppNow:"now", ppMulti:"Several time zones, shown for the capital.", ppEm:"Emergency", ppEm2:"Police {p} · Ambulance {a}", ppEmNone:"Check locally", ppTip:"Tipping", ppTip_0:"not customary", ppTip_R:"round up the bill", ppTip_5:"5–10%", ppTip_10:"about 10%", ppTip_15:"15–20%, expected", ppTip_I:"usually included in the bill", ppWater:"Tap water", ppWater_Y:"safe to drink", ppWater_N:"not safe, buy bottled", ppWater_P:"depends on the place, bottled is safer", ppAddAdapter:"+ Add an adapter to the packing list", ppAdapterItem:"Adapter {p} ({c})", ppAdded:"Added to the packing list.", ppSrc:"Approximate data. Check before you go.", cvTitle:"Currency converter", cvAmt:"Amount", cvFrom:"From currency", cvNoRate:"update rates", pdfBtn:"Export journal as PDF", pdfTitle:"My travel journal", pdfFile:"my-travel-journal.pdf", pdfC:"countries", pdfT:"trips", pdfG:"cities", pdfK:"continents", pdfD:"days travelling", pdfEmpty:"No trips written down yet.", cmpFriends:"Friends", cmpMatch:"Match", cmpScore:"Countries", cmpConts:"Continents", cmpLeadMe:"You lead by {n}. Keep going!", cmpLeadThem:"{f} leads by {n}. Time for a trip!", cmpLeadTie:"It's a tie! Who goes next?", cmpWishNext:"Next together: you both want to go", cmpAsk:"Ask {f} for tips: they've been, you want to go", cmpTell:"Recommend to {f}: you've been, they want to go", cmpOld:"{f}'s code is {n} days old. Ask for a new one to see what's changed.", cmpImg:"Share as image", cmpRemove:"Remove {f}", cmpFile:"map-comparison.png", yrOne:"Share this slide", yrS1:"Countries: {c} · Cities: {n}", yrPick:"Pick a year", yrDaysK:"Days travelling", yrDaysU:" days", yrDaysS:"Longest: {c}, {n}", yrCostK:"Spent on travel", yrCostS:"Trips with a cost: {n}", yrTopK:"Favourite country", yrTopS:"{n} trips this year", qMapMode:"On the map", qMapQ:"Where is {c}? Tap the country on the map.", qMapAria:"Map for your answer", qMapYou:"You tapped: {c}", qRegion:"Region", qWorld:"Whole world", qTime:"Speed round", qTimeHint:"As many right answers as you can in 60 seconds", qBestT:"Best: {s} correct", qTimeOf:"correct in 60 seconds", qTimeProg:"Correct: {s}", qAcc:"Accuracy", qTitle:"Quiz", qIntro:"Ten questions, 15 seconds each. Pick a quiz type.", qFlags:"Flags", qCaps:"Capitals", qMix:"Mixed", qShapes:"Country shapes", qShape:"Which country is this?", qShapeAria:"Country outline", qFlag:"Whose flag is this?", qFlagAria:"Flag",
   toTop:"Back to top", grpAria:"Show countries: {c}", sortLbl:"Order", sortAz:"A–Z", sortYear:"By year visited", sortPrio:"By priority",
   remind:"You've added 10 new marks. Save a backup of your data.", remindBtn:"Save backup",
   stTitle:"Statistics", stArea:"of the world's area", stPop:"of the world's population", stConts:"continents", stTrips:"trips", stCities:"cities", stFirst:"first trip", stTop:"most trips", stByYear:"Trips by year", stNoTrips:"Add trips to the Journal and the years will show up here.",
@@ -1837,7 +1846,7 @@ function infoHTML(code){
     [t("fSide"), i.side==="L" ? t("left") : t("right")],
     [t("fBest"), bestTxt(code)],
   ];
-  return `<dl class="facts">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` + tideHTML(code) + prepHTML(code) + convHTML(code);
+  return `<dl class="facts">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` + tideHTML(code) + prepHTML(code) + pzHTML(code) + convHTML(code);
 }
 /* ---------- Pre puta: struja, vreme, hitni brojevi, napojnica, voda (orijentaciono, bez interneta) ---------- */
 const TRAVEL_RAW = `AL|Europe/Tirane|C,F|230|129/127|10|N
@@ -2454,7 +2463,7 @@ function renderPlan(){
   const wish = COUNTRIES.filter(c=>isWant(c.code)).sort((a,b)=>(prio[b.code]||0)-(prio[a.code]||0));
   const mon = new Date().getMonth()+1;
   const monName = new Intl.DateTimeFormat(lang==="en" ? "en-GB" : "sr-Latn", {month:"long"}).format(new Date(2024, mon-1, 15));
-  let html = `<h1 class="ptitle">${t("planTitle")}</h1>${nextCardHTML()}${dayPlanHTML()}${expHTML()}${packHTML()}${docsHTML()}<h2 class="sech">${t("mTitle")} <span class="mname">· ${esc(monName)}</span></h2>`;
+  let html = `<h1 class="ptitle">${t("planTitle")}</h1>${planInHTML()}${nextCardHTML()}${flightHTML()}${dayPlanHTML()}${expHTML()}${packHTML()}${docsHTML()}<h2 class="sech">${t("mTitle")} <span class="mname">· ${esc(monName)}</span></h2>`;
   const now = wish.filter(c=>bestIn(c.code, mon));
   html += `<p class="secp">${now.length ? t("mText") : t("mNone")}</p>`;
   if(now.length) html += `<ul class="list plist">` + now.map(c=>`<li class="prow">
@@ -2985,6 +2994,7 @@ function cmpMapSVG(both, me, them, f){
 // Otvoren link prijatelja (iz aplikacije ili sa veba): sačuvaj kod i prikaži poređenje
 function openFriendLink(url){
   let u = String(url||""); try{ u = decodeURIComponent(u); }catch(e){ /* pokvaren link: koristi ga takav kakav je */ }
+  if(PLAN_RE.test(u)) return openPlanLink(u);
   const du = readDuel(u); if(du){ openDuel(du); return true; }
   const fr = readCode(u); if(!fr) return false;
   friendAdd(fr.code);
@@ -3096,6 +3106,7 @@ $("cmpQrBtn").addEventListener("click", ()=>{
 });
 $("cmpName").addEventListener("input", ()=>{ if(!$("cmpQr").hidden) $("cmpQr").innerHTML = `${qrSVG(cmpLink())}<small>${t("cmpQrHint")}</small>`; });
 $("cmpGo").addEventListener("click", ()=>{
+  if(PLAN_RE.test($("cmpIn").value)){ openFriendLink($("cmpIn").value); return; }
   const fr = readCode($("cmpIn").value);
   if(!fr){ $("cmpMsg").textContent = t("cmpBad"); $("cmpMsg").classList.add("err"); return; }
   $("cmpMsg").textContent = ""; $("cmpMsg").classList.remove("err");
@@ -5280,6 +5291,7 @@ function normExtra(x){
     }
     const dc = x.docs;
     if(dc && typeof dc==="object"){ const d = {}; for(const k of DOC_KEYS) if(/^\d{4}-\d\d-\d\d$/.test(dc[k]||"")) d[k] = dc[k]; if(Object.keys(d).length) o.docs = d; }
+    const fl = normFlight(x.flight); if(fl) o.flight = fl;
   }
   return o;
 }
@@ -5307,7 +5319,7 @@ function nextCardHTML(){
   const c = BY_CODE[n.code], d = daysTo(n.date);
   const big = d>1 ? `<div class="nx-cd"><b>${d}</b><small>${dayWord(d)}</small></div>` : `<div class="nx-cd word"><b>${d===1 ? t("nxTomorrow") : d===0 ? t("nxToday") : t("nxHow")}</b></div>`;
   const acts = d<0 ? `<button type="button" class="savebtn primary" data-nx="done">${t("nxLog")}</button><button type="button" class="savebtn" data-nx="del">${t("nxDel")}</button>`
-                   : `<button type="button" class="savebtn" data-nx="edit">${t("nxEdit")}</button><button type="button" class="savebtn" data-nx="del">${t("nxDel")}</button>`;
+                   : `<button type="button" class="savebtn primary" data-nx="share">${t("spShare")}</button><button type="button" class="savebtn" data-nx="edit">${t("nxEdit")}</button><button type="button" class="savebtn" data-nx="del">${t("nxDel")}</button>`;
   return `<section class="nextc"><div class="nx-top"><span class="nx-flag" aria-hidden="true">${c.flag}</span><div class="nx-txt"><small>${t("nxT")}</small><b>${esc(c.name)}</b><span>${esc(nxDateTxt(n.date))}</span></div>${big}</div><div class="nxrow">${acts}</div></section>`;
 }
 /* ---------- spisak za put (uz sledeće putovanje) ---------- */
@@ -5434,6 +5446,204 @@ document.addEventListener("change", async e=>{
   await scheduleDocs(); const k = el.dataset.doc; renderPlan(); const f = document.querySelector(`[data-doc="${k}"]`); if(f) f.focus();
 });
 window.addEventListener("nativeready", ()=>scheduleDocs());
+/* ---------- let: podsetnik za online check-in (24 h ranije) i polazak na aerodrom (3 h ranije) ---------- */
+const FL_IDS = [7501, 7502], FL_RE = /^[A-Z0-9]{2}\s?\d{1,4}[A-Z]?$/;
+function normFlight(f){
+  if(!f || typeof f!=="object") return null;
+  const no = String(f.no || "").toUpperCase().replace(/[^A-Z0-9 ]/g, "").replace(/\s+/g, " ").trim().slice(0, 9);
+  const date = /^\d{4}-\d\d-\d\d$/.test(f.date || "") ? f.date : "", time = /^([01]\d|2[0-3]):[0-5]\d$/.test(f.time || "") ? f.time : "";
+  return (no && FL_RE.test(no)) || date || time ? {no: FL_RE.test(no) ? no : "", date, time} : null;
+}
+function flightAt(f){ if(!f || !f.date || !f.time) return null; const [y,m,d] = f.date.split("-").map(Number), [h,mi] = f.time.split(":").map(Number); return new Date(y, m-1, d, h, mi, 0); }
+function flightHTML(){
+  const x = extraGet(), n = x.next; if(nxEdit || !n) return "";
+  const f = x.flight || {}, at = flightAt(f), past = at && at.getTime() < Date.now();
+  const head = f.no ? esc(f.no) + (at ? " · " + esc(f.time) : "") : t("flNone");
+  return `<details class="plsec" data-sec="flight" ${secOpen("flight") ? "open" : ""}><summary><span>✈️ ${t("flTitle")}</span><small>${head}</small></summary>
+    <div class="plbody"><p class="secp">${t("flText")}</p>
+    <div class="flgrid"><label class="cmplbl fl-no"><span>${t("flNo")}</span><input class="cmpin" data-fl="no" maxlength="9" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="${esc(t("flNoPh"))}" value="${esc(f.no || "")}"></label>
+    <label class="cmplbl"><span>${t("flDate")}</span><input type="date" class="cmpin" data-fl="date" min="${ymd(new Date())}" value="${esc(f.date || n.date)}"></label>
+    <label class="cmplbl"><span>${t("flTime")}</span><input type="time" class="cmpin" data-fl="time" value="${esc(f.time || "")}"></label></div>
+    ${past ? `<p class="docwarn">${t("flPast")}</p>` : f.no && at ? `<p class="flok">🔔 ${esc(fill(t("flOn"), {d: nxDateTxt(f.date).replace(/\.$/, ""), h: f.time}))}</p>` : ""}
+    <small class="ppsrc">${t("flCheck")}</small>
+    ${f.no || f.time ? `<div class="nxrow">${f.no ? `<a class="link" href="https://www.google.com/search?q=${encodeURIComponent(f.no.replace(/\s/g, "") + " flight status")}" rel="noopener">${t("flStatus")}</a>` : ""}<button type="button" class="link" data-fl="del">${t("flDel")}</button></div>` : ""}
+    </div></details>`;
+}
+async function scheduleFlight(){
+  const N = window.__nativeNotify; if(!N || DEMO) return;
+  const f = extraGet().flight, list = [], at = f && f.no ? flightAt(f) : null;
+  if(at){
+    const ck = at.getTime() - 24*36e5, go = at.getTime() - 3*36e5, now = Date.now();
+    if(ck > now) list.push({id:FL_IDS[0], at:ck, title:fill(t("flCkT"), {f:f.no}), body:fill(t("flCkB"), {d:nxDateTxt(f.date), h:f.time}), open:"plan"});
+    if(go > now) list.push({id:FL_IDS[1], at:go, title:t("flGoT"), body:fill(t("flGoB"), {f:f.no, h:f.time}), open:"plan"});
+  }
+  try{ await N.set(list, FL_IDS); }catch(e){}
+}
+document.addEventListener("change", async e=>{
+  const el = e.target; if(!el || !el.dataset || !el.dataset.fl) return;
+  if(DEMO){ toast(t("demoS")); return; }
+  const x = extraGet(), box = el.closest(".flgrid"), v = k => { const i = box && box.querySelector(`[data-fl="${k}"]`); return i ? i.value : ""; };
+  const no = v("no").toUpperCase().replace(/[^A-Z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+  if(no && !FL_RE.test(no)){ toast(t("flBad"), true); el.focus(); return; }
+  x.flight = {no, date: v("date"), time: v("time")}; extraSet(x);
+  const f = extraGet().flight, N = window.__nativeNotify;
+  if(N && f && f.no && flightAt(f)){ let ok = false; try{ ok = await N.perm(); }catch(er){} if(!ok) toast(t("remDenied"), true); else toast(t("flSet")); }
+  await scheduleFlight(); const k = el.dataset.fl; renderPlan(); const g = document.querySelector(`[data-fl="${k}"]`); if(g) g.focus();
+});
+document.addEventListener("click", e=>{
+  const b = e.target.closest("button[data-fl=del]"); if(!b) return;
+  if(DEMO){ toast(t("demoS")); return; }
+  const x = extraGet(); delete x.flight; extraSet(x); scheduleFlight(); renderPlan();
+});
+window.addEventListener("nativeready", ()=>scheduleFlight());
+
+/* ---------- podeli plan puta sa saputnikom: "AT1." + base64url(deflate(JSON)) ---------- */
+const PLAN_RE = /AT[01]\.[A-Za-z0-9_-]{8,}/;
+let planPending = null;
+async function zip(bytes, dir){
+  const S = dir ? window.CompressionStream : window.DecompressionStream; if(!S) throw new Error("nozip");
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new S("deflate-raw"))).arrayBuffer());
+}
+async function planCode(){
+  const x = extraGet(), n = x.next; if(!n) return "";
+  const name = (($("cmpName") && $("cmpName").value) || "").trim().slice(0, 24), o = {c:n.code, d:n.date};
+  if(x.plan && x.plan.days.some(d=>d.trim())) o.p = x.plan.days;
+  if(x.pack && x.pack.items.length) o.k = x.pack.items.map(i=>[i.t, i.c]);
+  if(x.flight && x.flight.no) o.f = x.flight;
+  if(name) o.n = name;
+  const raw = new TextEncoder().encode(JSON.stringify(o));
+  try{ return "AT1." + b64u(await zip(raw, true)); }catch(e){ return "AT0." + b64u(raw); }
+}
+async function readPlan(text){
+  const m = String(text || "").match(PLAN_RE); if(!m) return null;
+  try{
+    let bytes = unb64u(m[0].slice(4)); if(m[0][2]==="1") bytes = await zip(bytes, false);
+    const o = JSON.parse(new TextDecoder().decode(bytes));
+    if(!o || !BY_CODE[o.c] || !/^\d{4}-\d\d-\d\d$/.test(o.d || "")) return null;
+    const p = Array.isArray(o.p) ? o.p.slice(0, PL_MAX).map(d=>String(d || "").slice(0, 400)) : [];
+    const k = Array.isArray(o.k) ? o.k.slice(0, PK_MAX).filter(i=>Array.isArray(i) && i[0]).map(i=>[String(i[0]).replace(/\s+/g, " ").trim().slice(0, 40), PK_CATS.includes(i[1]) ? i[1] : "other"]).filter(i=>i[0]) : [];
+    return {c:o.c, d:o.d, p, k, f: normFlight(o.f), n: String(o.n || "").trim().slice(0, 24)};
+  }catch(e){ return null; }
+}
+const itemsTxt = n => n + " " + (lang==="en" ? (n===1 ? "item" : "items") : srPl(n, "stavka", "stavke", "stavki"));
+function planInHTML(){
+  const p = planPending; if(!p) return "";
+  const c = BY_CODE[p.c], x = extraGet(), cur = x.next && (x.next.code !== p.c || x.plan) ? BY_CODE[x.next.code] : null, past = daysTo(p.d) < 0;
+  const bits = [p.p.length ? fill(t("spInDays"), {n: daysTxt(p.p.length)}) : "", p.k.length ? itemsTxt(p.k.length) : "", p.f && p.f.no ? fill(t("spInFl"), {f:p.f.no}) : ""].filter(Boolean).join(" · ");
+  return `<section class="nextc spin" id="spIn"><h3>${p.n ? esc(fill(t("spInTn"), {n:p.n})) : t("spInT")}</h3>
+    <div class="nx-top"><span class="nx-flag" aria-hidden="true">${c.flag}</span><div class="nx-txt"><b>${esc(c.name)}</b><span>${esc(nxDateTxt(p.d))}</span>${bits ? `<span>${esc(bits)}</span>` : ""}</div></div>
+    ${past ? `<p class="docwarn">${t("spPast")}</p>` : cur ? `<p class="docwarn">${esc(fill(t("spReplace"), {c:cur.name}))}</p>` : ""}
+    <div class="nxrow"><button type="button" class="onb-back" data-sp="no">${past ? t("nxCancel") : t("spNo")}</button>${past ? "" : `<button type="button" class="onb-next" data-sp="yes">${t("spImport")}</button>`}</div></section>`;
+}
+async function sharePlan(){
+  const x = extraGet(); if(!x.next) return;
+  const code = await planCode(), c = BY_CODE[x.next.code];
+  const text = fill(t("spMsg"), {f:c.flag, c:c.name, d:nxDateTxt(x.next.date).replace(/\.$/, ""), l:CMP_URL + code});
+  try{
+    if(window.__nativeShareText){ await window.__nativeShareText(text, t("spTitle")); return; }
+    if(navigator.share){ await navigator.share({text}); return; }
+  }catch(e){ if(e && e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(text); toast(t("spCopied")); }catch(e){ toast(t("spCopied")); }
+}
+function openPlanLink(u){
+  readPlan(u).then(p=>{
+    if(!p){ toast(t("spBad"), true); return; }
+    planPending = p; nxEdit = false; setPage("plan"); renderPlan();
+    setTimeout(()=>{ const s = $("spIn"); if(s) s.scrollIntoView({block:"start", behavior:"smooth"}); }, 250);
+  });
+  return true;
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-sp]"); if(!b) return;
+  const p = planPending; planPending = null;
+  if(b.dataset.sp==="yes" && p){
+    if(DEMO){ toast(t("demoS")); renderPlan(); return; }
+    const x = extraGet();
+    if(!x.next || x.next.code !== p.c){ delete x.exp; delete x.pack; delete x.flight; }
+    x.next = {code:p.c, date:p.d};
+    if(p.p.length) x.plan = {days:p.p}; else delete x.plan;
+    if(p.k.length) packAdd(x, p.k);
+    if(p.f) x.flight = p.f;
+    extraSet(x); scheduleNext(true); scheduleFlight(); toast(t("spDone"));
+  }
+  renderPlan(); nextChipSync();
+});
+/* ---------- osnovne fraze na jeziku države (rade bez interneta) ---------- */
+const PZ_KEYS = ["hi","thx","pls","yes","no","sorry","much","wc","cheers"];
+// svaka fraza: "izvorno|izgovor" (izgovor samo gde pismo nije latinica ili je čitanje teško); null = izostavi
+const PZ = {
+ en:{sr:"engleski",en:"English",l:"en",p:["Hello","Thank you","Please","Yes","No","Excuse me","How much is it?","Where is the toilet?","Cheers!"]},
+ de:{sr:"nemački",en:"German",l:"de",p:["Hallo","Danke","Bitte","Ja","Nein","Entschuldigung","Wie viel kostet das?","Wo ist die Toilette?","Prost!"]},
+ fr:{sr:"francuski",en:"French",l:"fr",p:["Bonjour","Merci","S’il vous plaît","Oui","Non","Excusez-moi","C’est combien ?","Où sont les toilettes ?","Santé !"]},
+ es:{sr:"španski",en:"Spanish",l:"es",p:["Hola","Gracias","Por favor","Sí","No","Perdón","¿Cuánto cuesta?","¿Dónde está el baño?","¡Salud!"]},
+ it:{sr:"italijanski",en:"Italian",l:"it",p:["Buongiorno","Grazie","Per favore","Sì","No","Mi scusi","Quanto costa?","Dov’è il bagno?","Salute!"]},
+ pt:{sr:"portugalski",en:"Portuguese",l:"pt-PT",p:["Olá","Obrigado / Obrigada","Por favor","Sim","Não","Desculpe","Quanto custa?","Onde é a casa de banho?","Saúde!"]},
+ br:{sr:"portugalski (Brazil)",en:"Portuguese (Brazil)",l:"pt-BR",p:["Olá","Obrigado / Obrigada","Por favor","Sim","Não","Desculpe","Quanto custa?","Onde fica o banheiro?","Saúde!"]},
+ nl:{sr:"holandski",en:"Dutch",l:"nl",p:["Hallo","Dank je wel","Alstublieft","Ja","Nee","Pardon","Hoeveel kost het?","Waar is het toilet?","Proost!"]},
+ el:{sr:"grčki",en:"Greek",l:"el",p:["Γεια σας|Ja sas|Yia sas", "Ευχαριστώ|Efharistó|Efharistó", "Παρακαλώ|Parakaló|Parakaló", "Ναι|Ne|Ne", "Όχι|Ohi|Óhi", "Συγγνώμη|Signómi|Signómi", "Πόσο κάνει;|Póso káni?|Póso káni?", "Πού είναι η τουαλέτα;|Pu íne i tualéta?|Pu íne i tualéta?", "Γεια μας!|Ja mas!|Yia mas!"]},
+ tr:{sr:"turski",en:"Turkish",l:"tr",p:["Merhaba","Teşekkürler","Lütfen","Evet","Hayır","Affedersiniz","Ne kadar?","Tuvalet nerede?","Şerefe!"]},
+ ru:{sr:"ruski",en:"Russian",l:"ru",p:["Здравствуйте|Zdrávstvujte|Zdrávstvuyte", "Спасибо|Spasíbo|Spasíbo", "Пожалуйста|Požálujsta|Pozháluysta", "Да|Da|Da", "Нет|Njet|Nyet", "Извините|Izviníte|Izvinítye", "Сколько стоит?|Skólko stóit?|Skólko stóit?", "Где туалет?|Gde tualét?|Gdye tualyét?", "За здоровье!|Za zdoróvje!|Za zdoróvye!"]},
+ uk:{sr:"ukrajinski",en:"Ukrainian",l:"uk",p:["Добрий день|Dóbrij den|Dóbryi den", "Дякую|Djákuju|Dyákuyu", "Будь ласка|Bud láska|Bud láska", "Так|Tak|Tak", "Ні|Ni|Ni", "Вибачте|Výbačte|Výbachte", "Скільки коштує?|Skílky kóštuje?|Skílky kóshtuye?", "Де туалет?|De tualét?|De tualét?", "Будьмо!|Búdmo!|Búdmo!"]},
+ pl:{sr:"poljski",en:"Polish",l:"pl",p:["Dzień dobry","Dziękuję","Proszę","Tak","Nie","Przepraszam","Ile to kosztuje?","Gdzie jest toaleta?","Na zdrowie!"]},
+ cs:{sr:"češki",en:"Czech",l:"cs",p:["Dobrý den","Děkuji","Prosím","Ano","Ne","Promiňte","Kolik to stojí?","Kde je toaleta?","Na zdraví!"]},
+ sk:{sr:"slovački",en:"Slovak",l:"sk",p:["Dobrý deň","Ďakujem","Prosím","Áno","Nie","Prepáčte","Koľko to stojí?","Kde je toaleta?","Na zdravie!"]},
+ hu:{sr:"mađarski",en:"Hungarian",l:"hu",p:["Jó napot","Köszönöm","Kérem","Igen","Nem","Elnézést","Mennyibe kerül?","Hol van a mosdó?","Egészségedre!"]},
+ ro:{sr:"rumunski",en:"Romanian",l:"ro",p:["Bună ziua","Mulțumesc","Vă rog","Da","Nu","Scuzați-mă","Cât costă?","Unde este toaleta?","Noroc!"]},
+ bg:{sr:"bugarski",en:"Bulgarian",l:"bg",p:["Здравейте|Zdravéjte|Zdravéyte", "Благодаря|Blagodarjá|Blagodaryá", "Моля|Mólja|Mólya", "Да|Da|Da", "Не|Ne|Ne", "Извинете|Izvinéte|Izvinéte", "Колко струва?|Kólko strúva?|Kólko strúva?", "Къде е тоалетната?|Kadé e toalétnata?|Kadé e toalétnata?", "Наздраве!|Nazdráve!|Nazdráve!"]},
+ mk:{sr:"makedonski",en:"Macedonian",l:"mk",p:["Здраво|Zdravo|Zdravo", "Благодарам|Blagodaram|Blagodaram", "Ве молам|Ve molam|Ve molam", "Да|Da|Da", "Не|Ne|Ne", "Извинете|Izvinete|Izvinete", "Колку чини?|Kolku čini?|Kolku chini?", "Каде е тоалетот?|Kade e toaletot?|Kade e toaletot?", "На здравје!|Na zdravje!|Na zdravye!"]},
+ sq:{sr:"albanski",en:"Albanian",l:"sq",p:["Përshëndetje","Faleminderit","Ju lutem","Po","Jo","Më falni","Sa kushton?","Ku është tualeti?","Gëzuar!"]},
+ sl:{sr:"slovenački",en:"Slovenian",l:"sl",p:["Dober dan","Hvala","Prosim","Da","Ne","Oprostite","Koliko stane?","Kje je stranišče?","Na zdravje!"]},
+ hr:{sr:"hrvatski",en:"Croatian",l:"hr",p:["Dobar dan","Hvala","Molim","Da","Ne","Oprostite","Koliko košta?","Gdje je WC?","Živjeli!"]},
+ sh:{sr:"srpski",en:"Serbian",l:"sr-Latn",p:["Zdravo|ZDRAH-voh","Hvala|HVAH-lah","Molim|MOH-leem","Da","Ne","Izvinite|ee-ZVEE-nee-teh","Koliko košta?|KOH-lee-koh KOSH-tah?","Gde je toalet?|gdeh yeh toh-AH-let?","Živeli!|ZHEE-veh-lee!"]},
+ sv:{sr:"švedski",en:"Swedish",l:"sv",p:["Hej","Tack","Snälla","Ja","Nej","Ursäkta","Hur mycket kostar det?","Var är toaletten?","Skål!"]},
+ no:{sr:"norveški",en:"Norwegian",l:"nb",p:["Hei","Takk","Vær så snill","Ja","Nei","Unnskyld","Hvor mye koster det?","Hvor er toalettet?","Skål!"]},
+ da:{sr:"danski",en:"Danish",l:"da",p:["Hej","Tak","Vær så venlig","Ja","Nej","Undskyld","Hvor meget koster det?","Hvor er toilettet?","Skål!"]},
+ fi:{sr:"finski",en:"Finnish",l:"fi",p:["Hei","Kiitos","Ole hyvä","Kyllä","Ei","Anteeksi","Paljonko se maksaa?","Missä on vessa?","Kippis!"]},
+ is:{sr:"islandski",en:"Icelandic",l:"is",p:["Halló","Takk","Vinsamlegast","Já","Nei","Afsakið","Hvað kostar þetta?","Hvar er klósettið?","Skál!"]},
+ et:{sr:"estonski",en:"Estonian",l:"et",p:["Tere","Aitäh","Palun","Jah","Ei","Vabandage","Kui palju see maksab?","Kus on tualett?","Terviseks!"]},
+ lv:{sr:"letonski",en:"Latvian",l:"lv",p:["Labdien","Paldies","Lūdzu","Jā","Nē","Atvainojiet","Cik tas maksā?","Kur ir tualete?","Priekā!"]},
+ lt:{sr:"litvanski",en:"Lithuanian",l:"lt",p:["Laba diena","Ačiū","Prašau","Taip","Ne","Atsiprašau","Kiek kainuoja?","Kur yra tualetas?","Į sveikatą!"]},
+ ar:{sr:"arapski",en:"Arabic",l:"ar",p:["مرحبا|Marhaban|Marhaban", "شكرا|Šukran|Shukran", "من فضلك|Min fadlak|Min fadlak", "نعم|Na’am|Na’am", "لا|La|La", "عذرا|Uzran|Udhran", "بكم هذا؟|Bikam haza?|Bikam hadha?", "أين الحمام؟|Ajna al-hamam?|Ayna al-hammam?", null]},
+ he:{sr:"hebrejski",en:"Hebrew",l:"he",p:["שלום|Šalom|Shalom", "תודה|Toda|Toda", "בבקשה|Bevakaša|Bevakasha", "כן|Ken|Ken", "לא|Lo|Lo", "סליחה|Sliha|Slicha", "כמה זה עולה?|Kama ze ole?|Kama ze ole?", "איפה השירותים?|Ejfo ha-šerutim?|Eifo ha-sherutim?", "לחיים!|Lehajim!|Lechaim!"]},
+ fa:{sr:"persijski",en:"Persian",l:"fa",p:["سلام|Salam|Salâm", "ممنون|Mamnun|Mamnun", "لطفاً|Lotfan|Lotfan", "بله|Bale|Bale", "نه|Na|Na", "ببخشید|Bebahšid|Bebakhshid", "قیمتش چنده؟|Gejmateš čande?|Gheymatesh chande?", "دستشویی کجاست؟|Dastšui kodžast?|Dastshui kojâst?", null]},
+ ja:{sr:"japanski",en:"Japanese",l:"ja",p:["こんにちは|Konničiva|Konnichiwa", "ありがとう|Arigato|Arigatō", "お願いします|Onegaišimasu|Onegaishimasu", "はい|Hai|Hai", "いいえ|Iie|Iie", "すみません|Sumimasen|Sumimasen", "いくらですか？|Ikura desu ka?|Ikura desu ka?", "トイレはどこですか？|Toire va doko desu ka?|Toire wa doko desu ka?", "乾杯！|Kanpai!|Kanpai!"]},
+ zh:{sr:"kineski",en:"Chinese",l:"zh-Hans",p:["你好|Ni hao|Nǐ hǎo", "谢谢|Sjesje|Xièxie", "请|Ćing|Qǐng", "是|Ši|Shì", "不是|Bu ši|Bú shì", "对不起|Duejbući|Duìbuqǐ", "多少钱？|Duošao ćjen?|Duōshao qián?", "厕所在哪儿？|Ceso zaj nar?|Cèsuǒ zài nǎr?", "干杯！|Ganbej!|Gānbēi!"]},
+ ko:{sr:"korejski",en:"Korean",l:"ko",p:["안녕하세요|Anjonghasejo|Annyeonghaseyo", "감사합니다|Kamsahamnida|Gamsahamnida", "부탁합니다|Butakamnida|Butakamnida", "네|Ne|Ne", "아니요|Anijo|Aniyo", "실례합니다|Siljehamnida|Sillyehamnida", "얼마예요?|Olmajejo?|Eolmayeyo?", "화장실이 어디예요?|Hvadžangsiri odijejo?|Hwajangsiri eodiyeyo?", "건배!|Konbe!|Geonbae!"]},
+ th:{sr:"tajski",en:"Thai",l:"th",p:["สวัสดี|Savasdi (khrap / kha)|Sawasdee (khrap / kha)", "ขอบคุณ|Khop khun|Khop khun", "กรุณา|Karuna|Karuna", "ใช่|Čaj|Chai", "ไม่|Maj|Mai", "ขอโทษ|Kho thot|Kho thot", "เท่าไหร่|Thao raj?|Thao rai?", "ห้องน้ำอยู่ที่ไหน|Hong nam ju thi naj?|Hong nam yu thi nai?", "ชนแก้ว|Čon keo!|Chon kaeo!"]},
+ vi:{sr:"vijetnamski",en:"Vietnamese",l:"vi",p:["Xin chào","Cảm ơn","Làm ơn","Vâng","Không","Xin lỗi","Bao nhiêu tiền?","Nhà vệ sinh ở đâu?","Dô!"]},
+ id:{sr:"indonežanski",en:"Indonesian",l:"id",p:["Halo","Terima kasih","Tolong","Ya","Tidak","Permisi","Berapa harganya?","Di mana toilet?","Bersulang!"]},
+ ms:{sr:"malajski",en:"Malay",l:"ms",p:["Helo","Terima kasih","Tolong","Ya","Tidak","Maaf","Berapa harganya?","Di mana tandas?",null]},
+ hi:{sr:"hindi",en:"Hindi",l:"hi",p:["नमस्ते|Namaste|Namaste", "धन्यवाद|Dhanjavad|Dhanyavaad", "कृपया|Kripja|Kripya", "हाँ|Han|Haan", "नहीं|Nahin|Nahin", "माफ़ कीजिए|Maf kiđije|Maaf kijiye", "कितने का है?|Kitne ka hai?|Kitne ka hai?", "शौचालय कहाँ है?|Šaučalaj kahan hai?|Shauchalay kahaan hai?", null]},
+ ca:{sr:"katalonski",en:"Catalan",l:"ca",p:["Hola","Gràcies","Si us plau","Sí","No","Perdoni","Quant costa?","On és el lavabo?","Salut!"]},
+ az:{sr:"azerbejdžanski",en:"Azerbaijani",l:"az",p:["Salam","Təşəkkür edirəm","Zəhmət olmasa","Bəli","Xeyr","Bağışlayın","Neçəyədir?","Tualet haradadır?","Sağlığınıza!"]},
+ uz:{sr:"uzbečki",en:"Uzbek",l:"uz",p:["Salom","Rahmat","Iltimos","Ha","Yo‘q","Kechirasiz","Qancha turadi?","Hojatxona qayerda?",null]},
+ mn:{sr:"mongolski",en:"Mongolian",l:"mn",p:["Сайн байна уу|Sajn bajna u|Sain baina uu","Баярлалаа|Bajarlala|Bayarlalaa","Гуйя|Guja|Guiya","Тийм|Tijm|Tiim","Үгүй|Ugui|Ügüi","Уучлаарай|Uučlaraj|Uuchlaarai","Хэд вэ?|Hed ve?|Khed ve?","Бие засах газар хаана байна?|Bie zasah gazar hana bajna?|Biye zasakh gazar khaana baina?",null]},
+ ur:{sr:"urdu",en:"Urdu",l:"ur",p:["السلام علیکم|Asalamu alejkum|Assalamu alaikum","شکریہ|Šukrija|Shukriya","براہ کرم|Brah-e karam|Barah-e karam","جی ہاں|Đi han|Ji haan","نہیں|Nahin|Nahin","معاف کیجیے|Maf kiđije|Maaf kijiye","یہ کتنے کا ہے؟|Je kitne ka he?|Yeh kitne ka hai?","باتھ روم کہاں ہے؟|Batrum kahan he?|Bathroom kahaan hai?",null]},
+ bn:{sr:"bengalski",en:"Bengali",l:"bn",p:["আসসালামু আলাইকুম|Asalamu alajkum|Assalamu alaikum","ধন্যবাদ|Dhonnobad|Dhonnobad","দয়া করে|Doja kore|Doya kore","হ্যাঁ|Hjã|Hyan","না|Na|Na","মাফ করবেন|Maf korben|Maaf korben","এটার দাম কত?|Etar dam koto?|Etar dam koto?","টয়লেট কোথায়?|Tojlet kotaj?|Toilet kothay?",null]},
+ ne:{sr:"nepalski",en:"Nepali",l:"ne",p:["नमस्ते|Namaste|Namaste","धन्यवाद|Dhanjabad|Dhanyabad","कृपया|Kripaja|Kripaya","हो|Ho|Ho","होइन|Hoina|Hoina","माफ गर्नुहोस्|Maf garnuhos|Maaf garnuhos","कति हो?|Kati ho?|Kati ho?","शौचालय कहाँ छ?|Šaučalaj kahan čha?|Shauchalaya kahaan chha?",null]},
+ sw:{sr:"svahili",en:"Swahili",l:"sw",p:["Jambo","Asante","Tafadhali","Ndiyo","Hapana","Samahani","Ni bei gani?","Choo kiko wapi?","Afya!"]},
+ ka:{sr:"gruzijski",en:"Georgian",l:"ka",p:["გამარჯობა|Gamardžoba|Gamarjoba", "მადლობა|Madloba|Madloba", "გთხოვთ|Gthovt|Gtkhovt", "დიახ|Diah|Diakh", "არა|Ara|Ara", "უკაცრავად|Ukacravad|Ukatsravad", "რა ღირს?|Ra ghirs?|Ra ghirs?", "სად არის ტუალეტი?|Sad aris tualeti?|Sad aris tualeti?", "გაუმარჯოს!|Gaumardžos!|Gaumarjos!"]},
+ hy:{sr:"jermenski",en:"Armenian",l:"hy",p:["Բարև|Barev|Barev", "Շնորհակալություն|Šnorhakalutjun|Shnorhakalutyun", "Խնդրում եմ|Hndrum em|Khndrum em", "Այո|Ajo|Ayo", "Ոչ|Voč|Voch", "Ներեցեք|Nerecek|Neretsek", "Ինչ արժե՞|Inč arže?|Inch arzhe?", "Որտե՞ղ է զուգարանը|Vorteh e zugarane?|Vortegh e zugarane?", "Կենաց!|Kenac!|Kenats!"]}
+};
+// izgovor: "izvorno|za srpske čitaoce|za engleske čitaoce"
+const PZ_OF = {};
+for(const [l, codes] of Object.entries({
+ en:"US GB IE AU NZ CA JM BS BB TT AG DM GD KN LC VC GY BZ GH NG LR SL GM ZW ZM MW BW NA SZ LS UG SG PH FJ PG SB VU WS TO KI TV NR MH FM PW MT ZA SS ER BT MV",
+ de:"DE AT CH LI", fr:"FR BE MC LU HT SN CI ML BF NE TG BJ GN CM CF TD CG CD GA MG DJ KM SC BI MU RW",
+ es:"ES MX GT HN SV NI CR PA CU DO CO VE EC PE BO PY UY AR CL GQ", pt:"PT AO MZ CV GW ST TL", br:"BR",
+ it:"IT SM VA", nl:"NL SR", el:"GR CY", tr:"TR", ru:"RU BY KZ KG TJ", uk:"UA", pl:"PL", cs:"CZ", sk:"SK", hu:"HU",
+ ro:"RO MD", bg:"BG", mk:"MK", sq:"AL", sl:"SI", hr:"HR", sh:"RS ME BA", sv:"SE", no:"NO", da:"DK", fi:"FI", is:"IS",
+ et:"EE", lv:"LV", lt:"LT", ar:"EG SA AE QA KW BH OM YE JO SY LB IQ PS LY TN DZ MA SD MR", he:"IL", fa:"IR AF",
+ ja:"JP", zh:"CN", ko:"KR KP", th:"TH", vi:"VN", id:"ID", ms:"MY BN", hi:"IN", sw:"TZ KE", ca:"AD", az:"AZ", uz:"UZ", mn:"MN", ur:"PK", bn:"BD", ne:"NP", ka:"GE", hy:"AM"
+})) for(const c of codes.split(" ")) PZ_OF[c] = l;
+function pzHTML(code){
+  const k = PZ_OF[code], L = k && PZ[k]; if(!L) return "";
+  // srpskom korisniku ne trebaju fraze na srpskom/hrvatskom, engleskom na engleskom
+  if(lang==="en" ? k==="en" : (k==="sh" || k==="hr")) return "";
+  const rows = PZ_KEYS.map((key, i)=>{ const v = L.p[i]; if(!v) return ""; const [nat, sr, en] = v.split("|"), pr = lang==="en" ? (en || sr) : sr;
+    return `<div><dt>${t("pz_" + key)}</dt><dd><span lang="${L.l}">${esc(nat)}</span>${pr ? `<small>${esc(pr)}</small>` : ""}</dd></div>`; }).join("");
+  return `<details class="pz"><summary>🗣 ${t("pzTitle")} · ${esc(lang==="en" ? L.en : L.sr)}</summary><dl class="pzl">${rows}</dl><small class="ppsrc">${t("pzHint")}</small></details>`;
+}
 function packHTML(){
   const x = extraGet(), n = x.next;
   if(nxEdit || !n || daysTo(n.date) < 0) return "";
@@ -5533,20 +5743,21 @@ document.addEventListener("click", e=>{
   const x = extraGet();
   if(b.dataset.nx){
     const a = b.dataset.nx;
+    if(a==="share"){ clearTimeout(plSaveT); if(x.plan){ document.querySelectorAll("[data-pday]").forEach(ta=>{ const i = +ta.dataset.pday; if(i < x.plan.days.length) x.plan.days[i] = ta.value; }); extraSet(x); } sharePlan(); return; }
     if(a==="edit"){ nxEdit = true; }
     else if(a==="cancel"){ nxEdit = false; }
     else if(a==="save"){
       const code = $("nxCode") && $("nxCode").value, date = $("nxDate") && $("nxDate").value;
       if(!BY_CODE[code] || !/^\d{4}-\d\d-\d\d$/.test(date||"")){ toast(t("nxNeed"), true); return; }
-      if(!x.next || x.next.code !== code){ delete x.pack; delete x.plan; delete x.exp; }
+      if(!x.next || x.next.code !== code){ delete x.pack; delete x.plan; delete x.exp; delete x.flight; }
       x.next = {code, date}; extraSet(x); nxEdit = false; scheduleNext(true);
     }
-    else if(a==="del"){ delete x.next; delete x.pack; delete x.plan; delete x.exp; extraSet(x); scheduleNext(false); }
+    else if(a==="del"){ delete x.next; delete x.pack; delete x.plan; delete x.exp; delete x.flight; extraSet(x); scheduleNext(false); scheduleFlight(); }
     else if(a==="done"){
       // putovanje je prošlo: datumi, plan po danima i troškovi se prenose u novo putovanje u Dnevniku (korisnik ga pregleda i sačuva)
       clearTimeout(plSaveT); if(x.plan) document.querySelectorAll("[data-pday]").forEach(ta=>{ const i = +ta.dataset.pday; if(i < x.plan.days.length) x.plan.days[i] = ta.value; });
       const code = x.next && x.next.code, pre = x.next ? tripFromPlan(x) : null;
-      delete x.next; delete x.pack; delete x.plan; delete x.exp; extraSet(x); scheduleNext(false);
+      delete x.next; delete x.pack; delete x.plan; delete x.exp; delete x.flight; extraSet(x); scheduleNext(false); scheduleFlight();
       if(code && !DEMO){
         if(!isBeen(code)){ marks[code] = "been"; delete prio[code]; changed(); }
         setPage("journal"); jStartTrip(code);
@@ -5880,6 +6091,7 @@ window.__atlasBack = function(){
   if(!$("shareMenu").hidden){ shareMenu(false); return true; }
   if(document.activeElement === $("q")){ $("q").blur(); return true; }
   if((ui.page === "journal" || ui.tab === "journal") && openJ){ openJ = null; renderJournal(); return true; }
+  if(planPending && (ui.page==="plan" || ui.tab==="plan")){ planPending = null; renderPlan(); return true; }
   if(ui.page === "quiz" && quiz.mode){ document.querySelector("[data-qquit]") ? document.querySelector("[data-qquit]").click() : (quizStop(), quiz.mode = null, renderQuiz()); return true; }
   if(ui.page !== "home"){ setPage("home"); return true; }
   if(ui.tab !== "list"){ setTab("list"); return true; }
@@ -5926,7 +6138,7 @@ $("adPrivacyBtn").addEventListener("click", ()=>{ if(window.__adPrivacy) window.
   setSync(false,"syncLocal");
   let seen = false; try{ seen = localStorage.getItem("atlas-onboarded")==="1"; }catch(e){}
   if(!seen && !Object.keys(marks).length && !DEMO_URL) openOnb();
-  try{ if(/A[PQ]1\./.test(location.hash)) setTimeout(()=>{ if(openFriendLink(location.hash)) history.replaceState(null, "", location.pathname + location.search); }, 600); }catch(e){}
+  try{ if(/A(?:[PQ]1|T[01])\./.test(location.hash)) setTimeout(()=>{ if(openFriendLink(location.hash)) history.replaceState(null, "", location.pathname + location.search); }, 600); }catch(e){}
   {
     // mobilna aplikacija (i lokalno testiranje): deljenje preko sistema ili preuzimanje
     downloads = {save: async ({filename, data})=>{

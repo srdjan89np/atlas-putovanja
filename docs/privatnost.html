@@ -63,7 +63,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <ul>
   <li><strong>podaci za prijavu</strong> (Google Firebase Authentication): jedinstveni ID naloga, e-adresa i ime sa Google naloga;</li>
   <li><strong>profil</strong>: ime, prezime i slika profila (ako je dodaš ili ostaviš Google sliku);</li>
-  <li><strong>tvoji podaci iz aplikacije</strong>: oznake država, putovanja i beleške, lista želja, rezultati kviza, sledeće putovanje i godišnji cilj.</li>
+  <li><strong>tvoji podaci iz aplikacije</strong>: oznake država, putovanja i beleške, lista želja, rezultati kviza, sledeće putovanje sa planom, spiskom, troškovima, dokumentima i letom, i godišnji cilj.</li>
 </ul>
 <p>Ovo se čuva u servisu Google Cloud Firestore (Firebase, Evropska unija), samo da bi ti podaci bili sačuvani i preneti na drugi telefon. Pristup ima samo tvoj nalog; podatke ne prodajemo, ne delimo i ne koristimo za oglase. Prenos je šifrovan (HTTPS).</p>
 <p><strong>Brisanje naloga:</strong> u aplikaciji otvori <em>Ja › Izmeni profil › Obriši nalog i podatke iz oblaka</em>. Nalog i svi podaci u oblaku brišu se odmah i trajno. Ako aplikacija više nije instalirana, pošalji zahtev sa e-adrese naloga na <a href="mailto:srdjanstojnic@gmail.com?subject=Atlas%20putovanja%20-%20brisanje%20naloga">srdjanstojnic@gmail.com</a> i nalog brišemo u roku od 30 dana. Uputstvo: <a href="brisanje-naloga.html">brisanje naloga</a>. Odjava ne briše podatke na telefonu.</p>
@@ -78,6 +78,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <h2>Fontovi</h2>
 <p>Kad je telefon povezan na internet, aplikacija preuzima fontove sa servisa Google Fonts. Pri tome Google vidi IP adresu uređaja, kao kod svake posete internet stranici. Bez interneta aplikacija koristi sistemske fontove.</p>
+
+<h2>Linkovi koje deliš</h2>
+<p>Kad podeliš poređenje sa prijateljem, kviz duel ili plan puta, podaci (npr. države, plan po danima, spisak za put i broj leta) upisuju se u sam link. Ne šaljemo ih ni na jedan server; vidi ih samo onaj kome pošalješ link.</p>
 
 <h2>Kurs valuta</h2>
 <p>Kad u Statistici ili na kartici države dodirneš „Osveži kurs“, aplikacija preuzima javne kurseve valuta sa servisa open.er-api.com. Ne šalje nikakve tvoje podatke; servis vidi samo IP adresu uređaja, kao kod svake posete internet stranici.</p>
@@ -117,7 +120,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <ul>
   <li><strong>sign-in data</strong> (Google Firebase Authentication): a unique account ID, and the email address and name of your Google account;</li>
   <li><strong>profile</strong>: first name, last name and profile photo (if you add one or keep your Google photo);</li>
-  <li><strong>your app data</strong>: country marks, trips and notes, wish list, quiz scores, next trip and yearly goal.</li>
+  <li><strong>your app data</strong>: country marks, trips and notes, wish list, quiz scores, next trip with its plan, packing list, costs, documents and flight, and yearly goal.</li>
 </ul>
 <p>This is stored in Google Cloud Firestore (Firebase, European Union), only so your data is kept safe and moves to another phone. Only your account can access it; we don't sell or share it or use it for ads. It is sent encrypted (HTTPS).</p>
 <p><strong>Deleting your account:</strong> in the app open <em>Me › Edit profile › Delete account and cloud data</em>. The account and all cloud data are deleted immediately and permanently. If the app is no longer installed, email <a href="mailto:srdjanstojnic@gmail.com?subject=Travel%20Atlas%20-%20delete%20account">srdjanstojnic@gmail.com</a> from your account's address and we delete it within 30 days. Instructions: <a href="brisanje-naloga.html">delete your account</a>. Signing out doesn't delete data on the phone.</p>
@@ -132,6 +135,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <h2>Fonts</h2>
 <p>When your phone is online, the app downloads fonts from Google Fonts. Google sees the device's IP address, as with any website visit. Offline, the app uses system fonts.</p>
+
+<h2>Links you share</h2>
+<p>When you share a comparison with a friend, a quiz duel or a trip plan, the data (e.g. countries, day-by-day plan, packing list and flight number) is written into the link itself. We don’t send it to any server; only the person you send the link to can see it.</p>
 
 <h2>Exchange rates</h2>
 <p>When you tap “Update rates” in Statistics or on a country card, the app downloads public exchange rates from open.er-api.com. None of your data is sent; the service only sees the device's IP address, as with any website visit.</p>

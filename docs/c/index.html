@@ -39,13 +39,18 @@ small{display:block;color:var(--muted);margin-top:14px}
 (function(){
   var en = !/^sr|^hr|^bs|^sh/i.test(navigator.language || "");
   if(en){ document.documentElement.lang = "en"; document.querySelectorAll("[data-en]").forEach(function(e){ e.textContent = e.getAttribute("data-en"); }); document.title = "Compare travels · Travel Atlas"; }
-  var m = decodeURIComponent(location.hash || "").match(/A[PQ]1\.[A-Za-z0-9_.-]+/);
+  var m = decodeURIComponent(location.hash || "").match(/A(?:[PQ]1|T[01])\.[A-Za-z0-9_.-]+/);
   var code = m ? m[0] : "";
   var duel = code.indexOf("AQ1.") === 0, parts = code.split(".");
   var name = "";
-  try{ var nb = duel ? parts[5] : parts[2]; if(nb){ var b = nb.replace(/-/g,"+").replace(/_/g,"/"); while(b.length % 4) b += "="; name = decodeURIComponent(escape(atob(b))); } }catch(e){}
+  try{ var nb = /^AT/.test(code) ? "" : duel ? parts[5] : parts[2]; if(nb){ var b = nb.replace(/-/g,"+").replace(/_/g,"/"); while(b.length % 4) b += "="; name = decodeURIComponent(escape(atob(b))); } }catch(e){}
   var h = document.getElementById("h"), p = document.getElementById("p");
-  if(duel){
+  var plan = /^AT[01]\./.test(code);
+  if(plan){
+    h.textContent = en ? "A travel buddy shared a trip plan with you" : "Saputnik deli plan puta sa tobom";
+    p.textContent = en ? "Open the link in the Travel Atlas app to see the day-by-day plan and packing list, and import it with one tap." : "Otvori link u aplikaciji Atlas putovanja i vidi plan po danima i spisak za put. Uvoziš ga jednim dodirom.";
+    document.title = en ? "Trip plan · Travel Atlas" : "Plan puta · Atlas putovanja";
+  } else if(duel){
     var pts = parseInt(parts[3], 10) || 0, who = name || (en ? "A friend" : "Prijatelj");
     h.textContent = en ? who + " challenges you to a quiz duel" : who + " te izaziva na kviz duel";
     p.textContent = en ? who + " scored " + pts + " points. Open the link in the Travel Atlas app, answer the same questions and see who wins." : who + " ima " + pts + " poena. Otvori link u aplikaciji Atlas putovanja, odgovori na ista pitanja i vidi ko je bolji.";
