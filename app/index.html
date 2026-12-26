@@ -3757,14 +3757,22 @@ function paintGlobe(ctx, proj, path, W, H, hs, sel, k){     // k: uvećanje tač
     ctx.stroke();
     ctx.globalAlpha = 1;
   } else {
-  ctx.beginPath(); path({type:"Sphere"}); ctx.fillStyle = g; ctx.fill();
+  // klasični globus: na tamnoj temi more je skoro iste boje kao pozadina, pa dobija svetliji plavi ton, sjaj i ivicu
+  const lum = h => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ""); if(!m) return 1; const n = parseInt(m[1], 16); return ((n>>16)*.299 + ((n>>8)&255)*.587 + (n&255)*.114)/255; };
+  const darkSea = lum(col.ocean) < .35;
+  const glow2 = ctx.createRadialGradient(cx, cy, r*0.96, cx, cy, r*1.1);
+  glow2.addColorStop(0, darkSea ? "rgba(120,190,255,.5)" : "rgba(80,140,190,.28)"); glow2.addColorStop(1, "rgba(120,190,255,0)");
+  ctx.beginPath(); ctx.arc(cx, cy, r*1.1, 0, 2*Math.PI); ctx.fillStyle = glow2; ctx.fill();
+  if(darkSea){ const g2 = ctx.createRadialGradient(cx - r*0.35, cy - r*0.35, r*0.1, cx, cy, r); g2.addColorStop(0, "#2F6E9E"); g2.addColorStop(1, "#163A5A"); ctx.beginPath(); path({type:"Sphere"}); ctx.fillStyle = g2; ctx.fill(); }
+  else { ctx.beginPath(); path({type:"Sphere"}); ctx.fillStyle = g; ctx.fill(); }
+  ctx.beginPath(); path({type:"Sphere"}); ctx.strokeStyle = darkSea ? "rgba(160,210,255,.55)" : "rgba(60,110,150,.35)"; ctx.lineWidth = 1.2*k; ctx.stroke();
   ctx.beginPath(); path(G.grat); ctx.strokeStyle = col.surface; ctx.globalAlpha = .18; ctx.lineWidth = .6*k; ctx.stroke(); ctx.globalAlpha = 1;
   for(const f of G.features){
     if(!gMaybeVisible(f, vc)) continue;
     ctx.beginPath(); if(fp) fp(ctx, f, true); else path(f.geometry);
     ctx.globalAlpha = !f.code ? .6 : (hs && !hs.has(f.code) ? .35 : 1);
     ctx.fillStyle = f.code ? gFill(f.code, hs) : col.land; ctx.fill();
-    ctx.strokeStyle = col.ocean; ctx.lineWidth = .7*k; ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = darkSea ? "#1F4D73" : col.ocean; ctx.lineWidth = .7*k; ctx.stroke(); ctx.globalAlpha = 1;
   }
   if(G.byCode.RS){ ctx.globalAlpha = hs && !hs.has("RS") ? .35 : 1; ctx.beginPath(); path(G.byCode.RS.geometry); ctx.fillStyle = gFill("RS", hs); ctx.fill(); ctx.globalAlpha = 1; }
   }
