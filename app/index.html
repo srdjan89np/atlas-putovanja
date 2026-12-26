@@ -526,8 +526,10 @@ html.native .rate{bottom:calc(var(--ad-h) + var(--nav-h) + 12px)}
 .memt{display:grid;gap:2px;min-width:0}.memt small{font-weight:700;color:#B7790F;font-size:.78rem}
 .memt b{font-size:1rem;overflow-wrap:anywhere}.memt span{font-size:.85rem;opacity:.8;overflow-wrap:anywhere}
 .memb{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}.memb .link{font-size:.85rem}.memx{opacity:.7}
-.jph{margin:2px 0 10px}.jplbl{font-weight:700;font-size:.9rem;margin-bottom:6px}.jplbl span{font-weight:600;opacity:.6}
-.jphotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.jph{margin:6px 0 12px;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--accent) 10%,transparent);border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.jplbl{font-weight:800;font-size:1.02rem;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:var(--accent)}.jplbl svg{width:20px;height:20px;flex:0 0 20px}.jplbl span{font-weight:700;opacity:.75}
+.jphotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.jpi{box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.jothers{margin:6px 0 2px}.jolist{display:grid;gap:8px}.jother{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}.jother span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85}.jother small{opacity:.7}
 .jpi{aspect-ratio:1;border:0;padding:0;border-radius:10px;background:var(--line) center/cover no-repeat;position:relative;cursor:pointer}
 .jpi.main::after{content:"★";position:absolute;left:4px;top:4px;font-size:11px;line-height:1;color:#fff;background:rgba(0,0,0,.55);padding:3px 5px;border-radius:7px}
 .jpi.phmiss{background:repeating-linear-gradient(45deg,var(--line),var(--line) 6px,transparent 6px,transparent 12px)}
@@ -1258,7 +1260,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 <nav class="bnav" data-i18n-aria="navAria" aria-label="Stranice">
   <button type="button" data-page="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17M12 3.500c-3 3-3 14 0 17"/></svg><span data-i18n="navMap">Mapa</span></button>
   <button type="button" data-page="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span data-i18n="tabJournal">Dnevnik</span></button>
-  <button type="button" data-page="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-12 5 7 3-4 4 9z"/></svg><span data-i18n="tabPlan">Plan</span></button>
+  <button type="button" data-page="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/><path d="M18 2.5c-1.7 0-3 1.3-3 2.9 0 2.1 3 4.6 3 4.6s3-2.5 3-4.6c0-1.6-1.3-2.9-3-2.9z"/></svg><span data-i18n="tabPlan">Plan</span></button>
   <button type="button" data-page="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4.200l2.600 1.600M9.500 2.800h5M12 2.800v2.700"/></svg><span data-i18n="tabQuiz">Kviz</span></button>
   <button type="button" data-page="ach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20a7.500 7.500 0 0 1 15 0"/></svg><span data-i18n="navMe">Ja</span></button>
 </nav>
@@ -1330,7 +1332,7 @@ const T = {
   left:"vozi se levom stranom", right:"vozi se desnom stranom", perKm:"st./km²",
   memT:"Na današnji dan", memHint:"Javi kad je godišnjica putovanja sa slikama iz dnevnika.", memPhotos:"Slike ({n})", memHide:"Sakrij danas",
   memNotT:"Na današnji dan 📸", memNotB:"{a}: {p}. Pogledaj slike u dnevniku.", memSetT:"Javiću ti na godišnjicu putovanja.",
-  phLbl:"Slike", phAdd:"Dodaj slike", phOpen:"Otvori sliku {n}", phCover:"Naslovna", phSetCover:"Postavi za naslovnu", phCoverSet:"Naslovna slika je promenjena.",
+  phLbl:"Galerija", jOthers:"Pogledaj ostala putovanja u ovu državu ({n})", jOthersT:"Ostala putovanja u ovu državu", phAdd:"Dodaj slike", phOpen:"Otvori sliku {n}", phCover:"Naslovna", phSetCover:"Postavi za naslovnu", phCoverSet:"Naslovna slika je promenjena.",
   phDel:"Obriši", phAdding:"Dodajem slike… {i}/{n}", phAdded:"Dodato slika: {n}", phErr:"Neke slike nisu mogle da se dodaju.", phClose:"Zatvori", phPrev:"Prethodna", phNext:"Sledeća",
   phLocal:"Slike se čuvaju samo na ovom telefonu.", phMiss:"Slika nije na ovom telefonu",
   myTrip:"Moja putovanja", year:"Godina", cities:"Gradovi", citiesPh:"npr. Rim, Firenca", note:"Beleška", notePh:"Šta pamtiš sa ovog putovanja?",
@@ -1403,7 +1405,7 @@ const T = {
   left:"drives on the left", right:"drives on the right", perKm:"/km²",
   memT:"On this day", memHint:"Get a note on the anniversary of a trip with photos in your journal.", memPhotos:"Photos ({n})", memHide:"Hide today",
   memNotT:"On this day 📸", memNotB:"{a}: {p}. See the photos in your journal.", memSetT:"You'll get a note on your trip anniversaries.",
-  phLbl:"Photos", phAdd:"Add photos", phOpen:"Open photo {n}", phCover:"Cover", phSetCover:"Set as cover", phCoverSet:"Cover photo changed.",
+  phLbl:"Gallery", jOthers:"See other trips to this country ({n})", jOthersT:"Other trips to this country", phAdd:"Add photos", phOpen:"Open photo {n}", phCover:"Cover", phSetCover:"Set as cover", phCoverSet:"Cover photo changed.",
   phDel:"Delete", phAdding:"Adding photos… {i}/{n}", phAdded:"Photos added: {n}", phErr:"Some photos couldn't be added.", phClose:"Close", phPrev:"Previous", phNext:"Next",
   phLocal:"Photos are stored only on this phone.", phMiss:"Photo isn't on this phone",
   myTrip:"My trips", year:"Year", cities:"Cities", citiesPh:"e.g. Rome, Florence", note:"Note", notePh:"What do you remember from this trip?",
@@ -2268,7 +2270,7 @@ async function memSet(on){
 }
 function photosHTML(n, code, i, key){
   const ph = n.ph || [];
-  return `<div class="jph"><div class="jplbl">${t("phLbl")}${ph.length ? ` <span>${ph.length}</span>` : ""}</div>
+  return `<div class="jph"><div class="jplbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>${t("phLbl")}${ph.length ? ` <span>${ph.length}</span>` : ""}</div>
     <div class="jphotos">${ph.map((id, k)=>`<button type="button" class="jpi${k===0 ? " main" : ""}" data-phid="${id}" data-th="1" data-phopen="${key}" data-k="${k}" aria-label="${fill(t("phOpen"), {n:k+1})}"></button>`).join("")}
     <label class="jpadd"><input type="file" accept="image/*" multiple data-phadd="${code}" data-i="${i}"><span><b>+</b>${t("phAdd")}</span></label></div>
     <small class="jphint">${t("phLocal")}</small></div>`;
@@ -2316,15 +2318,20 @@ function phAct(a){
   else return;
   phDraw(); renderList(); if(ui.tab==="journal") renderJournal();
 }
-function journalHTML(code, where){
+function journalHTML(code, where, only){
   const trips = tripsOf(code), list = trips.length ? trips : [{}];
+  const solo = only != null && trips[only], show = (n, i) => !solo || i===only || !tripFilled(n);
+  const others = solo ? trips.map((n,i)=>({n,i})).filter(o=>o.i!==only && tripFilled(o.n)).sort((a,b)=>tripSortKey(b.n).localeCompare(tripSortKey(a.n))) : [];
+  const othersHTML = others.length ? `<div class="jothers">${jOthers===code ? `<div class="jh">${t("jOthersT")}</div><div class="jolist">${others.map(o=>`<button type="button" class="jother" data-jopen="${code}:${o.i}"><b>${esc(o.n.year || "· · ·")}</b><span>${esc(o.n.cities || o.n.note || "")}</span>${o.n.ph && o.n.ph.length ? `<small>📷 ${o.n.ph.length}</small>` : ""}</button>`).join("")}</div>` : `<button type="button" class="link" data-jothers="${code}">${fill(t("jOthers"), {n:others.length})}</button>`}</div>` : "";
   return `<div class="journal"><div class="jh">${t("myTrip")}</div>${list.map((n,i)=>{
+    if(!show(n, i)) return "";
     const id = `j-${where}-${code}-${i}`, key = `${code}:${i}`, saved = tripFilled(n) && !editing.has(key);
     return `<div class="trip" data-trip="${key}">
     <div class="jrow">
       <label for="${id}-y">${t("year")}<input id="${id}-y" data-j="year" data-code="${code}" data-i="${i}" inputmode="numeric" maxlength="4" placeholder="2024" value="${esc(n.year)}"></label>
       <label for="${id}-c">${t("cities")}<input id="${id}-c" data-j="cities" data-code="${code}" data-i="${i}" placeholder="${t("citiesPh")}" value="${esc(n.cities)}"></label>
     </div>
+    ${photosHTML(n, code, i, key)}
     <div class="jrow jdates">
       <label for="${id}-f">${t("dFrom")}<input id="${id}-f" type="date" data-j="from" data-code="${code}" data-i="${i}" min="1900-01-01" max="${new Date().getFullYear()}-12-31" value="${esc(n.from)}"></label>
       <label for="${id}-t">${t("dTo")}<input id="${id}-t" type="date" data-j="to" data-code="${code}" data-i="${i}" min="${esc(n.from || "1900-01-01")}" max="${new Date().getFullYear()}-12-31" value="${esc(n.to)}"></label>
@@ -2333,18 +2340,20 @@ function journalHTML(code, where){
       <label for="${id}-k">${t("cost")}<input id="${id}-k" data-j="cost" data-code="${code}" data-i="${i}" inputmode="decimal" maxlength="10" placeholder="${t("costPh")}" value="${esc(n.cost)}"></label>
       <label for="${id}-u">${t("cur")}<select id="${id}-u" data-j="cur" data-code="${code}" data-i="${i}">${CURS.map(c=>`<option ${c===(n.cur||curDef()) ? "selected" : ""}>${c}</option>`).join("")}</select></label>
     </div>
-    ${photosHTML(n, code, i, key)}
     <label for="${id}-n">${t("note")}<textarea id="${id}-n" data-j="note" data-code="${code}" data-i="${i}" rows="2" placeholder="${t("notePh")}">${esc(n.note)}</textarea></label>
     <div class="jfoot"><span class="jsaved" role="status">${savedFlash===key ? "✓ " + t("tripSaved") : ""}</span>
       <button class="jsave" type="button" data-savetrip="${code}" data-i="${i}" ${saved ? "hidden" : ""}>${t("saveTrip")}</button>
       ${downloads && saved ? `<button class="link jshare" type="button" data-sharestamp="${code}" data-i="${i}">${t("stampShare")}</button>` : ""}
       <button class="jdel" type="button" data-deltrip="${code}" data-i="${i}" ${saved ? "" : "hidden"}>${t("delTrip")}</button></div>
-  </div>`; }).join("")}<div class="jfoot"><button class="link" type="button" data-addtrip="${code}">+ ${t("addTrip")}</button>${where==="n"||where==="t" ? `<button class="link jclose" type="button" data-jclose="${code}">${t("jClose")}</button>` : ""}</div></div>`;
+  </div>`; }).join("")}${othersHTML}<div class="jfoot"><button class="link" type="button" data-addtrip="${code}">+ ${t("addTrip")}</button>${where==="n"||where==="t" ? `<button class="link jclose" type="button" data-jclose="${code}">${t("jClose")}</button>` : ""}</div></div>`;
 }
 function moreHTML(code, where){ return (isBeen(code) ? journalHTML(code, where) : "") + (isWant(code) ? prioHTML(code) : "") + infoHTML(code); }
 
 /* ---------- putovanja (više po državi) i prioriteti ---------- */
 const tripsOf = code => (notes[code] && Array.isArray(notes[code].trips)) ? notes[code].trips : [];
+// redosled po datumu: početak putovanja, pa godina (bez datuma ide na kraj svoje godine)
+const tripSortKey = tr => tr && ISO_D.test(tr.from || "") ? tr.from : (tr && tr.year ? tr.year + "-00-00" : "");
+let jOthers = null;               // država čija su ostala putovanja razvijena ispod otvorenog pečata
 const tripFilled = tr => !!(tr && (tr.year || tr.cities || tr.note || tr.cost || tr.from || (tr.ph && tr.ph.length)));
 // trajanje putovanja: datumi od–do (oba dana se računaju)
 const ISO_D = /^\d{4}-\d\d-\d\d$/;
@@ -2449,10 +2458,10 @@ function renderJournal(){
   if(downloads) html += `<p class="jpdf"><button type="button" class="savebtn" data-jpdf>📄 ${t("pdfBtn")}</button></p>`;
   const years = [...new Set(entries.map(e=>e.tr.year || ""))].sort((a,b)=> a==="" ? 1 : b==="" ? -1 : b.localeCompare(a));
   for(const y of years){
-    const es = entries.filter(e=>(e.tr.year||"")===y), fresh = y ? Object.values(first).filter(v=>v===y).length : 0;
+    const es = entries.filter(e=>(e.tr.year||"")===y).sort((a,b)=>tripSortKey(b.tr).localeCompare(tripSortKey(a.tr)) || (+b.key.split(":")[1]) - (+a.key.split(":")[1])), fresh = y ? Object.values(first).filter(v=>v===y).length : 0;
     const shareBtn = y && downloads && VB0 ? `<button type="button" class="yshare" data-shareyear="${esc(y)}" aria-label="${t("yShare")}: ${esc(y)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 10V2.5m-3 3L8 2.5l3 3M4 7.5H3v6h10v-6h-1"/></svg>${t("yShare")}</button>` : "";
     html += `<section class="yblock"><div class="yhead"><b>${y ? esc(y) : t("jNoYear")}</b><span>${fill(t("jTrips"), {n:es.length})}${fresh ? " · " + fill(t("jNew"), {n:fresh}) : ""}</span>${shareBtn}</div><ul class="tl stamps">` +
-      es.map(({c, tr, key})=>{ const h = stampHash(c.code); return `<li class="${openJ===key ? "open" : ""}" style="--st:var(--st${h % 5});--rot:${(h % 9) - 4}deg"><button type="button" class="tli stamp${h % 2 ? " round" : ""}${tr.ph && tr.ph.length ? " ph" : ""}" data-jopen="${key}" aria-label="${esc(c.name)}${tr.year ? ", " + tr.year : ""}${tr.cities ? ", " + esc(tr.cities) : ""}"${tr.ph && tr.ph.length ? ` data-phid="${tr.ph[0]}" data-th="1"` : ""} aria-expanded="${openJ===key}"><span class="sflag" aria-hidden="true">${c.flag}</span><b class="scode">${c.code}</b><span class="sname">${esc(stampName(c))}</span>${tr.cities ? `<small class="scity">${esc(tr.cities)}</small>` : ""}<span class="syear">${tr.year ? esc(tr.year) : "· · ·"}</span>${tr.note ? `<small class="tln">${esc(tr.note)}</small>` : ""}</button>${openJ===key ? `<div class="more jedit">${journalHTML(c.code, "t")}</div>` : ""}</li>`; }).join("") + `</ul></section>`;
+      es.map(({c, tr, key})=>{ const h = stampHash(c.code); return `<li class="${openJ===key ? "open" : ""}" style="--st:var(--st${h % 5});--rot:${(h % 9) - 4}deg"><button type="button" class="tli stamp${h % 2 ? " round" : ""}${tr.ph && tr.ph.length ? " ph" : ""}" data-jopen="${key}" aria-label="${esc(c.name)}${tr.year ? ", " + tr.year : ""}${tr.cities ? ", " + esc(tr.cities) : ""}"${tr.ph && tr.ph.length ? ` data-phid="${tr.ph[0]}" data-th="1"` : ""} aria-expanded="${openJ===key}"><span class="sflag" aria-hidden="true">${c.flag}</span><b class="scode">${c.code}</b><span class="sname">${esc(stampName(c))}</span>${tr.cities ? `<small class="scity">${esc(tr.cities)}</small>` : ""}<span class="syear">${tr.year ? esc(tr.year) : "· · ·"}</span>${tr.note ? `<small class="tln">${esc(tr.note)}</small>` : ""}</button>${openJ===key ? `<div class="more jedit">${journalHTML(c.code, "t", +key.split(":")[1])}</div>` : ""}</li>`; }).join("") + `</ul></section>`;
   }
   box.innerHTML = html;
 }
@@ -4432,7 +4441,10 @@ document.addEventListener("click", e=>{
   if(b.hasAttribute("data-demo")){ enterDemo(); return; }
   if(b.hasAttribute("data-demoexit")){ exitDemo(); return; }
   if(b.dataset.jclose){ openJ = null; jStart = null; discardDrafts(); renderJournal(); renderMap(); return; }
-  if(b.dataset.jopen){ openJ = openJ===b.dataset.jopen ? null : b.dataset.jopen; discardDrafts(); renderJournal(); renderMap(); return; }
+  if(b.dataset.jothers){ jOthers = b.dataset.jothers; renderJournal(); return; }
+  if(b.dataset.jopen){ const from = b.classList.contains("jother"); openJ = openJ===b.dataset.jopen && !from ? null : b.dataset.jopen; jOthers = null; discardDrafts(); renderJournal(); renderMap();
+    if(from){ const s = document.querySelector(`button.stamp[data-jopen="${openJ}"]`); if(s) s.scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }
+    return; }
   if(b.dataset.goto){ gotoCountry(b.dataset.goto); return; }
   if(b.hasAttribute("data-jpdf")){ exportPdf(b); return; }
   if(b.hasAttribute("data-ratesref")){ ratesRefresh(b); return; }
