@@ -1080,6 +1080,25 @@ input[type=date].dempty:focus::-webkit-datetime-edit{color:transparent}
 .stfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;margin:-4px 0}.stfold>summary::-webkit-details-marker{display:none}
 .stfold>summary h3{margin:0;flex:1}.stfold>summary small{opacity:.7;font-size:13px}.stfold>summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 6px 4px 0;opacity:.7}
 .stfold[open]>summary{margin-bottom:8px}.stfold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+/* Podešavanja: linkovi kao spisak sa ikonicama */
+footer[data-mt="set"]{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 4px;border-radius:18px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+footer[data-mt="set"] #sync{order:-1;padding:12px 16px;font-size:13px;border-bottom:1px solid var(--line)}
+footer[data-mt="set"] .link,footer[data-mt="set"] #resetBox>.link{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 16px;box-sizing:border-box;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;text-align:left;border-top:1px solid var(--line)}
+footer[data-mt="set"] .link[hidden]{display:none}
+footer[data-mt="set"] #helpBtn{border-top:0}
+footer[data-mt="set"] .link::before{content:"";flex:0 0 22px;height:22px;background:var(--accent);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+footer[data-mt="set"] .link::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);opacity:.45;flex:0 0 8px}
+footer[data-mt="set"] #resetBox{display:block}
+footer[data-mt="set"] #resetBox>.link{color:#E5484D}footer[data-mt="set"] #resetBox>.link::before{background:#E5484D}
+footer[data-mt="set"] #resetBox .confirm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 16px;border-top:1px solid var(--line);font-size:14px}
+footer[data-mt="set"] #resetBox .confirm .link{width:auto;min-height:44px;padding:0;border:0}footer[data-mt="set"] #resetBox .confirm .link::before,footer[data-mt="set"] #resetBox .confirm .link::after{display:none}
+footer[data-mt="set"] #supportBtn>span:first-of-type{flex:1;min-width:0}footer[data-mt="set"] #supCount{margin-left:auto;white-space:nowrap;opacity:.7;font-weight:500;font-size:13px}footer[data-mt="set"] #supportBtn::after{margin-left:0}
+footer[data-mt="set"] .appver{padding:10px 16px 8px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}footer[data-mt="set"] .appver:empty{display:none}
+#helpBtn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01'/%3E%3C/svg%3E")}
+#rateBtn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z'/%3E%3C/svg%3E")}
+#supportBtn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'/%3E%3C/svg%3E")}
+#adPrivacyBtn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'/%3E%3C/svg%3E")}
+#resetBtn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'/%3E%3C/svg%3E")}
 /* mali ekrani */
 @media (max-width:370px){
 li.c{grid-template-columns:auto minmax(0,1fr);row-gap:6px}
@@ -1255,11 +1274,12 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
   <hr class="sep" data-mt="set">
   <footer data-mt="set">
     <span id="sync"><span class="dot"></span>Učitavanje…</span>
-    <span id="resetBox"><button class="link" id="resetBtn" type="button">Obriši sve oznake</button></span>
     <button class="link" id="helpBtn" type="button" data-i18n="howTo">Kako radi</button>
     <button class="link" id="supportBtn" type="button" hidden><span data-i18n="supLink">Podrška autoru: pogledaj reklamu</span><span id="supCount"></span></button>
     <button class="link" id="rateBtn" type="button" data-rate="yes" data-i18n="rateLink" hidden>Oceni aplikaciju</button>
     <button class="link" id="adPrivacyBtn" type="button" data-i18n="adPrivacy" hidden>Privatnost oglasa</button>
+    <span id="resetBox"><button class="link" id="resetBtn" type="button">Obriši sve oznake</button></span>
+    <small id="appVer" class="appver"></small>
   </footer>
   </div>
 </div>
@@ -1347,7 +1367,7 @@ const T = {
   shareStory:"Priča", shareStoryAria:"Podeli kao priču (9:16) za Instagram ili WhatsApp status", storyFoot:"Atlas putovanja · Google Play", fileStory:"moja-prica-putovanja.png", fileGlobe:"moj-globus-putovanja.png",
   shareInsta:"Moja mapa", shareInstaS:"tamna objava 4:5 za Instagram", igTitle:"Moja mapa", igWish:"još {n} na listi želja", igCta:"Napravi svoju mapu", igApp:"Atlas putovanja", fileInsta:"moja-mapa-instagram.png",
   imgEyebrow:"MOJA MAPA PUTOVANJA", imgBeen:"obiđenih država", imgWorld:"država sveta", imgConts:"kontinenata", imgWish:"na listi želja", byCont:"Po kontinentima", file:"moja-mapa-putovanja.png",
-  loading:"Učitavanje…", syncLocal:"Oznake se čuvaju u ovom pregledaču", syncSaved:"Sačuvano na tvom nalogu", syncFail:"Čuvanje nije uspelo, oznake su sačuvane u ovom pregledaču",
+  loading:"Učitavanje…", syncLocal:"Oznake se čuvaju u ovom pregledaču", syncLocalApp:"Podaci se čuvaju na ovom telefonu", appVer:"Atlas putovanja · verzija {v}", syncSaved:"Sačuvano na tvom nalogu", syncFail:"Čuvanje nije uspelo, oznake su sačuvane u ovom pregledaču",
   syncOff:"Nalog trenutno nije dostupan, oznake su u ovom pregledaču", syncOn:"Povezano sa tvojim nalogom",
   reset:"Obriši sve oznake", resetQ:"Obrisati sve oznake i beleške?", resetYes:"Da, obriši", resetNo:"Odustani",
   bn:" mlrd.", mn:" mil.",
@@ -1397,10 +1417,10 @@ const T = {
   howTo:"Kako radi", adLabel:"Reklama · 320×50", adAria:"Reklama", skip:"Preskoči", back:"Nazad", next:"Dalje", start:"Počni",
   o1t:"Dobro došli u Atlas putovanja", o1p:"Vodi evidenciju o svim obiđenim državama i onima koje tek želiš da vidiš. Svih 195 država na jednom mestu.",
   o2t:"Označi države", o2p:"Zvezdica znači da želiš da posetiš državu, a kvačica da si već bio tamo. Ponovni dodir briše oznaku.",
-  o3t:"Mapa i globus", o3p:"Na stranici Mapa dodirni državu da je označiš. Dugme Mapa / Globus menja prikaz, a ⓘ otvara podatke o državi. Gore biraš jezik.",
-  o4t:"Dnevnik i Plan", o4p:"U donjem meniju, Dnevnik čuva tvoja putovanja po godinama, sa gradovima i beleškama. Plan ređa listu želja po prioritetu i predlaže gde je najlepše ovog meseca.",
-  o5t:"Kviz", o5p:"Pogađaj zastave, glavne gradove i oblike država na vreme. Dnevni izazov je isti za sve, a niz dana pokazuje koliko si uporan.",
-  o6t:"Ja i podešavanja", o6p:"Na stranici Ja su statistika, dostignuća i poređenje sa prijateljem. U Podešavanjima biraš temu i jezik, a tu je i rezervna kopija podataka."},
+  o3t:"Mapa i globus", o3p:"Na Mapi dodirni državu da je označiš, a Mapa / Globus menja prikaz. Kartica države ima osnovne podatke, Pre puta (utičnica, vreme, napojnica), osnovne fraze i konvertor valuta.",
+  o4t:"Dnevnik i Plan", o4p:"Dnevnik čuva svako putovanje kao pečat, sa gradovima, datumima, troškovima i galerijom slika. U Planu su sledeće putovanje sa planom po danima, troškovima, spiskom za put, dokumentima i letom, a plan možeš da podeliš sa saputnikom.",
+  o5t:"Kviz", o5p:"Pogađaj zastave, glavne gradove, oblike država i države na mapi, po regionima ili na vreme. Dnevni izazov je isti za sve, a duelom izazoveš prijatelja.",
+  o6t:"Ja i podešavanja", o6p:"Na stranici Ja su statistika, mapa kroz godine, godišnji pregled, dostignuća i poređenje sa prijateljem. U Podešavanjima biraš temu i jezik i praviš rezervnu kopiju. Dodaj i widget na početni ekran telefona."},
  en:{eyebrow:"195 countries · ISO 3166", title:"Travel Atlas", visited:"visited", ofWorld:"of all countries", onWish:"on wish list",
   worldMap:"World map", mapAria:"World map with marked countries", loadingMap:"Loading map…", mapFail:"The map can't load right now. The list below still works.",
   zoomIn:"Zoom in", zoomOut:"Zoom out", zoomAll:"Whole map", been:"Visited", want:"Want to go", all:"All", hint:"Tap a country on the map to mark it", share:"Share map",
@@ -1420,7 +1440,7 @@ const T = {
   shareStory:"Story", shareStoryAria:"Share as a story (9:16) for Instagram or WhatsApp status", storyFoot:"Travel Atlas · Google Play", fileStory:"my-travel-story.png", fileGlobe:"my-travel-globe.png",
   shareInsta:"My map", shareInstaS:"dark 4:5 post for Instagram", igTitle:"My map", igWish:"{n} more on my wish list", igCta:"Make your own map", igApp:"Travel Atlas", fileInsta:"my-map-instagram.png",
   imgEyebrow:"MY TRAVEL MAP", imgBeen:"countries visited", imgWorld:"of all countries", imgConts:"continents", imgWish:"on the wish list", byCont:"By continent", file:"my-travel-map.png",
-  loading:"Loading…", syncLocal:"Marks are saved in this browser", syncSaved:"Saved to your account", syncFail:"Couldn't save to your account; marks are kept in this browser",
+  loading:"Loading…", syncLocal:"Marks are saved in this browser", syncLocalApp:"Your data is saved on this phone", appVer:"Travel Atlas · version {v}", syncSaved:"Saved to your account", syncFail:"Couldn't save to your account; marks are kept in this browser",
   syncOff:"Your account isn't reachable right now; marks are kept in this browser", syncOn:"Connected to your account",
   reset:"Clear all marks", resetQ:"Clear all marks and notes?", resetYes:"Yes, clear", resetNo:"Cancel",
   bn:" bn", mn:" m",
@@ -1470,10 +1490,10 @@ const T = {
   howTo:"How it works", adLabel:"Ad · 320×50", adAria:"Advertisement", skip:"Skip", back:"Back", next:"Next", start:"Get started",
   o1t:"Welcome to Travel Atlas", o1p:"Keep track of every country you've visited and the ones you still want to see. All 195 countries in one place.",
   o2t:"Mark countries", o2p:"A star means you want to go, a tick means you've been there. Tap again to clear the mark.",
-  o3t:"Map and globe", o3p:"On the Map page, tap a country to mark it. The Map / Globe switch changes the view, and ⓘ shows country facts. Pick the language at the top.",
-  o4t:"Journal and Plan", o4p:"In the bottom menu, Journal keeps your trips by year, with cities and notes. Plan sorts your wish list by priority and suggests where it's best to go this month.",
-  o5t:"Quiz", o5p:"Guess flags, capitals and country shapes against the clock. The daily challenge is the same for everyone, and your streak shows how many days in a row you've played.",
-  o6t:"Me and settings", o6p:"The Me page has your stats, achievements and comparing with a friend. Settings let you pick the theme and language, and that's where the backup is too."}
+  o3t:"Map and globe", o3p:"On the Map, tap a country to mark it; Map / Globe switches the view. The country card has key facts, Before you go (plugs, time, tipping), basic phrases and a currency converter.",
+  o4t:"Journal and Plan", o4p:"Journal keeps every trip as a stamp, with cities, dates, costs and a photo gallery. Plan holds your next trip with a day-by-day plan, costs, packing list, documents and flight, and you can share it with a travel buddy.",
+  o5t:"Quiz", o5p:"Guess flags, capitals, country shapes and countries on the map, by region or against the clock. The daily challenge is the same for everyone, and a duel lets you challenge a friend.",
+  o6t:"Me and settings", o6p:"The Me page has your stats, map through the years, year in review, achievements and comparing with a friend. Settings let you pick the theme and language and make a backup. You can also add a widget to your home screen."}
 };
 const CONT = {sr:{E:"Evropa",A:"Azija",F:"Afrika",N:"Severna Amerika",S:"Južna Amerika",O:"Okeanija"},
               en:{E:"Europe",A:"Asia",F:"Africa",N:"North America",S:"South America",O:"Oceania"}};
@@ -2925,7 +2945,8 @@ function rateAnswer(a){
   if(a==="yes"){ rateSave({...rateState(), done:true}); location.href = PLAY_URL; }
   else rateSave({...rateState(), later:Date.now()});
 }
-addEventListener("load", ()=>{ document.getElementById("rateBtn").hidden = !isNative(); });
+addEventListener("load", ()=>{ document.getElementById("rateBtn").hidden = !isNative();
+  const v = $("appVer"); if(v && window.__nativeAppInfo) window.__nativeAppInfo().then(i=>{ if(i && i.version) v.textContent = fill(t("appVer"), {v:i.version}); }).catch(()=>{}); });
 
 /* ---------- nova verzija na Google Play-u ---------- */
 // Android aplikacija pita Google Play da li postoji novija verzija; ako postoji, ponudi ažuriranje.
@@ -5064,7 +5085,7 @@ const ONB_ART = [
    <rect x="86" y="56" width="80" height="9" rx="4" fill="var(--ink)" opacity=".8"/><rect x="180" y="56" width="80" height="7" rx="3.5" fill="var(--muted)" opacity=".5"/>
    <rect x="30" y="98" width="260" height="42" rx="18" fill="var(--surface)" stroke="var(--line)"/>
    <rect x="84" y="103" width="44" height="32" rx="12" fill="var(--been-soft)"/>
-   <g fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="58" cy="119" r="8"/><path d="M150 127l5-14 6 8 4-5 5 11z"/><circle cx="210" cy="120" r="7"/><circle cx="262" cy="115" r="4"/><path d="M254 128a8 8 0 0 1 16 0"/></g>
+   <g fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="58" cy="119" r="8"/><g transform="translate(150 111) scale(.75)"><circle cx="6" cy="18" r="2"/><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/><path d="M18 2.5c-1.7 0-3 1.3-3 2.9 0 2.1 3 4.6 3 4.6s3-2.5 3-4.6c0-1.6-1.3-2.9-3-2.9z"/></g><circle cx="210" cy="120" r="7"/><circle cx="262" cy="115" r="4"/><path d="M254 128a8 8 0 0 1 16 0"/></g>
    <path d="M98 111h12a3 3 0 0 1 3 3v12h-12a3 3 0 0 1-3-3z" fill="none" stroke="var(--been)" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
   // kviz
   `<svg viewBox="0 0 320 150" aria-hidden="true"><circle cx="160" cy="44" r="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
@@ -6189,7 +6210,7 @@ $("adPrivacyBtn").addEventListener("click", ()=>{ if(window.__adPrivacy) window.
   try{ if(localStorage.getItem("atlas-view")==="globe") setView("globe", true); }catch(e){}
   applyLang();
   render();
-  setSync(false,"syncLocal");
+  setSync(false, isNative() ? "syncLocalApp" : "syncLocal");
   let seen = false; try{ seen = localStorage.getItem("atlas-onboarded")==="1"; }catch(e){}
   if(!seen && !Object.keys(marks).length && !DEMO_URL) openOnb();
   try{ if(/A(?:[PQ]1|T[01])\./.test(location.hash)) setTimeout(()=>{ if(openFriendLink(location.hash)) history.replaceState(null, "", location.pathname + location.search); }, 600); }catch(e){}

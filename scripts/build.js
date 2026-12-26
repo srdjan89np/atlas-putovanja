@@ -59,6 +59,8 @@ const bridge = `<script>
   var UP = P.AppUpdate || (reg ? reg("AppUpdate") : null);
   var FA = P.FirebaseAuthentication || (reg ? reg("FirebaseAuthentication") : null);
   var ready = function (fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else setTimeout(fn, 0); };
+  // Broj verzije aplikacije za Podešavanja
+  if (APP && APP.getInfo) window.__nativeAppInfo = function () { return APP.getInfo(); };
 
   // Podsetnik za dnevni kviz (lokalna obaveštenja, bez servera)
   if (LN) {
