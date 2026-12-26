@@ -2944,6 +2944,13 @@ document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) setTime
 const CMP_ORDER = COUNTRIES.map(c=>c.code).sort();
 const b64u = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const unb64u = str => { const b = atob(str.replace(/-/g,"+").replace(/_/g,"/") + "===".slice((str.length+3)%4)); return Uint8Array.from(b, ch=>ch.charCodeAt(0)); };
+// Demo prijatelj za „Uporedi sa prijateljem“
+function demoFriendCode(){
+  const been = new Set("RS ME HR GR IT ES FR AT DE JP TH EG TR CY MT HU".split(" ")), want = new Set("IS NO PE AU CA".split(" "));
+  const bytes = new Uint8Array(Math.ceil(CMP_ORDER.length/4));
+  CMP_ORDER.forEach((code,i)=>{ const v = (been.has(code)?1:0) | (want.has(code)?2:0); bytes[i>>2] |= v << ((i&3)*2); });
+  return "AP1." + b64u(bytes) + "." + b64u(new TextEncoder().encode(lang==="en" ? "Anna" : "Ana"));
+}
 function myCode(){
   const bytes = new Uint8Array(Math.ceil(CMP_ORDER.length/4));
   CMP_ORDER.forEach((code,i)=>{ const v = (isBeen(code)?1:0) | (isWant(code)?2:0); bytes[i>>2] |= v << ((i&3)*2); });
@@ -3005,14 +3012,16 @@ function openFriendLink(url){
 window.__atlasOpenUrl = openFriendLink;
 // Sačuvani prijatelji (do 10): kod sa njihovim stanjem; isto ime = ista osoba, noviji kod zamenjuje stari
 function friendsGet(){
+  if(DEMO) return [{code: demoFriendCode(), t: Date.now()}];
   let L = []; try{ L = JSON.parse(localStorage.getItem("atlas-friends") || "[]"); }catch(e){}
   L = Array.isArray(L) ? L.filter(x=>x && typeof x.code==="string" && readCode(x.code)) : [];
   let one = null; try{ one = localStorage.getItem("atlas-friend"); }catch(e){}
   if(one && readCode(one) && !L.some(x=>x.code===one)){ L.unshift({code: one, t: Date.now()}); friendsSet(L); }
   return L;
 }
-function friendsSet(L){ try{ localStorage.setItem("atlas-friends", JSON.stringify(L.slice(0, 10))); }catch(e){} }
+function friendsSet(L){ if(DEMO) return; try{ localStorage.setItem("atlas-friends", JSON.stringify(L.slice(0, 10))); }catch(e){} }
 function friendAdd(code){
+  if(DEMO){ toast(t("demoS")); return; }
   const fr = readCode(code); if(!fr) return;
   const key = fold(fr.name || ""), L = friendsGet().filter(x=>{ const o = readCode(x.code); return x.code !== fr.code && !(key && o && fold(o.name || "") === key); });
   L.unshift({code: fr.code, t: Date.now()}); friendsSet(L);
@@ -3048,7 +3057,7 @@ function renderCompare(){
     ${onlyMe.length ? `<p class="cmpsub">${t("cmpMe")}</p>${flagsHTML(onlyMe)}` : ""}
     ${ago >= 30 ? `<small class="cmpold">${esc(fill(t("cmpOld"), {f, n: ago}))}</small>` : ""}
     <div class="cmpact">${downloads && VB0 ? `<button type="button" class="savebtn" id="cmpImg">${t("cmpImg")}</button>` : ""}<button type="button" class="link" id="cmpClear">${esc(fill(t("cmpRemove"), {f}))}</button></div></div>`;
-  $("cmpClear").onclick = ()=>{ const rest = friendsGet().filter(x=>x.code !== act.code); friendsSet(rest); try{ if(rest[0]) localStorage.setItem("atlas-friend", rest[0].code); else localStorage.removeItem("atlas-friend"); }catch(e){} $("cmpIn").value = ""; renderCompare(); };
+  $("cmpClear").onclick = ()=>{ if(DEMO){ toast(t("demoS")); return; } const rest = friendsGet().filter(x=>x.code !== act.code); friendsSet(rest); try{ if(rest[0]) localStorage.setItem("atlas-friend", rest[0].code); else localStorage.removeItem("atlas-friend"); }catch(e){} $("cmpIn").value = ""; renderCompare(); };
   box.querySelectorAll("[data-cmpfr]").forEach(b=>b.onclick = ()=>{ try{ localStorage.setItem("atlas-friend", b.dataset.cmpfr); }catch(e){} renderCompare(); const n = box.querySelector(`[data-cmpfr="${b.dataset.cmpfr}"]`); if(n) n.focus(); });
   const ib = $("cmpImg"); if(ib) ib.onclick = ()=>exportCompare(fr, {both, onlyMe, onlyThem, match, cMe, cTh, f}, ib);
 }
@@ -4150,10 +4159,10 @@ let DEMO = false, demoBackup = null, demoPending = null;
 const DEMO_DATA = {
   marks: {RS:"been",ME:"been",BA:"been",HR:"been",SI:"been",HU:"been",AT:"been",CZ:"been",SK:"been",DE:"been",NL:"been",BE:"been",FR:"been",ES:"been",PT:"been",IT:"both",GR:"been",MK:"been",BG:"been",RO:"been",TR:"been",GB:"been",CH:"been",EG:"been",AE:"been",TH:"been",US:"been",SE:"been",DK:"been",PL:"been",
     JP:"want",IS:"want",NO:"want",MA:"want",PE:"want",AU:"want",NZ:"want",CA:"want",VN:"want"},
-  notes: {IT:{trips:[{year:"2025",cities:"Rim, Firenca",note:"Prvo veliko putovanje sa prijateljima."},{year:"2019",cities:"Venecija",note:"Gondola u sumrak."}]},
-    ES:{trips:[{year:"2024",cities:"Barselona, Madrid",note:"Sunce, plaže i tapas."}]},
-    PT:{trips:[{year:"2024",cities:"Lisabon, Porto",note:"Tramvaj 28 i pasteis de nata."}]},
-    GR:{trips:[{year:"2023",cities:"Atina, Santorini",note:"Najlepše more do sada."}]},
+  notes: {IT:{trips:[{year:"2025",from:"2025-05-10",to:"2025-05-17",cost:1200,cur:"EUR",cities:"Rim, Firenca",note:"Prvo veliko putovanje sa prijateljima."},{year:"2019",cities:"Venecija",note:"Gondola u sumrak."}]},
+    ES:{trips:[{year:"2024",from:"2024-07-02",to:"2024-07-09",cost:1450,cur:"EUR",cities:"Barselona, Madrid",note:"Sunce, plaže i tapas."}]},
+    PT:{trips:[{year:"2024",from:"2024-10-03",to:"2024-10-08",cost:980,cur:"EUR",cities:"Lisabon, Porto",note:"Tramvaj 28 i pasteis de nata."}]},
+    GR:{trips:[{year:"2023",from:"2023-08-12",to:"2023-08-20",cost:900,cur:"EUR",cities:"Atina, Santorini",note:"Najlepše more do sada."}]},
     FR:{trips:[{year:"2023",cities:"Pariz",note:"Ajfelov toranj noću."}]},
     HR:{trips:[{year:"2022",cities:"Split, Dubrovnik"}]},
     ME:{trips:[{year:"2022",cities:"Kotor, Budva"}]},
@@ -4162,8 +4171,8 @@ const DEMO_DATA = {
     DE:{trips:[{year:"2020",cities:"Berlin, Minhen"}]},
     GB:{trips:[{year:"2019",cities:"London"}]},
     TR:{trips:[{year:"2018",cities:"Istanbul",note:"Bosfor i čaj na svakom ćošku."}]},
-    TH:{trips:[{year:"2025",cities:"Bangkok, Puket",note:"Hrana za pamćenje."}]},
-    US:{trips:[{year:"2026",cities:"Njujork",note:"Central park u jesen."}]},
+    TH:{trips:[{year:"2025",from:"2025-01-15",to:"2025-01-27",cost:2100,cur:"EUR",cities:"Bangkok, Puket",note:"Hrana za pamćenje."}]},
+    US:{trips:[{year:"2026",from:"2026-10-04",to:"2026-10-10",cost:2400,cur:"USD",cities:"Njujork",note:"Central park u jesen."}]},
     EG:{trips:[{year:"2017",cities:"Kairo, Hurgada"}]}},
   prio: {JP:3,IS:3,NO:2,MA:2,PE:1,AU:1}
 };
@@ -5295,9 +5304,22 @@ function normExtra(x){
   }
   return o;
 }
+// Demo: puno sledeće putovanje (plan po danima, spisak, troškovi, dokumenta, let) da se vidi sve što Plan ume
+function demoExtra(w, d){
+  const en = lang==="en", o = {goal:{y:String(new Date().getFullYear()), n:8, done:true}};
+  if(!w) return o;
+  const pass = new Date(d); pass.setMonth(pass.getMonth() + 4); const ins = new Date(d); ins.setDate(ins.getDate() + 30);
+  o.next = {code:w.code, date:ymd(d)};
+  o.plan = {days: en ? ["Arrival, check-in and an evening walk", "Old town and the main museum", "Day trip by train", "Markets, souvenirs and departure"] : ["Dolazak, smeštaj i šetnja uveče", "Stari grad i glavni muzej", "Izlet vozom", "Pijaca, suveniri i polazak"]};
+  o.pack = {items:[{t:en?"Passport":"Pasoš",c:"docs",ok:true},{t:en?"Travel insurance":"Putno osiguranje",c:"docs",ok:true},{t:en?"Phone charger":"Punjač za telefon",c:"tech",ok:false},{t:en?"Power adapter":"Adapter za struju",c:"tech",ok:false},{t:en?"Comfortable shoes":"Udobne patike",c:"clothes",ok:true},{t:en?"Sunscreen":"Krema za sunčanje",c:"health",ok:false}], tpl:[]};
+  o.exp = {budget:2500, cur:"EUR", items:[{c:"stay",a:820,n:en?"Hotel, 4 nights":"Hotel, 4 noći"},{c:"trans",a:640,n:en?"Flights":"Avionske karte"},{c:"food",a:180,n:""},{c:"fun",a:95,n:en?"Museum tickets":"Ulaznice za muzej"}]};
+  o.docs = {pass:ymd(pass), ins:ymd(ins)};
+  o.flight = {no:"JU 500", date:ymd(d), time:"07:15"};
+  return o;
+}
 function extraGet(){
   if(DEMO){ const w = COUNTRIES.find(c=>isWant(c.code) && !isBeen(c.code)), d = new Date(); d.setDate(d.getDate()+23);
-    return {next: w ? {code:w.code, date:ymd(d)} : undefined, goal:{y:String(new Date().getFullYear()), n:8, done:true}}; }
+    return demoExtra(w, d); }
   try{ return normExtra(JSON.parse(localStorage.getItem(XKEY) || "{}")); }catch(e){ return {}; }
 }
 function extraSet(x){ if(DEMO){ toast(t("demoS")); return; } try{ localStorage.setItem(XKEY, JSON.stringify(normExtra(x))); }catch(e){} autoBackup(); setTimeout(widgetSync, 300); }
