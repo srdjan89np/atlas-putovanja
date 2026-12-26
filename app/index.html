@@ -205,7 +205,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-
 .exadd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:8px}.exadd [name=n]{grid-column:1/-1}.exadd button{grid-column:1/-1;min-height:44px}.exadd .cmpin{min-height:44px;font-size:15px}
 .exlist{list-style:none;margin:0;padding:0;display:grid}.exlist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.exlist li span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.exlist li b{white-space:nowrap}
 .docrow{display:grid;gap:4px}.docrow .cmpin{min-height:44px}.docwarn{margin:0;padding:8px 10px;border-radius:10px;background:var(--want-soft);color:var(--ink);font-weight:700;font-size:14px}
-.prep .facts{grid-template-columns:minmax(0,1fr)!important}
+.prep .facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}.prep .facts .w{grid-column:1/-1}
 .prep,.conv{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.prep h4,.conv h4{margin:0 0 8px;font-size:15px}
 .ppnote{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}.ppnote.warn{color:var(--want)}.ppnote.ok{color:var(--been)}.ppsrc{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
 .convin{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;margin-bottom:6px}.convin .cmpin{min-height:44px;font-size:16px}
@@ -1077,6 +1077,9 @@ html:not(.has-native) .natnote{display:block}
 /* prazno polje za datum: bez sistemskog „dd.mm.gggg“ (na telefonu sa ćirilicom „дд.мм.гггг“) */
 input[type=date].dempty::-webkit-datetime-edit{color:transparent}
 input[type=date].dempty:focus::-webkit-datetime-edit{color:transparent}
+.stfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;margin:-4px 0}.stfold>summary::-webkit-details-marker{display:none}
+.stfold>summary h3{margin:0;flex:1}.stfold>summary small{opacity:.7;font-size:13px}.stfold>summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 6px 4px 0;opacity:.7}
+.stfold[open]>summary{margin-bottom:8px}.stfold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 /* mali ekrani */
 @media (max-width:370px){
 li.c{grid-template-columns:auto minmax(0,1fr);row-gap:6px}
@@ -2077,7 +2080,7 @@ function prepHTML(code){
     [t("ppWater"), t("ppWater_" + x.water)],
   ];
   const btn = need !== "ok" && !DEMO ? `<button type="button" class="link" data-ppadapter="${code}">${t("ppAddAdapter")}</button>` : "";
-  return `<div class="prep"><h4>🧳 ${t("ppTitle")}</h4><dl class="facts">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>${btn}<small class="ppsrc">${t("ppSrc")}</small></div>`;
+  return `<div class="prep"><h4>🧳 ${t("ppTitle")}</h4><dl class="facts">${rows.map(([k,v])=>`<div${/<small|<button|<br/.test(v) || String(v).replace(/<[^>]+>/g, "").length > 20 ? ` class="w"` : ""}><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>${btn}<small class="ppsrc">${t("ppSrc")}</small></div>`;
 }
 /* ---------- konvertor valuta na kartici države ---------- */
 const curOf = code => { const i = INFO[code]; const m = i && String(i.cur).match(/\(([A-Z]{3})\)/); return m ? m[1] : null; };
@@ -3169,7 +3172,7 @@ function renderStatsPage(){
   box.innerHTML = goalCardHTML() + `<h2><span>${t("stTitle")}</span></h2><div class="stgrid">${tiles.map(([n,l])=>`<div class="st"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
     <div class="yrs"><h3>${t("stByYear")}</h3>${shown.length ? shown.map(y=>`<div class="yr2"><b>${esc(y)}</b><span class="yb"><i style="width:${perY[y]/mx*100}%"></i></span><em>${perY[y]}</em></div>`).join("") : `<small class="secp" style="margin:0">${t("stNoTrips")}</small>`}</div>
     ${tlHTML()}${daysHTML(sn)}${budgetHTML(sn)}
-    <div class="yrs"><h3>${t("stCityList")}${vc.length ? ` (${vc.length})` : ""}</h3>${vc.length ? `<div class="cities">${vc.slice().sort((x,y)=>(y.cap-x.cap) || x.name.localeCompare(y.name, lang==="en" ? "en" : "sr-Latn")).map(x=>`<span class="${x.cap ? "cap" : ""}" title="${esc(BY_CODE[x.code].name)}">${BY_CODE[x.code].flag} ${esc(x.name)}</span>`).join("")}</div>` : `<small class="secp" style="margin:0">${t("stCityNone")}</small>`}</div>`;
+    <details class="yrs stfold" data-sec="st-cities" ${secOpen("st-cities") ? "open" : ""}><summary><h3>${t("stCityList")}${vc.length ? ` (${vc.length})` : ""}</h3></summary>${vc.length ? `<div class="cities">${vc.slice().sort((x,y)=>(y.cap-x.cap) || x.name.localeCompare(y.name, lang==="en" ? "en" : "sr-Latn")).map(x=>`<span class="${x.cap ? "cap" : ""}" title="${esc(BY_CODE[x.code].name)}">${BY_CODE[x.code].flag} ${esc(x.name)}</span>`).join("")}</div>` : `<small class="secp" style="margin:0">${t("stCityNone")}</small>`}</details>`;
 }
 /* ---------- budžet putovanja ---------- */
 function money(v, cur){ try{ return new Intl.NumberFormat(lang==="en" ? "en-GB" : "sr-Latn-RS", {style:"currency", currency:cur, maximumFractionDigits: v >= 100 ? 0 : 2}).format(v); }catch(e){ return Math.round(v) + " " + cur; } }
@@ -3231,9 +3234,9 @@ function tlHTML(){
   const d = tlData();
   if(d.min==null || !VB0) return `<div class="yrs"><h3>${t("tlTitle")}</h3><small class="secp" style="margin:0">${t("tlNone")}</small></div>`;
   if(tlYear==null || tlYear < d.min || tlYear > d.max) tlYear = d.max;
-  return `<div class="yrs tl2"><h3>${t("tlTitle")}</h3><canvas id="tlCv" width="640" height="${Math.round(640*VB0.h/VB0.w)}" role="img"></canvas>
+  return `<details class="yrs tl2 stfold" data-sec="st-tl" ${secOpen("st-tl") ? "open" : ""}><summary><h3>${t("tlTitle")}</h3><small>${d.min}–${d.max}</small></summary><canvas id="tlCv" width="640" height="${Math.round(640*VB0.h/VB0.w)}" role="img"></canvas>
     <div class="tlrow"><button type="button" class="savebtn" id="tlPlay" data-tlplay>${tlTimer ? t("tlPause") : t("tlPlay")}</button><b id="tlY">${tlYear}</b><span id="tlN" aria-live="polite" aria-atomic="true"></span></div>
-    <input type="range" id="tlR" min="${d.min}" max="${d.max}" step="1" value="${tlYear}" aria-label="${t("tlYear")}"><div class="tlax"><span>${d.min}</span><span>${d.max}</span></div></div>`;
+    <input type="range" id="tlR" min="${d.min}" max="${d.max}" step="1" value="${tlYear}" aria-label="${t("tlYear")}"><div class="tlax"><span>${d.min}</span><span>${d.max}</span></div></details>`;
 }
 function tlDraw(){
   const cv = $("tlCv"); if(!cv || !VB0) return;
@@ -5374,11 +5377,11 @@ const PK_TPL = {
           en:[["Winter coat","clothes"],["Hat, scarf and gloves","clothes"],["Thermal underwear","clothes"],["Lip balm","health"]]}
 };
 let pkOpen = false;
-function pkClosed(){ try{ return localStorage.getItem("atlas-pk-closed")==="1"; }catch(e){ return false; } }
+function pkClosed(){ try{ return localStorage.getItem("atlas-pk-closed")!=="0"; }catch(e){ return true; } }
 /* ---------- plan po danima i troškovi za sledeće putovanje ---------- */
 const PL_MAX = 30, EX_CATS = ["stay","trans","food","fun","shop","other"], EX_ICON = {stay:"🛏", trans:"✈️", food:"🍽", fun:"🎟", shop:"🛍", other:"📦"};
 const EX_COL = {stay:"var(--st3)", trans:"var(--st2)", food:"var(--st4)", fun:"var(--accent)", shop:"var(--st1)", other:"var(--muted)"};
-function secOpen(k){ try{ return localStorage.getItem("atlas-sec-" + k) !== "0"; }catch(e){ return true; } }
+function secOpen(k){ try{ return localStorage.getItem("atlas-sec-" + k) === "1"; }catch(e){ return false; } }
 document.addEventListener("toggle", e=>{ const d = e.target; if(d && d.dataset && d.dataset.sec){ try{ localStorage.setItem("atlas-sec-" + d.dataset.sec, d.open ? "1" : "0"); }catch(er){} } }, true);
 function dayDate(start, i){ const [y,m,d] = start.split("-").map(Number); const x = new Date(y, m-1, d + i); return new Intl.DateTimeFormat(lang==="en" ? "en-GB" : "sr-Latn", {weekday:"short", day:"numeric", month:"short"}).format(x); }
 function dayPlanHTML(){
