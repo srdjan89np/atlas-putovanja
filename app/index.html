@@ -873,7 +873,7 @@ html:root[data-theme="dark"]{--bg:#070D1C!important;--surface:#111A2E!important;
 /* Brze ispravke: veći tasteri (najmanje 44 px), pečati u dva reda, nebo „Orbita“ po dobu dana, globus staje iznad menija */
 .pdot{min-width:44px!important;min-height:44px!important}
 .hlang button{min-height:44px;min-width:48px}
-.stamp .sname{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.stamp .sname{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;padding-top:.12em;text-align:center;overflow-wrap:anywhere}
 html:root.sky-jutro{--sky1:#3B4F8F!important;--sky2:#17244F!important;--sky3:#070C1E!important}
 html:root.sky-dan{--sky1:#2F68B8!important;--sky2:#123A73!important;--sky3:#061533!important}
 html:root.sky-sumrak{--sky1:#5B3F7E!important;--sky2:#1C1840!important;--sky3:#07071A!important}
@@ -1108,12 +1108,12 @@ footer[data-mt="set"] .appver{padding:10px 16px 8px;border-top:1px solid var(--l
 #cmpRes:not(:empty){margin-top:28px}
 #cmpSec .row{margin-top:14px}#cmpSec>.cmplbl{margin-top:14px}#cmpSec>.cmpmore{margin-top:18px}
 /* mali ekrani */
+@media (max-width:370px){li.prow .pdot{min-width:28px!important;width:28px}li.prow .pdot svg{width:15px;height:15px}}
+@media (max-width:340px){li.prow:has(> .prio){grid-template-columns:minmax(0,1fr);row-gap:0}li.prow .prio{justify-self:start;padding:0 0 8px 54px;margin-top:-6px}}
 @media (max-width:370px){
 li.c{grid-template-columns:auto minmax(0,1fr);row-gap:6px}
 li.c .acts{grid-column:2;justify-content:flex-start}
 li.c .name strong{overflow-wrap:anywhere}
-li.prow{grid-template-columns:minmax(0,1fr);row-gap:0}
-li.prow .prio{justify-self:start;padding:0 0 8px 12px}
 .grpb{gap:8px;padding:10px 12px}.grpb .gbar{width:40px}
 .nx-top{flex-wrap:wrap;gap:10px}
 .nx-txt{flex:1 1 0}
