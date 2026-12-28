@@ -1,0 +1,44 @@
+# Automatski testovi aplikacije u pregledaču (Playwright + Google Chrome), bez tajni i samo sa pravom čitanja.
+# Pokreće ih "Android APK" pre svake verzije: ako ijedan test padne, verzija se ne pravi.
+# Ručno: Actions → "Testovi" → Run workflow. Lokalno: npm ci && node scripts/build.js && node tests/run.js
+name: Testovi
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # Paketi aplikacije iz package-lock.json, bez instalacionih skripti; www/ kao u APK-u (probni oglasi)
+      - name: Web deo (www/)
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build:android
+      # Playwright tačne verzije, odvojeno od paketa aplikacije; pregledač je Google Chrome koji već ima GitHub mašina
+      - name: Playwright
+        run: npm install --prefix "$RUNNER_TEMP/pw" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.63.0
+      - name: Testovi (srpski i engleski)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+          PW_CHANNEL: chrome
+        run: node tests/run.js www
+      - name: Slike ekrana iz testova
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-slike
+          path: tests/out/
+          retention-days: 7
+          if-no-files-found: ignore

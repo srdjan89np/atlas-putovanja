@@ -11,6 +11,8 @@
 #
 # Oglasi: ADMOB_APP_ID i ADMOB_BANNER_ID (takođe u Secrets). Bez njih idu Google-ovi probni oglasi.
 #
+# Pre svega idu testovi (tests.yml); verzija se pravi samo ako svi prođu.
+#
 # Bezbednost (3 odvojena posla):
 #   build   — npm paketi i Gradle; NEMA ključ za potpis i ima samo pravo čitanja repozitorijuma.
 #   sign    — samo potpisivanje gotovih fajlova (apksigner/jarsigner); ne pokreće kod iz npm paketa.
@@ -44,7 +46,12 @@ env:
   VERSION_CODE: ${{ github.run_number }}
 
 jobs:
+  # Testovi u pregledaču (tests/): ako ijedan padne, verzija se ne pravi
+  tests:
+    uses: ./.github/workflows/tests.yml
+
   build:
+    needs: tests
     runs-on: ubuntu-latest
     permissions:
       contents: read

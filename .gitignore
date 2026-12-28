@@ -4,3 +4,4 @@ node_modules/
 /android/
 *.jks
 *.keystore
+tests/out/

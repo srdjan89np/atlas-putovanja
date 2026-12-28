@@ -1,0 +1,24 @@
+// Sekcije koje se otvaraju i zatvaraju: podrazumevano zatvorene, pamte stanje.
+const {open,OUT}=require('./harness.js');const path=require('path');
+const L=process.argv[2]||'sr';
+const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m); if(!c) process.exitCode=1;};
+(async()=>{const {b,p}=await open(1,1,L);const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.setViewportSize({width:390,height:844});
+await p.evaluate(()=>enterDemo()); await p.waitForTimeout(800);
+const H=async()=>p.evaluate(()=>Math.round(document.documentElement.scrollHeight/844*10)/10);
+await p.evaluate(()=>setPage('plan')); await p.waitForTimeout(400);
+ok(await p.$$eval('.plsec[open]',a=>a.length)===0,'plan sections closed by default'); console.log('plan screens',await H());
+ok(await p.$('.pk-list, .pkl li')===null || await p.evaluate(()=>pkClosed()),'pack closed');
+await p.click('.plsec[data-sec=exp] summary'); await p.waitForTimeout(200);
+ok(await p.evaluate(()=>localStorage.getItem('atlas-sec-exp'))==='1','remembers open');
+await p.evaluate(()=>renderPlan()); ok(await p.$('.plsec[data-sec=exp][open]')!==null,'stays open after rerender');
+await p.screenshot({path:path.join(OUT,'f-plan.png')});
+await p.evaluate(()=>gotoCountry('JP')); await p.waitForTimeout(600);
+const pr=await p.$('#list .more .prep'); await pr.screenshot({path:path.join(OUT,'f-prep.png')});
+console.log('prep h', await pr.evaluate(e=>e.offsetHeight));
+await p.evaluate(()=>setPage('ach')); await p.waitForTimeout(600); console.log('ach screens', await H());
+ok(await p.$('details[data-sec=st-tl]:not([open])')!==null && await p.$('details[data-sec=st-cities]:not([open])')!==null,'stats folds closed');
+await p.click('details[data-sec=st-tl] summary'); await p.waitForTimeout(300);
+const px=await p.evaluate(()=>{const c=$('tlCv');const d=c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data;return [c.offsetWidth,d[3]]}); ok(px[0]>100&&px[1]>0,'timeline drawn when opened '+px);
+await p.screenshot({path:path.join(OUT,'f-ach.png')});
+console.log('errs',errs); ok(!errs.length,'no errors'); await b.close();})();
