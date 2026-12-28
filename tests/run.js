@@ -3,6 +3,7 @@
 const {spawn}=require('child_process'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'..','www'));
 if(!fs.existsSync(path.join(ROOT,'index.html'))){console.error('Nema '+ROOT+'/index.html — prvo: node scripts/build.js');process.exit(2);}
+process.env.TZ='Europe/Belgrade'; // isto vreme kao u pregledaču (harness), i na GitHub mašini koja radi po UTC
 process.env.APP=process.env.APP||'http://127.0.0.1:8099/index.html';
 (async()=>{const srv=await require('./serve.js')(ROOT,8099);
  const files=fs.readdirSync(__dirname).filter(f=>f.endsWith('.test.js')).sort();const res=[];
