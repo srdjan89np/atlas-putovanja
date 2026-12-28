@@ -5189,8 +5189,6 @@ function yrBuild(d){
   S.push({cls:"s4", card:{k:t("yrContsK"), num:d.conts.size + "/6", sub:fill(t("yrTotal"), {n:d.total, p:pctTxt(d.total)}), chips:[...d.conts].map(k=>CONT[L][k])}, html:`<p class="yr-k">${t("yrContsK")}</p><div class="yr-num">${d.conts.size}<small>/6</small></div><div class="yr-chips">${[...d.conts].map(k=>`<span>${esc(CONT[L][k])}</span>`).join("")}</div><p class="yr-sub">${fill(t("yrTotal"), {n:d.total, p:pctTxt(d.total)})}</p>`});
   if(d.days){ const lc = d.long && BY_CODE[d.long.code], sub = lc ? fill(t("yrDaysS"), {c: lc.flag + " " + lc.name, n: daysTxt(d.long.d)}) : "";
     S.push({cls:"s7", card:{k:t("yrDaysK"), num:String(d.days), small:t("yrDaysU"), sub}, html:`<p class="yr-k">${t("yrDaysK")}</p><div class="yr-num">${d.days}<small>${t("yrDaysU")}</small></div><p class="yr-sub">${esc(sub)}</p>`}); }
-  if(d.nCost){ const m = (d.mixed ? "≈\u00a0" : "") + money(d.cost, d.cur), sub = fill(t("yrCostS"), {n:d.nCost});
-    S.push({cls:"s8", card:{k:t("yrCostK"), num:m, sub}, html:`<p class="yr-k">${t("yrCostK")}</p><div class="yr-num yr-money">${esc(m)}</div><p class="yr-sub">${esc(sub)}</p>`}); }
   if(d.top){ const c = BY_CODE[d.top.code], sub = fill(t("yrTopS"), {n:d.top.n});
     S.push({cls:"s9", card:{k:t("yrTopK"), num:c.flag, sub: c.name + " · " + sub}, html:`<p class="yr-k">${t("yrTopK")}</p><div class="yr-flagbig">${c.flag}</div><p class="yr-sub"><b>${esc(c.name)}</b><br>${esc(sub)}</p>`}); }
   if(d.quizDays) S.push({cls:"s5", card:{k:t("yrQuizK"), num:String(d.quizDays), sub:t("yrQuizS")}, html:`<p class="yr-k">${t("yrQuizK")}</p><div class="yr-num">${d.quizDays}</div><p class="yr-sub">${t("yrQuizS")}</p>`});
