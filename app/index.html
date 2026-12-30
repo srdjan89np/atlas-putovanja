@@ -946,6 +946,15 @@ html.has-native p.nat-only{display:flex!important}
 .pk-more,.pk-clear{margin-top:8px;min-height:40px}
 .pk-add{display:flex;gap:8px;margin-top:10px}.pk-add input{flex:1;min-width:0}
 .pk-done{margin:10px 0 0;font-weight:700;color:var(--accent)}
+.split{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.sph{font-weight:800;font-size:14px}
+.spppl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.spppl li{display:flex;align-items:center;gap:2px;padding:2px 4px 2px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;min-height:40px}.spppl li:first-child{padding-right:12px}
+.spadd{display:flex;gap:8px}.spadd .cmpin{flex:1;min-width:0}
+.sptr{list-style:none;margin:0;padding:0;display:grid;gap:6px}.sptr li{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14.5px}.sptr li span{overflow-wrap:anywhere}
+.exwho{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.poster-card{max-width:520px;gap:12px}.poster-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.poster-top h2{margin:0;font-size:20px}
+.poster-prev{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 18px rgb(0 0 0 / .18)}
+.poster-opt{display:grid;gap:6px}.poster-opt>span{font-size:13px;font-weight:700;color:var(--muted)}.poster-opt>div{display:flex;flex-wrap:wrap;gap:6px}.poster-note{color:var(--muted);text-align:center}
+.tlbtns{display:flex;flex-wrap:wrap;gap:8px}
 .qp-photos{align-self:flex-start;font:inherit;font-weight:800;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .qp-geo{font-size:13.5px;line-height:1.45;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px}.qp-geo small{color:var(--muted)}.qp-geo .link{justify-self:start}
 .jroute{margin:8px 0 4px}.jroute svg{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.jroute figcaption{font-size:12.5px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
@@ -1190,6 +1199,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 <button type="button" data-share="globe"><b data-i18n="viewGlobe">Globus</b><small data-i18n="shareGlobeS">globus kako ga sada vidiš</small></button>
 <button type="button" data-share="story"><b data-i18n="shareStory">Priča</b><small data-i18n="shareStoryS">9:16 za Instagram ili WhatsApp status</small></button>
 <button type="button" data-share="insta"><b data-i18n="shareInsta">Moja mapa</b><small data-i18n="shareInstaS">tamna objava 4:5 za Instagram</small></button>
+<button type="button" data-openposter><b data-i18n="posterT">Poster za štampu</b><small data-i18n="posterS">PDF za A4, A3 ili 50×70 cm</small></button>
 </span></span><button class="savebtn" type="button" id="cmpJump"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="6" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10.8" cy="6" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.8 13.5c.5-2.2 2-3.4 3.7-3.4s3.2 1.2 3.7 3.4M7.6 11c.8-.6 1.9-1 3.2-1 1.7 0 3.2 1.2 3.7 3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span data-i18n="cmpJump">Uporedi</span></button></div>
   </section>
 
@@ -1329,6 +1339,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
   <button type="button" class="yr-one" id="yrOne" hidden>Podeli ovu sliku</button>
 </div>
 
+<div class="onb poster" id="poster" role="dialog" aria-modal="true" aria-labelledby="posterT" hidden></div>
 <div class="qp" id="qp" role="dialog" aria-modal="true" aria-labelledby="qpTitle" hidden>
   <div class="qp-card">
     <div class="qp-head">
@@ -1429,7 +1440,7 @@ const T = {
   cmpQr:"QR kod", cmpJump:"Uporedi", shareBtn:"Podeli", shareMenuAria:"Šta želiš da podeliš?", shareFlatS:"ravna mapa sveta, slika za objavu", shareGlobeS:"globus kako ga sada vidiš", shareStoryS:"9:16 za Instagram ili WhatsApp status", geoBtn:"📷 Pronađi države iz slika", geoBusy:"Čitam lokaciju sa slika…", geoNone:"Na izabranim slikama nema lokacije iz država sa mape.", geoNoGps:"Izabrane slike nemaju lokaciju. Uključi lokaciju u kameri ili dozvoli aplikaciji pristup lokaciji u slikama.", geoFound:"Pronađeno: {n} na {p} sa lokacijom.", geoAdded:"Nove države na mapi: {c}. Novih putovanja u Dnevniku: {t}.", geoUndo:"Poništi", geoUndone:"Uvoz je poništen.", geoErr:"Slike nije moguće pročitati. Pokušaj ponovo.", routeAria:"Ruta putovanja: {l}", qpT:"Koje države su već iza tebe?", natOnly:"Radi u Android aplikaciji.", meTabs:"Delovi stranice Ja", meStats:"Statistika", cmpInvite:"Pozovi prijatelja", cmpMore:"Imaš kod od prijatelja ili ti treba tvoj kod?", jEmptyT:"Ovako izgleda tvoj dnevnik", a11yMap:"Mapa sveta: posećeno {b} od 195 država ({p}%), na listi želja je {w}.", a11yList:"Posećene: {c}.", a11yMore:" i još {n}", a11yHow:"Države možeš da označiš i preko liste ispod mape ili dugmeta Brzo označi države.", yrOpenT:"Tvoja {y}", yrOpenS:"Godišnji pregled tvojih putovanja", yrHello:"Godišnji pregled", yrIntro:"Ovako je izgledala tvoja godina na putu. Dodirni desno za dalje.", yrCountriesK:"Posećene države", yrFresh:"od toga {n} prvi put", yrNoFresh:"sve su ti već bile poznate", yrTripsK:"Putovanja", yrCities:"i {n} gradova", yrContsK:"Kontinenti", yrTotal:"Ukupno posećeno: {n} država, {p}% sveta.", yrQuizK:"Dana u kvizu", yrQuizS:"Znanje o svetu raste.", yrMapK:"Tvoja mapa {y}.", yrShare:"Podeli kao priču", yrStoryK:"MOJA GODINA NA PUTU", yrStC:"država", yrStN:"novih", yrStT:"putovanja", yrStG:"gradova", yrFile:"moja-{y}-putovanja.png", wishT:"Predlog sa liste želja", wishHint:"Prvog u mesecu javi koje države sa liste želja je tada najlepše posetiti.", wishTitle:"Gde ovog meseca? 🌍", wishBody:"Sada je idealno vreme za: {c}.", wishMore:" i još {n}", wishSet:"Predlog sa liste želja je uključen.", qpP:"Dodirni države koje želiš da označiš kao posećene. Uvek možeš da dodaš još kasnije.", qpSearch:"Pretraži državu", qpDone:"Gotovo", qpClose:"Izađi", qpOpen:"Brzo označi države", qpCount:"Posećeno: {n}", qpNone:"Nema takve države.", cmpQrHint:"Neka prijatelj skenira kod kamerom telefona.", cmpOpened:"Prijateljeva mapa je otvorena — pogledaj poređenje.", cmpMapAria:"Mapa poređenja", cmpLegBoth:"oboje", cmpLegMe:"samo ti", cmpLegThem:"samo {f}",
   remT:"Podsetnik za dnevni kviz", remOff:"Isključen", remOn:"Uključen", remAt:"u", remHint:"Svakog dana te podseti na novi izazov i da ne prekineš niz.", remDenied:"Obaveštenja su isključena za aplikaciju. Uključi ih u podešavanjima telefona.", remSet:"Podsetnik je uključen u {t}.", remTitle:"Dnevni izazov te čeka", remStreak:"Niz od {n} dana je u opasnosti — odigraj današnji kviz!", remNew:"10 pitanja, 15 sekundi za svako. Koliko znaš danas?",
   yearErr:"Upiši godinu od 1900. do {y}.", accT:"Nalog (neobavezno)", accP:"Prijavi se Google nalogom: tvoje države, putovanja i rezultati čuvaju se u oblaku i prenose na novi telefon.", accIn:"Prijavi se preko Google-a", accInWait:"Prijavljivanje…", accInErr:"Prijava nije uspela. Proveri internet i pokušaj ponovo.", accEdit:"Izmeni profil", accOut:"Odjavi se", accFirst:"Ime", accLast:"Prezime", accSave:"Sačuvaj", accCancel:"Otkaži", accSaving:"Čuvanje u oblaku…", accSaved:"Sačuvano u oblaku · {t}", accErr:"Nije sačuvano u oblaku (nema interneta?). Pokušaću ponovo.", accHello:"Prijavljen nalog: {n}. Podaci se čuvaju u oblaku.", accOutDone:"Odjava je uspela. Podaci ostaju na ovom telefonu.", accMerged:"Podaci iz oblaka su spojeni sa podacima na telefonu.", accLoaded:"Podaci su preuzeti iz oblaka.", accDel:"Obriši nalog i podatke iz oblaka", accDelQ:"Nalog i sve kopije u oblaku biće trajno obrisani. Podaci na ovom telefonu ostaju. Ovo se ne može poništiti.", accDelYes:"Obriši trajno", accDelDone:"Nalog je obrisan.", accDelErr:"Brisanje nije uspelo. Proveri internet i pokušaj ponovo.", autoBk:"Automatska rezervna kopija je uključena: Android je čuva na tvom Google nalogu i vraća je kad instaliraš aplikaciju na novom telefonu.", autoRestored:"Podaci su vraćeni iz automatske rezervne kopije.", cmpClear:"Ukloni poređenje",
-  stCaps:"prestonica", stCityList:"Gradovi", dFrom:"Od", dTo:"Do", dErr:"Datum „Do“ ne može biti pre datuma „Od“.", stDays:"Dani na putovanjima", stDaysTot:"Ukupno dana", stDaysLong:"Najduže putovanje", stDaysAvg:"Prosečno trajanje", stDaysNone:"Upiši datume putovanja (od–do) u Dnevnik i ovde ćeš videti koliko si dana proveo na putu.", stBudDay:"Prosek po danu", cost:"Trošak", costPh:"npr. 850", cur:"Valuta", stampShare:"Podeli pečat", fileStamp:"pecat-putovanja.png", stBudget:"Budžet putovanja", stBudNone:"Upiši trošak putovanja u Dnevnik i ovde ćeš videti ukupan budžet.", stBudTotal:"Ukupno", stBudAvg:"Prosek po putovanju", stBudMax:"Najskuplje", stBudYear:"Najviše potrošeno", stBudN:"Putovanja sa troškom: {n}", stBudN2:"Putovanja sa datumima: {n}", budIn:"Prikaži u", ratesApprox:"Približan kurs", ratesFrom:"Kurs od {d}", ratesRefresh:"Osveži kurs", ratesOk:"Kurs je osvežen.", ratesErr:"Kurs nije osvežen. Proveri internet.", tlTitle:"Mapa kroz godine", tlNone:"Upiši godine putovanja u Dnevnik i gledaj kako se tvoja mapa puni.", tlPlay:"Pusti", tlPause:"Pauza", tlYear:"Godina", tlNew:"nove", tlNoYear:"bez upisane godine", tlShare:"Podeli mapu kroz godine", tlImgT:"Moja mapa kroz godine", tlImgSub:"{n} od {y0} do {y1}", tlFile:"mapa-kroz-godine.png", spHead:"Planiram put: {f} {c}, {d}.", spDaysH:"Plan po danima:", spPlacesH:"Znamenitosti:", spLink:"Ceo plan, sa mapom i uvozom u aplikaciju: {l}", stampStory:"Moj pečat",  stCityNone:"Upiši gradove u Dnevnik i ovde će se pojaviti.",
+  stCaps:"prestonica", stCityList:"Gradovi", dFrom:"Od", dTo:"Do", dErr:"Datum „Do“ ne može biti pre datuma „Od“.", stDays:"Dani na putovanjima", stDaysTot:"Ukupno dana", stDaysLong:"Najduže putovanje", stDaysAvg:"Prosečno trajanje", stDaysNone:"Upiši datume putovanja (od–do) u Dnevnik i ovde ćeš videti koliko si dana proveo na putu.", stBudDay:"Prosek po danu", cost:"Trošak", costPh:"npr. 850", cur:"Valuta", stampShare:"Podeli pečat", fileStamp:"pecat-putovanja.png", stBudget:"Budžet putovanja", stBudNone:"Upiši trošak putovanja u Dnevnik i ovde ćeš videti ukupan budžet.", stBudTotal:"Ukupno", stBudAvg:"Prosek po putovanju", stBudMax:"Najskuplje", stBudYear:"Najviše potrošeno", stBudN:"Putovanja sa troškom: {n}", stBudN2:"Putovanja sa datumima: {n}", budIn:"Prikaži u", ratesApprox:"Približan kurs", ratesFrom:"Kurs od {d}", ratesRefresh:"Osveži kurs", ratesOk:"Kurs je osvežen.", ratesErr:"Kurs nije osvežen. Proveri internet.", tlTitle:"Mapa kroz godine", tlNone:"Upiši godine putovanja u Dnevnik i gledaj kako se tvoja mapa puni.", tlPlay:"Pusti", tlPause:"Pauza", tlYear:"Godina", tlNew:"nove", tlNoYear:"bez upisane godine", spMe:"Ja", spTitle2:"Ko putuje", spAdd:"Dodaj", spAddPh:"Ime saputnika", spRm:"Ukloni", spHint:"Dodaj saputnike da bi aplikacija izračunala ko kome koliko duguje.", spPaid:"Ko je platio", spPaidBy:"plaća: {n}", spEach:"Deli se na {n}: {v} po osobi.", spWho:"Ko kome duguje", spEven:"Svi su platili jednako, niko nikome ne duguje.", spShare:"Pošalji obračun", spTxtHead:"Troškovi puta: {f} {c}", spTxtTot:"Ukupno {v}, deli se na {n}: {e} po osobi.", spDup:"To ime je već na listi (najviše 10 saputnika).", tlShare:"Podeli mapu kroz godine", posterT:"Poster za štampu", posterS:"PDF za A4, A3 ili 50×70 cm", posterHead:"Moj svet", posterStyle:"Stil", posterSize:"Veličina (položeno)", pst_paper:"Papir", pst_dark:"Tamni", pst_water:"Akvarel", posterSave:"Sačuvaj PDF za štampu", posterNote:"Visoka rezolucija, spremno za štampariju.", posterFile:"atlas-poster", tlImgT:"Moja mapa kroz godine", tlImgSub:"{n} od {y0} do {y1}", tlFile:"mapa-kroz-godine.png", spHead:"Planiram put: {f} {c}, {d}.", spDaysH:"Plan po danima:", spPlacesH:"Znamenitosti:", spLink:"Ceo plan, sa mapom i uvozom u aplikaciju: {l}", stampStory:"Moj pečat",  stCityNone:"Upiši gradove u Dnevnik i ovde će se pojaviti.",
   wDanger:"Ne putovati (savet za putovanja)", wRisk:"Preispitajte putovanje (savet za putovanja)", wNote:"Predlozi ne obuhvataju države sa upozorenjem za putovanja (stanje: novembar 2026).",
   mTitle:"Ovog meseca", mText:"Države sa tvoje liste želja kojima je ovo najbolje vreme za posetu.", mNone:"Nijednoj državi sa tvoje liste želja ovo nije najbolje vreme za posetu.", mOther:"Još država kojima je ovo najbolje vreme", privacy:"Politika privatnosti",
   qCap:"Koji je glavni grad ove države?", qCapRev:"Kojoj državi je ovo glavni grad?", qRight:"Tačno.", qWrong:"Netačno. Tačan odgovor: {a}", qNext:"Dalje", qFinish:"Rezultat",
@@ -1504,7 +1515,7 @@ const T = {
   cmpQr:"QR code", cmpJump:"Compare", shareBtn:"Share", shareMenuAria:"What would you like to share?", shareFlatS:"flat world map, image for a post", shareGlobeS:"the globe as you see it now", shareStoryS:"9:16 for Instagram or WhatsApp status", geoBtn:"📷 Find countries from photos", geoBusy:"Reading locations from photos…", geoNone:"None of the selected photos has a location in a country on the map.", geoNoGps:"The selected photos have no location. Turn on location in the camera, or allow the app to access photo locations.", geoFound:"Found {n} in {p} with a location.", geoAdded:"New countries on the map: {c}. New trips in the Journal: {t}.", geoUndo:"Undo", geoUndone:"The import was undone.", geoErr:"The photos couldn't be read. Please try again.", routeAria:"Trip route: {l}", qpT:"Where have you been?", natOnly:"Works in the Android app.", meTabs:"Sections of the Me page", meStats:"Stats", cmpInvite:"Invite a friend", cmpMore:"Have a friend\'s code or need yours?", jEmptyT:"This is what your journal looks like", a11yMap:"World map: you have visited {b} of 195 countries ({p}%), {w} are on your wish list.", a11yList:"Visited: {c}.", a11yMore:" and {n} more", a11yHow:"You can also mark countries with the list below the map or the Quick-mark countries button.", yrOpenT:"Your {y}", yrOpenS:"Your year of travel in review", yrHello:"Year in review", yrIntro:"Here is what your year on the road looked like. Tap right to continue.", yrCountriesK:"Countries you visited", yrFresh:"{n} of them for the first time", yrNoFresh:"you had been to all of them before", yrTripsK:"Trips", yrCities:"and {n} cities", yrContsK:"Continents", yrTotal:"In total you have visited {n} countries, {p}% of the world.", yrQuizK:"Days of quiz", yrQuizS:"Your world knowledge is growing.", yrMapK:"Your {y} map", yrShare:"Share as a story", yrStoryK:"MY YEAR OF TRAVEL", yrStC:"countries", yrStN:"new", yrStT:"trips", yrStG:"cities", yrFile:"my-{y}-travels.png", wishT:"Wish-list suggestion", wishHint:"On the 1st of each month, see which wish-list countries are best to visit then.", wishTitle:"Where to this month? 🌍", wishBody:"Now is a great time for: {c}.", wishMore:" and {n} more", wishSet:"Wish-list suggestion is on.", qpP:"Tap the countries you\'ve visited. You can always add more later.", qpSearch:"Search for a country", qpDone:"Done", qpClose:"Close", qpOpen:"Quick-mark countries", qpCount:"Visited: {n}", qpNone:"No such country.", cmpQrHint:"Let your friend scan it with their phone camera.", cmpOpened:"Your friend's map is open — see the comparison.", cmpMapAria:"Comparison map", cmpLegBoth:"both", cmpLegMe:"only you", cmpLegThem:"only {f}",
   remT:"Daily quiz reminder", remOff:"Off", remOn:"On", remAt:"at", remHint:"A daily nudge for the new challenge so your streak doesn't break.", remDenied:"Notifications are off for the app. Turn them on in your phone settings.", remSet:"Reminder set for {t}.", remTitle:"Your daily challenge is waiting", remStreak:"Your {n}-day streak is at risk — play today's quiz!", remNew:"10 questions, 15 seconds each. How much do you know today?",
   yearErr:"Enter a year from 1900 to {y}.", accT:"Account (optional)", accP:"Sign in with Google: your countries, trips and scores are kept in the cloud and move with you to a new phone.", accIn:"Sign in with Google", accInWait:"Signing in…", accInErr:"Sign-in failed. Check your connection and try again.", accEdit:"Edit profile", accOut:"Sign out", accFirst:"First name", accLast:"Last name", accSave:"Save", accCancel:"Cancel", accSaving:"Saving to the cloud…", accSaved:"Saved to the cloud · {t}", accErr:"Not saved to the cloud (offline?). Will retry.", accHello:"Signed in as {n}. Your data is kept in the cloud.", accOutDone:"Signed out. Your data stays on this phone.", accMerged:"Cloud data was merged with the data on this phone.", accLoaded:"Your data was loaded from the cloud.", accDel:"Delete account and cloud data", accDelQ:"Your account and all cloud copies will be permanently deleted. Data on this phone stays. This can't be undone.", accDelYes:"Delete permanently", accDelDone:"Account deleted.", accDelErr:"Couldn't delete. Check your connection and try again.", autoBk:"Automatic backup is on: Android keeps it in your Google account and restores it when you install the app on a new phone.", autoRestored:"Your data was restored from the automatic backup.", cmpClear:"Clear comparison",
-  stCaps:"capitals", stCityList:"Cities", dFrom:"From", dTo:"To", dErr:"The “To” date can’t be before the “From” date.", stDays:"Days travelling", stDaysTot:"Total days", stDaysLong:"Longest trip", stDaysAvg:"Average length", stDaysNone:"Add trip dates (from–to) in the Journal to see how many days you have spent travelling.", stBudDay:"Average per day", cost:"Cost", costPh:"e.g. 850", cur:"Currency", stampShare:"Share stamp", fileStamp:"travel-stamp.png", stBudget:"Travel budget", stBudNone:"Add the cost of your trips in the Journal to see your total budget here.", stBudTotal:"Total", stBudAvg:"Average per trip", stBudMax:"Most expensive", stBudYear:"Biggest year", stBudN:"Trips with a cost: {n}", stBudN2:"Trips with dates: {n}", budIn:"Show in", ratesApprox:"Approximate rates", ratesFrom:"Rates from {d}", ratesRefresh:"Update rates", ratesOk:"Rates updated.", ratesErr:"Couldn’t update rates. Check your connection.", tlTitle:"Map through the years", tlNone:"Add trip years in the Journal and watch your map fill up.", tlPlay:"Play", tlPause:"Pause", tlYear:"Year", tlNew:"new", tlNoYear:"without a year", tlShare:"Share map through the years", tlImgT:"My map through the years", tlImgSub:"{n} from {y0} to {y1}", tlFile:"map-through-the-years.png", spHead:"I’m planning a trip: {f} {c}, {d}.", spDaysH:"Day by day:", spPlacesH:"Places to visit:", spLink:"Full plan, with a map and import into the app: {l}", stampStory:"My stamp",  stCityNone:"Add cities to your Journal and they'll show up here.",
+  stCaps:"capitals", stCityList:"Cities", dFrom:"From", dTo:"To", dErr:"The “To” date can’t be before the “From” date.", stDays:"Days travelling", stDaysTot:"Total days", stDaysLong:"Longest trip", stDaysAvg:"Average length", stDaysNone:"Add trip dates (from–to) in the Journal to see how many days you have spent travelling.", stBudDay:"Average per day", cost:"Cost", costPh:"e.g. 850", cur:"Currency", stampShare:"Share stamp", fileStamp:"travel-stamp.png", stBudget:"Travel budget", stBudNone:"Add the cost of your trips in the Journal to see your total budget here.", stBudTotal:"Total", stBudAvg:"Average per trip", stBudMax:"Most expensive", stBudYear:"Biggest year", stBudN:"Trips with a cost: {n}", stBudN2:"Trips with dates: {n}", budIn:"Show in", ratesApprox:"Approximate rates", ratesFrom:"Rates from {d}", ratesRefresh:"Update rates", ratesOk:"Rates updated.", ratesErr:"Couldn’t update rates. Check your connection.", tlTitle:"Map through the years", tlNone:"Add trip years in the Journal and watch your map fill up.", tlPlay:"Play", tlPause:"Pause", tlYear:"Year", tlNew:"new", tlNoYear:"without a year", spMe:"Me", spTitle2:"Who’s travelling", spAdd:"Add", spAddPh:"Travel buddy’s name", spRm:"Remove", spHint:"Add your travel buddies and the app works out who owes whom.", spPaid:"Who paid", spPaidBy:"paid by {n}", spEach:"Split between {n}: {v} each.", spWho:"Who owes whom", spEven:"Everyone paid the same, nobody owes anything.", spShare:"Send the breakdown", spTxtHead:"Trip costs: {f} {c}", spTxtTot:"Total {v}, split between {n}: {e} each.", spDup:"That name is already on the list (up to 10 buddies).", tlShare:"Share map through the years", posterT:"Print poster", posterS:"PDF for A4, A3 or 50×70 cm", posterHead:"My world", posterStyle:"Style", posterSize:"Size (landscape)", pst_paper:"Paper", pst_dark:"Dark", pst_water:"Watercolour", posterSave:"Save print-ready PDF", posterNote:"High resolution, ready for a print shop.", posterFile:"atlas-poster", tlImgT:"My map through the years", tlImgSub:"{n} from {y0} to {y1}", tlFile:"map-through-the-years.png", spHead:"I’m planning a trip: {f} {c}, {d}.", spDaysH:"Day by day:", spPlacesH:"Places to visit:", spLink:"Full plan, with a map and import into the app: {l}", stampStory:"My stamp",  stCityNone:"Add cities to your Journal and they'll show up here.",
   wDanger:"Do not travel (travel advisory)", wRisk:"Reconsider travel (travel advisory)", wNote:"Suggestions leave out countries with a travel warning (as of November 2026).",
   mTitle:"This month", mText:"Countries on your wish list that are best to visit right now.", mNone:"None of the countries on your wish list are at their best this month.", mOther:"More countries at their best right now", privacy:"Privacy policy",
   qCap:"What is the capital of this country?", qCapRev:"Which country has this capital?", qRight:"Correct.", qWrong:"Not quite. Correct answer: {a}", qNext:"Next", qFinish:"See result",
@@ -3284,7 +3295,7 @@ function tlHTML(){
   if(tlYear==null || tlYear < d.min || tlYear > d.max) tlYear = d.max;
   return `<details class="yrs tl2 stfold" data-sec="st-tl" ${secOpen("st-tl") ? "open" : ""}><summary><h3>${t("tlTitle")}</h3><small>${d.min}–${d.max}</small></summary><canvas id="tlCv" width="640" height="${Math.round(640*VB0.h/VB0.w)}" role="img"></canvas>
     <div class="tlrow"><button type="button" class="savebtn" id="tlPlay" data-tlplay>${tlTimer ? t("tlPause") : t("tlPlay")}</button><b id="tlY">${tlYear}</b><span id="tlN" aria-live="polite" aria-atomic="true"></span></div>
-    <input type="range" id="tlR" min="${d.min}" max="${d.max}" step="1" value="${tlYear}" aria-label="${t("tlYear")}"><div class="tlax"><span>${d.min}</span><span>${d.max}</span></div>${downloads ? `<button type="button" class="savebtn" data-tlshare>📤 ${t("tlShare")}</button>` : ""}</details>`;
+    <input type="range" id="tlR" min="${d.min}" max="${d.max}" step="1" value="${tlYear}" aria-label="${t("tlYear")}"><div class="tlax"><span>${d.min}</span><span>${d.max}</span></div>${downloads ? `<div class="tlbtns"><button type="button" class="savebtn" data-tlshare>📤 ${t("tlShare")}</button><button type="button" class="savebtn" data-openposter>🖼 ${t("posterT")}</button></div>` : ""}</details>`;
 }
 function tlDraw(){
   const cv = $("tlCv"); if(!cv || !VB0) return;
@@ -4717,8 +4728,8 @@ function pdfFromJpegs(pages){            // pages: [{w, h, bytes: Uint8Array JPE
   obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
   obj(2, `<< /Type /Pages /Kids [${kids}] /Count ${N} >>`);
   pages.forEach((pg, i)=>{
-    const P = 3 + i*3, I = P + 1, C = P + 2, cs = `q 595 0 0 842 0 0 cm /Im0 Do Q`;
-    obj(P, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 ${I} 0 R >> >> /Contents ${C} 0 R >>`);
+    const P = 3 + i*3, I = P + 1, C = P + 2, pw = pg.pw || 595, ph = pg.ph || 842, cs = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+    obj(P, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${I} 0 R >> >> /Contents ${C} 0 R >>`);
     obj(I, `<< /Type /XObject /Subtype /Image /Width ${pg.w} /Height ${pg.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.bytes.length} >>`, pg.bytes);
     obj(C, `<< /Length ${cs.length} >>`, cs);
   });
@@ -5366,9 +5377,10 @@ function normExtra(x){
     const pl = x.plan; if(pl && Array.isArray(pl.days) && pl.days.length) o.plan = {days: pl.days.slice(0, PL_MAX).map(d=>String(d||"").slice(0, 400))};
     const ex = x.exp;
     if(ex && typeof ex==="object"){
-      const items = (Array.isArray(ex.items) ? ex.items : []).slice(0, 200).map(it=>({c: EX_CATS.includes(it && it.c) ? it.c : "other", a: costNum(it && it.a), n: String((it && it.n) || "").replace(/\s+/g, " ").trim().slice(0, 40)})).filter(it=>it.a);
+      const people = (Array.isArray(ex.people) ? ex.people : []).map(p=>String(p || "").replace(/\s+/g, " ").trim().slice(0, 24)).filter(Boolean).slice(0, 10);
+      const items = (Array.isArray(ex.items) ? ex.items : []).slice(0, 200).map(it=>{ const r = {c: EX_CATS.includes(it && it.c) ? it.c : "other", a: costNum(it && it.a), n: String((it && it.n) || "").replace(/\s+/g, " ").trim().slice(0, 40)}; const pp = Math.round(+(it && it.p)); if(pp >= 1 && pp <= people.length) r.p = pp; return r; }).filter(it=>it.a);
       const b = costNum(ex.budget), cur = CURS.includes(ex.cur) ? ex.cur : null;
-      if(items.length || b || cur) o.exp = {items, budget: b || 0, cur: cur || "EUR"};
+      if(items.length || b || cur || people.length){ o.exp = {items, budget: b || 0, cur: cur || "EUR"}; if(people.length) o.exp.people = people; }
     }
     const dc = x.docs;
     if(dc && typeof dc==="object"){ const d = {}; for(const k of DOC_KEYS) if(/^\d{4}-\d\d-\d\d$/.test(dc[k]||"")) d[k] = dc[k]; if(Object.keys(d).length) o.docs = d; }
@@ -5458,17 +5470,77 @@ function expHTML(){
   const pct = ex.budget ? Math.min(100, Math.round(tot / ex.budget * 100)) : 0, over = ex.budget && tot > ex.budget;
   const head = ex.budget ? `${money(tot, cur)} / ${money(ex.budget, cur)}` : tot ? money(tot, cur) : t("exNone");
   const cats = EX_CATS.filter(c=>by[c]).sort((a,b)=>by[b]-by[a]).map(c=>`<div class="budrow"><span>${EX_ICON[c]} ${t("ex_" + c)}</span><b>${money(by[c], cur)}</b></div><div class="exbar"><i style="width:${Math.round(by[c] / Math.max(tot, ex.budget || 0) * 100)}%;background:${EX_COL[c]}"></i></div>`).join("");
-  const list = ex.items.map((it, i)=>({it, i})).reverse().slice(0, exAll ? 200 : 6).map(({it, i})=>`<li><span>${EX_ICON[it.c]} ${esc(it.n || t("ex_" + it.c))}</span><b>${money(it.a, cur)}</b><button type="button" class="pk-del" data-ex="del" data-i="${i}" aria-label="${t("exDel")}: ${esc(it.n || t("ex_" + it.c))}">×</button></li>`).join("");
+  const ppl = spPeople(ex), list = ex.items.map((it, i)=>({it, i})).reverse().slice(0, exAll ? 200 : 6).map(({it, i})=>`<li><span>${EX_ICON[it.c]} ${esc(it.n || t("ex_" + it.c))}${ppl.length > 1 ? `<small class="exwho">${esc(fill(t("spPaidBy"), {n: ppl[it.p || 0] || ppl[0]}))}</small>` : ""}</span><b>${money(it.a, cur)}</b><button type="button" class="pk-del" data-ex="del" data-i="${i}" aria-label="${t("exDel")}: ${esc(it.n || t("ex_" + it.c))}">×</button></li>`).join("");
   return `<details class="plsec" data-sec="exp" ${secOpen("exp") ? "open" : ""}><summary><span>💶 ${t("exTitle")}</span><small class="${over ? "warn" : ""}">${head}</small></summary>
     <div class="plbody">
     <div class="convin exbud"><label class="cmplbl"><span>${t("exBudget")}</span><input class="cmpin" data-exf="budget" inputmode="decimal" maxlength="10" value="${ex.budget ? esc(String(ex.budget)) : ""}" placeholder="${esc(t("costPh"))}"></label><label class="cmplbl"><span>${t("cur")}</span><select class="cmpin" data-exf="cur">${CURS.map(c=>`<option ${c===cur ? "selected" : ""}>${c}</option>`).join("")}</select></label></div>
     ${ex.budget ? `<div class="exbar big"><i style="width:${pct}%;background:${over ? "var(--want)" : "var(--been)"}"></i></div><small class="ppnote ${over ? "warn" : ""}">${over ? fill(t("exOver"), {v: money(tot - ex.budget, cur)}) : fill(t("exLeft"), {v: money(ex.budget - tot, cur)})}</small>` : ""}
     ${cats}
-    <form class="exadd" data-ex-form><select class="cmpin" name="c" aria-label="${t("exCat")}">${EX_CATS.map(c=>`<option value="${c}">${EX_ICON[c]} ${t("ex_" + c)}</option>`).join("")}</select><input class="cmpin" name="a" inputmode="decimal" maxlength="10" placeholder="${esc(t("exAmt"))}" aria-label="${esc(t("exAmt"))}" required><input class="cmpin" name="n" maxlength="40" placeholder="${esc(t("exNote"))}" aria-label="${esc(t("exNote"))}"><button type="submit" class="savebtn primary">${t("pkAdd")}</button></form>
+    <form class="exadd" data-ex-form><select class="cmpin" name="c" aria-label="${t("exCat")}">${EX_CATS.map(c=>`<option value="${c}">${EX_ICON[c]} ${t("ex_" + c)}</option>`).join("")}</select><input class="cmpin" name="a" inputmode="decimal" maxlength="10" placeholder="${esc(t("exAmt"))}" aria-label="${esc(t("exAmt"))}" required><input class="cmpin" name="n" maxlength="40" placeholder="${esc(t("exNote"))}" aria-label="${esc(t("exNote"))}">${ex.people && ex.people.length ? `<select class="cmpin" name="p" aria-label="${esc(t("spPaid"))}">${spPeople(ex).map((nm, k)=>`<option value="${k}">${esc(fill(t("spPaidBy"), {n: nm}))}</option>`).join("")}</select>` : ""}<button type="submit" class="savebtn primary">${t("pkAdd")}</button></form>
     ${list ? `<ul class="exlist">${list}</ul>${ex.items.length > 6 ? `<button type="button" class="link" data-ex="all">${exAll ? t("pkLess") : fill(t("pkMore"), {n: ex.items.length - 6})}</button>` : ""}` : ""}
+    ${splitHTML(ex, cur)}
     </div></details>`;
 }
 let exAll = false;
+/* ---------- podela troškova: ko putuje, ko je platio i ko kome duguje (deli se jednako na sve) ---------- */
+const SP_MAX = 10;
+const spPeople = ex => [t("spMe"), ...((ex && ex.people) || [])];
+function spSettle(ex){
+  const ppl = spPeople(ex), n = ppl.length; if(n < 2) return null;
+  const bal = Array(n).fill(0); let tot = 0;
+  for(const it of ex.items || []){ const p = it.p >= 0 && it.p < n ? it.p : 0; bal[p] += it.a; tot += it.a; for(let k = 0; k < n; k++) bal[k] -= it.a / n; }
+  const deb = [], cre = []; bal.forEach((v, i)=>{ const r = Math.round(v*100)/100; if(r < -0.009) deb.push([i, -r]); else if(r > 0.009) cre.push([i, r]); });
+  deb.sort((a, b)=>b[1] - a[1]); cre.sort((a, b)=>b[1] - a[1]);
+  const tr = []; let i = 0, j = 0;
+  while(i < deb.length && j < cre.length){ const v = Math.min(deb[i][1], cre[j][1]); if(v > 0.009) tr.push({from: deb[i][0], to: cre[j][0], v: Math.round(v*100)/100}); deb[i][1] -= v; cre[j][1] -= v; if(deb[i][1] < 0.01) i++; if(cre[j][1] < 0.01) j++; }
+  return {ppl, tot, each: tot / n, tr, paid: ppl.map((_, k)=>(ex.items || []).filter(it=>(it.p || 0)===k).reduce((s, it)=>s + it.a, 0))};
+}
+function splitHTML(ex, cur){
+  const ppl = spPeople(ex), s = spSettle(ex);
+  const chips = ppl.map((nm, i)=>`<li><span>${esc(nm)}</span>${i ? `<button type="button" class="pk-del" data-sp="rm" data-i="${i - 1}" aria-label="${esc(t("spRm"))}: ${esc(nm)}">×</button>` : ""}</li>`).join("");
+  const add = ppl.length < SP_MAX + 1 ? `<form class="spadd" data-sp-form><input class="cmpin" name="n" maxlength="24" autocomplete="off" placeholder="${esc(t("spAddPh"))}" aria-label="${esc(t("spAddPh"))}"><button type="submit" class="savebtn">+ ${t("spAdd")}</button></form>` : "";
+  let res = "";
+  if(s && s.tot){
+    res = `<p class="secp">${esc(fill(t("spEach"), {n: s.ppl.length, v: money(s.each, cur)}))}</p>`
+      + (s.tr.length ? `<div class="sph">${t("spWho")}</div><ul class="sptr">${s.tr.map(x=>`<li><span>${esc(s.ppl[x.from])} → ${esc(s.ppl[x.to])}</span><b>${money(x.v, cur)}</b></li>`).join("")}</ul>` : `<p class="secp">✓ ${t("spEven")}</p>`)
+      + `<button type="button" class="savebtn" data-sp="share">📤 ${t("spShare")}</button>`;
+  }
+  return `<div class="split"><div class="sph">👥 ${t("spTitle2")}</div><ul class="spppl">${chips}</ul>${add}${ppl.length < 2 ? `<small class="ppnote">${t("spHint")}</small>` : ""}${res}</div>`;
+}
+function splitText(x){
+  const ex = x.exp, cur = ex.cur || curDef(), s = spSettle(ex), c = BY_CODE[x.next.code]; if(!s) return "";
+  const lines = [fill(t("spTxtHead"), {f: c.flag, c: c.name}), fill(t("spTxtTot"), {v: money(s.tot, cur), n: s.ppl.length, e: money(s.each, cur)}), ""];
+  for(const it of ex.items) lines.push(`${EX_ICON[it.c]} ${it.n || t("ex_" + it.c)}: ${money(it.a, cur)} (${s.ppl[it.p || 0] || s.ppl[0]})`);
+  lines.push("", t("spWho"));
+  if(s.tr.length) for(const x2 of s.tr) lines.push(`${s.ppl[x2.from]} → ${s.ppl[x2.to]}: ${money(x2.v, cur)}`); else lines.push(t("spEven"));
+  return lines.join("\n");
+}
+async function shareSplit(){
+  const x = extraGet(); if(!x.next || !x.exp) return; const text = splitText(x); if(!text) return;
+  try{ if(window.__nativeShareText){ await window.__nativeShareText(text, t("spShare")); return; } if(navigator.share){ await navigator.share({text}); return; } }catch(e){ if(e && e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(text); }catch(e){} toast(t("spCopied"));
+}
+document.addEventListener("submit", e=>{
+  const f = e.target.closest && e.target.closest("[data-sp-form]"); if(!f) return; e.preventDefault();
+  if(DEMO){ toast(t("demoS")); return; }
+  const nm = f.n.value.replace(/\s+/g, " ").trim().slice(0, 24); if(!nm){ f.n.setAttribute("aria-invalid", "true"); f.n.focus(); return; }
+  const x = extraGet(), ex = x.exp || {items:[], budget:0, cur:curDef()}; ex.people = ex.people || [];
+  if(ex.people.length >= SP_MAX || spPeople(ex).some(p=>fold(p)===fold(nm))){ toast(t("spDup"), true); return; }
+  ex.people.push(nm); x.exp = ex; extraSet(x); renderPlan();
+  const nf = document.querySelector("[data-sp-form] [name=n]"); if(nf) nf.focus({preventScroll:true});
+});
+document.addEventListener("click", e=>{
+  const b = e.target.closest && e.target.closest("[data-sp]"); if(!b) return;
+  if(b.dataset.sp==="share"){ shareSplit(); return; }
+  if(DEMO){ toast(t("demoS")); return; }
+  if(b.dataset.sp==="rm"){
+    const x = extraGet(), ex = x.exp; if(!ex || !ex.people) return; const k = +b.dataset.i;
+    ex.people.splice(k, 1);
+    for(const it of ex.items){ const p = it.p || 0; if(p === k + 1) it.p = 0; else if(p > k + 1) it.p = p - 1; }
+    if(!ex.people.length) delete ex.people; x.exp = ex; extraSet(x); renderPlan();
+    const f = document.querySelector("[data-sp-form] [name=n]"); if(f) f.focus({preventScroll:true});
+  }
+});
 /* ---------- znamenitosti: mesta za obilazak uz sledeće putovanje (ručni unos ili pretraga preko OpenStreetMap-a) ---------- */
 const PC_MAX = 100, PC_CATS = ["sight","museum","food","nature","beach","fun","shop","other"];
 const PC_ICON = {sight:"🏛", museum:"🖼", food:"🍽", nature:"🌳", beach:"🏖", fun:"🎡", shop:"🛍", other:"📍"};
@@ -5626,8 +5698,9 @@ document.addEventListener("submit", e=>{
   if(DEMO){ toast(t("demoS")); return; }
   const a = costNum(f.a.value); if(!a){ f.a.setAttribute("aria-invalid", "true"); f.a.focus(); return; }
   const x = extraGet(), ex = x.exp || {items:[], budget:0, cur:curDef()};
-  ex.items.push({c: f.c.value, a, n: f.n.value}); x.exp = ex; extraSet(x); const c = f.c.value; renderPlan();
-  const nf2 = document.querySelector("[data-ex-form]"); if(nf2){ nf2.c.value = c; nf2.a.focus(); }
+  const it = {c: f.c.value, a, n: f.n.value}, pp = f.p ? +f.p.value || 0 : 0; if(pp) it.p = pp;
+  ex.items.push(it); x.exp = ex; extraSet(x); const c = f.c.value; renderPlan();
+  const nf2 = document.querySelector("[data-ex-form]"); if(nf2){ nf2.c.value = c; if(nf2.p) nf2.p.value = String(pp); nf2.a.focus(); }
 });
 document.addEventListener("click", e=>{
   const b = e.target.closest("[data-pl],[data-ex]"); if(!b) return;
@@ -5996,6 +6069,84 @@ function routeHTML(code, tr){
   const labels = pts.map(p=>`<text x="${(p.x + 9*S).toFixed(2)}" y="${(p.y - 6*S).toFixed(2)}" font-size="${(11*S).toFixed(3)}" font-weight="700" fill="var(--ink)" stroke="var(--surface)" stroke-width="${(3*S).toFixed(3)}" paint-order="stroke">${esc(p.name)}</text>`).join("");
   return `<figure class="jroute"><svg viewBox="${vx.toFixed(2)} ${vy.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}" role="img" aria-label="${esc(fill(t("routeAria"), {l: pts.map(p=>p.name).join(", ")}))}"><rect x="${vx}" y="${vy}" width="${w}" height="${h}" fill="var(--ocean, #16284A)"/>${land}<polyline class="jroute-line" points="${line}" fill="none" stroke="var(--accent)" stroke-width="${(3*S).toFixed(3)}" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>${dots}${labels}</svg><figcaption>${esc(pts.map(p=>p.name).join(" → "))}</figcaption></figure>`;
 }
+/* ---------- poster mape za štampu: PDF A4, A3 ili 50×70 cm (položeno), u visokoj rezoluciji ---------- */
+const POSTER_SIZES = {a4:{pw:842, ph:595, px:1754, lbl:"A4"}, a3:{pw:1191, ph:842, px:2480, lbl:"A3"}, b2:{pw:1984, ph:1417, px:3307, lbl:"50×70"}};
+const POSTER_STYLES = {
+  paper:{bg:"#F4EFE4", land:"#DCD3C1", been:"#1F6F7A", line:"#F4EFE4", ink:"#1B2433", muted:"#6B6355", font:"Georgia, 'Times New Roman', serif"},
+  dark:{bg:"#0B1530", land:"#24324F", been:"#38E1F2", line:"#0B1530", ink:"#E6EEFA", muted:"#93A3BE", font:"Manrope, system-ui, sans-serif"},
+  water:{bg:"#FBF8F2", land:"#E6E1D6", been:null, line:"#FBF8F2", ink:"#2F3640", muted:"#7A746A", font:"Georgia, 'Times New Roman', serif",
+    cont:{"Evropa":"#7FA7C9","Azija":"#E3A37A","Afrika":"#D9C26E","Severna Amerika":"#8DBB8F","Južna Amerika":"#C98BB3","Okeanija":"#7CC1BC"}}
+};
+let posterStyle = "paper", posterSize = "a3", posterBusy = false;
+function posterPaths(){
+  if(!tlPaths){ tlPaths = []; for(const el of $("map").children){ if(el.tagName !== "path") continue; try{ tlPaths.push({code: el.dataset.code || "", cover: el.classList.contains("cover"), p: new Path2D(el.getAttribute("d"))}); }catch(e){} } }
+  return tlPaths;
+}
+function drawPoster(cv, style, size){
+  const S = POSTER_STYLES[style], Z = POSTER_SIZES[size], W = cv.width, H = cv.height, g = cv.getContext("2d"), u = W / 1000;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = S.bg; g.fillRect(0, 0, W, H);
+  const been = COUNTRIES.filter(c=>isBeen(c.code)), conts = new Set(been.map(c=>c.cont)).size;
+  const d = tlData(), en = lang==="en";
+  const word = (n, a, b, c) => n + " " + (en ? (n===1 ? a : b) : srPl(n, a, b, c));
+  const stats = [en ? word(been.length, "country", "countries") : word(been.length, "država", "države", "država"),
+    en ? word(conts, "continent", "continents") : word(conts, "kontinent", "kontinenta", "kontinenata"),
+    Math.round(been.length / COUNTRIES.length * 100) + (en ? "% of the world" : "% sveta"),
+    d.min != null && d.max > d.min ? d.min + "–" + d.max : ""].filter(Boolean).join("   ·   ");
+  g.textAlign = "center"; g.textBaseline = "alphabetic";
+  g.fillStyle = S.ink; g.font = `${style==="water" ? "italic " : ""}${style==="dark" ? 800 : 400} ${Math.round(52*u)}px ${S.font}`;
+  g.fillText(t("posterHead"), W/2, H*0.115);
+  // mapa
+  const top = H*0.15, bot = H*0.86, mw = W*0.92, mh = bot - top, sc = Math.min(mw / VB0.w, mh / VB0.h);
+  const ox = (W - VB0.w*sc)/2 - VB0.x*sc, oy = top + (mh - VB0.h*sc)/2 - VB0.y*sc;
+  g.save(); g.setTransform(sc, 0, 0, sc, ox, oy); g.lineJoin = "round"; g.lineWidth = 0.35; g.strokeStyle = S.line;
+  for(const o of posterPaths()){
+    const c = o.code && BY_CODE[o.code], on = c && isBeen(o.code);
+    g.fillStyle = on ? (S.been || (S.cont[c.cont] || "#9AB3C9")) : S.land;
+    g.fill(o.p); if(!o.cover) g.stroke(o.p);
+  }
+  g.restore();
+  g.fillStyle = S.muted; g.font = `600 ${Math.round(17*u)}px ${S.font}`; g.fillText(stats, W/2, H*0.925);
+  g.font = `600 ${Math.round(11*u)}px Manrope, system-ui, sans-serif`; g.fillStyle = S.muted; g.globalAlpha = .8; g.fillText("Atlas putovanja", W/2, H*0.965); g.globalAlpha = 1;
+}
+function posterRender(){
+  const pv = $("posterPrev"); if(!pv) return;
+  const Z = POSTER_SIZES[posterSize]; pv.width = 900; pv.height = Math.round(900 * Z.ph / Z.pw); drawPoster(pv, posterStyle, posterSize);
+  for(const b of document.querySelectorAll("[data-pst]")) b.setAttribute("aria-pressed", String(b.dataset.pst===posterStyle));
+  for(const b of document.querySelectorAll("[data-psz]")) b.setAttribute("aria-pressed", String(b.dataset.psz===posterSize));
+}
+let posterReturn = null;
+function openPoster(){
+  if(!VB0) return; posterReturn = document.activeElement;
+  const box = $("poster");
+  box.innerHTML = `<div class="onb-card poster-card"><div class="poster-top"><h2 id="posterT">${t("posterT")}</h2><button type="button" class="qp-x" data-pclose aria-label="${esc(t("qpClose"))}">✕</button></div>
+    <canvas id="posterPrev" class="poster-prev" role="img" aria-label="${esc(t("posterT"))}"></canvas>
+    <div class="poster-opt"><span>${t("posterStyle")}</span><div role="group" aria-label="${esc(t("posterStyle"))}">${Object.keys(POSTER_STYLES).map(k=>`<button type="button" class="pk-chip" data-pst="${k}" aria-pressed="false">${t("pst_" + k)}</button>`).join("")}</div></div>
+    <div class="poster-opt"><span>${t("posterSize")}</span><div role="group" aria-label="${esc(t("posterSize"))}">${Object.entries(POSTER_SIZES).map(([k, z])=>`<button type="button" class="pk-chip" data-psz="${k}" aria-pressed="false">${z.lbl}</button>`).join("")}</div></div>
+    <button type="button" class="onb-next" id="posterSave">⬇️ ${t("posterSave")}</button><small class="poster-note">${t("posterNote")}</small></div>`;
+  box.hidden = false; posterRender(); const f = box.querySelector("[data-pst]"); if(f) f.focus({preventScroll:true});
+}
+function closePoster(){ $("poster").hidden = true; $("poster").innerHTML = ""; if(posterReturn && posterReturn.focus) posterReturn.focus(); }
+async function savePoster(){
+  if(posterBusy || !downloads) return; posterBusy = true; const btn = $("posterSave"); if(btn){ btn.disabled = true; btn.textContent = t("making"); }
+  try{
+    const Z = POSTER_SIZES[posterSize], cv = document.createElement("canvas"); cv.width = Z.px; cv.height = Math.round(Z.px * Z.ph / Z.pw);
+    drawPoster(cv, posterStyle, posterSize);
+    const jb = await new Promise(ok => cv.toBlob(ok, "image/jpeg", 0.92));
+    const pdf = pdfFromJpegs([{w: cv.width, h: cv.height, bytes: new Uint8Array(await jb.arrayBuffer()), pw: Z.pw, ph: Z.ph}]);
+    await downloads.save({filename: `${t("posterFile")}-${Z.lbl.replace("×", "x")}.pdf`, data: pdf});
+  }catch(e){ const k = e && (e.code || (e.name==="AbortError" ? "declined" : "")); if(k!=="declined") toast(k==="rate_limited" ? t("wait") : t("cantSave"), true); }
+  finally{ posterBusy = false; if(btn){ btn.disabled = false; btn.textContent = "⬇️ " + t("posterSave"); } }
+}
+document.addEventListener("click", e=>{
+  const el = e.target.closest && e.target.closest("[data-pst],[data-psz],[data-pclose],#posterSave,[data-openposter]"); if(!el) return;
+  if(el.matches("[data-openposter]")){ openPoster(); return; }
+  if(el.matches("[data-pclose]")){ closePoster(); return; }
+  if(el.id==="posterSave"){ savePoster(); return; }
+  if(el.dataset.pst){ posterStyle = el.dataset.pst; try{ localStorage.setItem("atlas-poster", posterStyle + "|" + posterSize); }catch(er){} posterRender(); return; }
+  if(el.dataset.psz){ posterSize = el.dataset.psz; try{ localStorage.setItem("atlas-poster", posterStyle + "|" + posterSize); }catch(er){} posterRender(); }
+});
+try{ const [a, b] = (localStorage.getItem("atlas-poster") || "").split("|"); if(POSTER_STYLES[a]) posterStyle = a; if(POSTER_SIZES[b]) posterSize = b; }catch(e){}
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && $("poster") && !$("poster").hidden) closePoster(); });
 function openPlanLink(u){
   readPlan(u).then(p=>{
     if(!p){ toast(t("spBad"), true); return; }
@@ -6241,7 +6392,7 @@ function shareMenu(open){
   if(open){ const f = m.querySelector("button"); if(f) f.focus({preventScroll:true}); }
 }
 $("shareBtn").addEventListener("click", e=>{ e.stopPropagation(); shareMenu($("shareMenu").hidden); });
-$("shareMenu").addEventListener("click", e=>{ if(e.target.closest("[data-share]")) setTimeout(()=>shareMenu(false), 0); });
+$("shareMenu").addEventListener("click", e=>{ if(e.target.closest("[data-share],[data-openposter]")) setTimeout(()=>shareMenu(false), 0); });
 document.addEventListener("click", e=>{ if(!$("shareMenu").hidden && !e.target.closest(".sharewrap")) shareMenu(false); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("shareMenu").hidden){ shareMenu(false); $("shareBtn").focus(); } });
 
@@ -6538,6 +6689,7 @@ window.__atlasBack = function(){
   // Android „nazad“ prvo zatvara otvoreni prozor ili meni, pa tek onda menja stranicu
   if(!$("yr").hidden){ closeYear(); return true; }
   if(!$("qp").hidden){ closeQp(); return true; }
+  if($("poster") && !$("poster").hidden){ closePoster(); return true; }
   if(!$("rate").hidden){ rateAnswer("later"); return true; }
   if(!$("upd").hidden){ $("updLater").click(); return true; }
   if(!$("shareMenu").hidden){ shareMenu(false); return true; }
