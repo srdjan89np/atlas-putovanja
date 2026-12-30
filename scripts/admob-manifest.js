@@ -3,6 +3,7 @@
 // u android/app/src/main/AndroidManifest.xml. Bez njega Google Mobile Ads ruši
 // aplikaciju pri pokretanju. ID dolazi iz ADMOB_APP_ID, a bez njega ide Google-ov probni ID.
 const fs = require("fs");
+const put0 = (from, to) => { fs.mkdirSync(require("path").dirname(to), { recursive: true }); fs.copyFileSync(from, to); };
 const path = require("path");
 
 const file = path.join(__dirname, "..", "android", "app", "src", "main", "AndroidManifest.xml");
@@ -106,6 +107,12 @@ if (fs.existsSync(gs)) {
     if (!j.includes("AtlasWidget.refresh")) {
       const body = `public class MainActivity extends BridgeActivity {
     @Override
+    public void onCreate(android.os.Bundle savedInstanceState) {
+        registerPlugin(AtlasPhotosPlugin.class);
+        super.onCreate(savedInstanceState);
+    }
+
+    @Override
     public void onPause() {
         super.onPause();
         AtlasWidget.refresh(this);
@@ -117,6 +124,12 @@ if (fs.existsSync(gs)) {
     }
   }
   console.log("Widget: AtlasWidget 2×2 + AtlasWidgetWide 4×2");
+  // Uvoz država iz slika (GPS iz EXIF-a, čita se na telefonu): dodatak + dozvola za lokaciju u slikama
+  put0(path.join(__dirname, "native", "AtlasPhotosPlugin.java"), path.join(root, "java", "rs", "atlasputovanja", "app", "AtlasPhotosPlugin.java"));
+  const mf = path.join(root, "AndroidManifest.xml");
+  let m2 = fs.readFileSync(mf, "utf8");
+  if (!m2.includes("ACCESS_MEDIA_LOCATION")) { m2 = m2.replace("<application", `<uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />\n    <application`); fs.writeFileSync(mf, m2); }
+  { const jm = fs.readFileSync(main, "utf8"); if (!jm.includes("AtlasPhotosPlugin")) throw new Error("MainActivity: AtlasPhotosPlugin nije registrovan"); }
 }
 
 // Slike iz dnevnika (files/photos) ne idu u Google rezervnu kopiju u oblaku (ostaju samo na telefonu);

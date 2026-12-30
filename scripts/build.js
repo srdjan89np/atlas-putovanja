@@ -58,6 +58,9 @@ const bridge = `<script>
   var RV = P.InAppReview || (reg ? reg("InAppReview") : null);
   var UP = P.AppUpdate || (reg ? reg("AppUpdate") : null);
   var FA = P.FirebaseAuthentication || (reg ? reg("FirebaseAuthentication") : null);
+  var PH = P.AtlasPhotos || (reg ? reg("AtlasPhotos") : null);
+  // Uvoz država iz slika: izbor slika i čitanje GPS-a i datuma iz EXIF-a na telefonu (scripts/native/AtlasPhotosPlugin.java)
+  if (PH) window.__nativeGeoPhotos = function () { return PH.pick(); };
   var ready = function (fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else setTimeout(fn, 0); };
   // Broj verzije aplikacije za Podešavanja
   if (APP && APP.getInfo) window.__nativeAppInfo = function () { return APP.getInfo(); };
