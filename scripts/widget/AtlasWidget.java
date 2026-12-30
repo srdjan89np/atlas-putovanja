@@ -10,7 +10,7 @@ import android.widget.RemoteViews;
 import org.json.JSONObject;
 import java.util.Calendar;
 
-// Mali widget 2×2: broj obiđenih država, deo sveta i sledeće putovanje (ili lista želja).
+// Mali widget 2×2: broj posećenih država, deo sveta i sledeće putovanje (ili lista želja).
 // Podatke upisuje aplikacija u Capacitor Preferences ("CapacitorStorage" / "atlas-widget").
 public class AtlasWidget extends AppWidgetProvider {
 

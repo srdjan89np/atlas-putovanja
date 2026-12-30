@@ -58,7 +58,7 @@ if (fs.existsSync(gs)) {
   console.log("Firebase: google-services.json + rgcfaIncludeGoogle");
 }
 
-// Mali widget 2×2 (obiđene države + sledeće putovanje): klasa, izgled i prijemnik u manifestu.
+// Mali widget 2×2 (posećene države + sledeće putovanje): klasa, izgled i prijemnik u manifestu.
 {
   const root = path.join(__dirname, "..", "android", "app", "src", "main");
   const src = path.join(__dirname, "widget");
@@ -76,7 +76,7 @@ if (fs.existsSync(gs)) {
     fs.writeFileSync(path.join(root, "res", dir, "atlas_widget_strings.xml"),
       `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="atlas_widget_label">${label}</string>\n    <string name="atlas_widget_desc">${desc}</string>\n    <string name="atlas_widget_wide_desc">${wide}</string>\n</resources>\n`);
   };
-  str("values", "Atlas putovanja", "Obiđene države i sledeće putovanje", "Mapa obiđenih država i odbrojavanje do sledećeg putovanja");
+  str("values", "Atlas putovanja", "Posećene države i sledeće putovanje", "Mapa posećenih država i odbrojavanje do sledećeg putovanja");
   str("values-en", "Travel Atlas", "Countries visited and your next trip", "Map of countries visited and a countdown to your next trip");
   let mx = fs.readFileSync(file, "utf8");
   if (!mx.includes('".AtlasWidget"')) {

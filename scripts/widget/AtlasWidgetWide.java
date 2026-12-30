@@ -12,7 +12,7 @@ import android.widget.RemoteViews;
 import org.json.JSONObject;
 import java.io.File;
 
-// Widget 4×2: mala mapa sveta sa obiđenim državama, broj država i odbrojavanje do sledećeg putovanja.
+// Widget 4×2: mala mapa sveta sa posećenim državama, broj država i odbrojavanje do sledećeg putovanja.
 // Sliku mape (files/widget/map.png) i podatke ("atlas-widget") upisuje aplikacija.
 public class AtlasWidgetWide extends AppWidgetProvider {
 

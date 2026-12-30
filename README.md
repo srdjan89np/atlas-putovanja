@@ -1,6 +1,6 @@
 # Atlas putovanja
 
-Aplikacija za praćenje putovanja: 195 država sveta koje označavaš kao **obiđene** (✓) ili kao one koje **želiš da posetiš** (★).
+Aplikacija za praćenje putovanja: 195 država sveta koje označavaš kao **posećene** (✓) ili kao one koje **želiš da posetiš** (★).
 
 **Promo stranica:** https://srdjan89np.github.io/atlas-putovanja/
 **Politika privatnosti:** https://srdjan89np.github.io/atlas-putovanja/privatnost.html
@@ -22,14 +22,14 @@ Web verzija aplikacije više nije javno objavljena. Na GitHub Pages stoji samo p
 - **Lista 195 država** grupisana po kontinentima (otvaraju se na dodir), sa pretragom (srpski i engleski nazivi, ISO kod), filterima *Sve / Obišao / Želim*, redosledom *Abecedno / Po godini posete / Po prioritetu* i dugmetom *Na vrh*.
 - **Mapa i globus**: države se boje prema oznaci, male države su tačke, prikaz se bira dugmetom *Mapa / Globus*. Kosovo je prikazano kao deo Srbije.
 - **Podaci o državi**: glavni grad, stanovništvo, površina, gustina, valuta, jezik, pozivni broj, strana vožnje i najbolje vreme za posetu.
-- **Dnevnik**: izbor obiđene države i dugme *Dodaj putovanje*, više putovanja po državi (godina, gradovi, beleška), vremenska linija po godinama, poznati gradovi kao tačke na mapi i slika *Moja godina* za deljenje.
-- **Plan**: *Ovog meseca* (države kojima je tekući mesec najbolje vreme za posetu), prioritet na listi želja i predlozi država blizu onih koje si obišao. Obiđena država može ponovo na listu želja. Predlozi ne obuhvataju države sa upozorenjem za putovanja (State Department SAD, nivo 3 i 4, stanje novembar 2026; spisak je u `TRAVEL_L4` / `TRAVEL_L3`), a takve države na listi želja dobijaju upozorenje.
+- **Dnevnik**: izbor posećene države i dugme *Dodaj putovanje*, više putovanja po državi (godina, gradovi, beleška), vremenska linija po godinama, poznati gradovi kao tačke na mapi i slika *Moja godina* za deljenje.
+- **Plan**: *Ovog meseca* (države kojima je tekući mesec najbolje vreme za posetu), prioritet na listi želja i predlozi država blizu onih koje si obišao. Posećena država može ponovo na listu želja. Predlozi ne obuhvataju države sa upozorenjem za putovanja (State Department SAD, nivo 3 i 4, stanje novembar 2026; spisak je u `TRAVEL_L4` / `TRAVEL_L3`), a takve države na listi želja dobijaju upozorenje.
 - **Kviz**: dnevni izazov (ista pitanja za sve tog dana, trenutni i najduži niz dana zaredom), zastave, glavni gradovi i oblik države (obris sa mape), deset pitanja, 15 sekundi po pitanju. Poeni se računaju iz tačnosti i brzine (najviše 2.000).
 - **Statistika** (stranica Dostignuća): procenat površine i stanovništva sveta, kontinenti, putovanja, gradovi, putovanja po godinama.
 - **Dostignuća**: četrnaest pečata (deset za putovanja, dva za gradove: *Gradski putnik* 25 gradova i *Prestonice* 10 glavnih gradova, dva za kviz: *Bez greške* i *Munjevit*, 1.600+ poena) i napredak po kontinentima, sa porukom kad se dostignuće otključa.
 - **Gradovi**: broj gradova i prestonica iz Dnevnika i spisak gradova u Statistici.
 - **Uporedi sa prijateljem**: kod mape (deli ili kopiraj), prijateljev kod pokazuje države koje ste obišli oboje, samo jedan od vas i koje želite oboje.
-- **Ocena aplikacije**: u Android aplikaciji, posle 10 obiđenih država, jednom (najviše dva puta) ponudi ocenu na Google Play-u; link je i na stranici Dostignuća.
+- **Ocena aplikacije**: u Android aplikaciji, posle 10 posećenih država, jednom (najviše dva puta) ponudi ocenu na Google Play-u; link je i na stranici Dostignuća.
 - **Podeli mapu**: slika 1080×1350 sa mapom ili globusom i statistikom.
 - **Rezervna kopija**: izvoz i uvoz oznaka, beleški i rezultata kviza (JSON), sa podsetnikom posle svakih 10 novih oznaka. U Android aplikaciji kopija se čuva na telefonu u `Documents/Atlas putovanja/`.
 - Tri stranice sa donjom navigacijom: **Početna** (mapa, države, dnevnik, plan), **Kviz** i **Dostignuća** (sa rezervnom kopijom).
