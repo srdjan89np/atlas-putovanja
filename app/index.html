@@ -68,7 +68,7 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,7vw,44px);l
 .stats{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end}
 .stat b{display:block;font-family:var(--f-display);font-weight:700;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--muted)}
-.stat.been b{color:var(--been)} .stat.want b{color:var(--want)}
+.stat.been b{color:var(--been-ink)} .stat.want b{color:var(--want-ink)}
 .stat small{font-family:var(--f-display);font-size:18px;color:var(--muted);font-weight:500}
 
 .continents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;padding:0 0 14px}
@@ -187,34 +187,34 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-
 .badge.on .seal svg{width:15px;height:15px}
 
 .journal{display:grid;gap:10px;margin:2px 0 8px;padding:12px 14px;border-radius:10px;border:1px solid var(--been);background:var(--been-soft)}
-.journal .jh{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--been);font-weight:500}
+.journal .jh{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--been-ink);font-weight:500}
 .jrow{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px}
 .journal label{display:grid;gap:3px;font-size:12px;color:var(--muted);min-width:0}
 .tl2 canvas{display:block;width:100%;height:auto;border-radius:10px;margin:4px 0 8px}
 .tlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tlrow b{font-size:22px;font-weight:800;min-width:3.2em}.tlrow span{font-size:13px;color:var(--muted);flex:1 1 140px;min-width:0}
 .tl2 input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--been)}.tlax{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
-.budh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.budh h3{margin:0}.budcur{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}.budcur select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+.budh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.budh h3{margin:0}.budcur{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}.budcur select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px;min-height:40px}
 .budrate{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
 .budtot{display:grid;gap:2px;padding:12px;border-radius:12px;background:var(--been-soft);margin:4px 0 6px}.budtot span,.budtot small{font-size:12px;color:var(--muted)}.budtot b{font-size:22px;font-weight:800;overflow-wrap:anywhere}
 .budrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.budrow span{color:var(--muted);flex:1 1 auto;min-width:0}.budrow b{font-weight:700;text-align:right;flex:0 1 auto;max-width:62%;overflow-wrap:anywhere}
 .jshare{margin-right:auto}
 .plsec{margin:12px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.plsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 14px;font-weight:800}.plsec>summary::-webkit-details-marker{display:none}
-.plsec>summary small{font-weight:700;color:var(--muted);font-size:13px;text-align:right}.plsec>summary small.warn{color:var(--want)}.plsec>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:4px;flex:0 0 auto}.plsec[open]>summary::after{transform:rotate(225deg)}
-.plbody{padding:0 14px 14px;display:grid;gap:8px}.pday{display:grid;gap:4px}.pday label{font-size:13px;color:var(--muted)}.pday label b{color:var(--ink)}.pday textarea{min-height:56px;resize:vertical;font:inherit;font-size:15px}
+.plsec>summary small{font-weight:700;color:var(--muted);font-size:13px;text-align:right}.plsec>summary small.warn{color:var(--want-ink)}.plsec>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:4px;flex:0 0 auto}.plsec[open]>summary::after{transform:rotate(225deg)}
+.plbody{padding:0 14px 14px;display:grid;gap:8px}.pday{display:grid;gap:4px}.pdpl{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}.pdpl li{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}.pdpl li.ok{color:var(--muted);text-decoration:line-through}.pday label{font-size:13px;color:var(--muted)}.pday label b{color:var(--ink)}.pday textarea{min-height:56px;resize:vertical;font:inherit;font-size:15px}
 .exbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:-2px 0 4px}.exbar.big{height:10px;margin:2px 0}.exbar i{display:block;height:100%}
 .exadd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:8px}.exadd [name=n]{grid-column:1/-1}.exadd button{grid-column:1/-1;min-height:44px}.exadd .cmpin{min-height:44px;font-size:15px}
 .exlist{list-style:none;margin:0;padding:0;display:grid}.exlist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.exlist li span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.exlist li b{white-space:nowrap}
 .docrow{display:grid;gap:4px}.docrow .cmpin{min-height:44px}.docwarn{margin:0;padding:8px 10px;border-radius:10px;background:var(--want-soft);color:var(--ink);font-weight:700;font-size:14px}
 .prep .facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}.prep .facts .w{grid-column:1/-1}
 .prep,.conv{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.prep h4,.conv h4{margin:0 0 8px;font-size:15px}
-.ppnote{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}.ppnote.warn{color:var(--want)}.ppnote.ok{color:var(--been)}.ppsrc{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.ppnote{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}.ppnote.warn{color:var(--want-ink)}.ppnote.ok{color:var(--been-ink)}.ppsrc{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
 .convin{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;margin-bottom:6px}.convin .cmpin{min-height:44px;font-size:16px}
 .jpdf{margin:-4px 0 12px}
 .qmapsvg{display:block;width:100%;height:auto;max-height:min(56vh,420px);border-radius:12px;background:var(--ocean,#CFE3EE);touch-action:manipulation;margin:6px 0}
 .qmapsvg .qm{fill:var(--land,#F2F5EA);stroke:var(--surface,#fff);stroke-width:.7px;vector-effect:non-scaling-stroke;cursor:pointer}.qmapsvg .qm.cv{stroke:none}
 @media (hover:hover){.qmapsvg [data-qmap]:hover{fill:var(--want-soft)}}.qmapsvg .qm.ok{fill:var(--been)}.qmapsvg .qm.bad{fill:var(--want)}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.qmapyou{margin:0;font-size:13px;font-weight:700;color:var(--want)}
+.qmapyou{margin:0;font-size:13px;font-weight:700;color:var(--want-ink)}
 /* tablet i položen ekran: mapa levo, spisak desno */
 @media (min-width:1000px){
   .wrap{max-width:1240px}
@@ -232,7 +232,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-
 .journal input,.journal textarea,.journal select{font:inherit;font-size:15px;width:100%;padding:7px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
 .journal input:focus,.journal textarea:focus,.journal select:focus{outline:2px solid var(--accent);outline-offset:0}
 .journal input[aria-invalid="true"]{outline:2px solid #E5484D;outline-offset:0}.jsaved.jerr{color:#E5484D}
-.yr{font-family:var(--f-mono);font-size:11px;color:var(--been);margin-left:6px}
+.yr{font-family:var(--f-mono);font-size:11px;color:var(--been-ink);margin-left:6px}
 .pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 
 .sep{border:0;border-top:1px solid var(--line);margin:22px 0}
@@ -247,7 +247,7 @@ label.savebtn{user-select:none}
 label.savebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .bkmsg{font-size:13px;color:var(--muted);min-height:0}
 .bkmsg:empty{display:none}
-.bkmsg.err{color:var(--want)}
+.bkmsg.err{color:var(--want-ink)}
 .bkask{display:grid;gap:8px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:13.5px}
 .bkask .row{display:flex;flex-wrap:wrap;gap:8px}
 .bkask button{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
@@ -280,12 +280,12 @@ label.savebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 .trip{display:grid;gap:8px;padding-bottom:10px;border-bottom:1px dashed var(--been)}
 .jdel{font:inherit;font-size:14px;font-weight:700;padding:7px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
-.jdel[data-sure]{border-color:var(--want);color:var(--want)}
+.jdel[data-sure]{border-color:var(--want);color:var(--want-ink)}
 .jdel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .trip .jfoot{justify-content:flex-end}
 .jfoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .jfoot .link{font-weight:700}
-.jsaved{font-size:13px;color:var(--been);font-weight:700}
+.jsaved{font-size:13px;color:var(--been-ink);font-weight:700}
 .jsave{font:inherit;font-size:14px;font-weight:700;padding:8px 18px;border-radius:8px;border:0;background:var(--been);color:var(--on-accent);cursor:pointer}
 .jsave:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .yr{white-space:nowrap}
@@ -320,7 +320,7 @@ label.savebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tlt small,.pname small{display:block;font-size:12.5px;color:var(--muted);overflow-wrap:break-word}
 small .newc{display:inline-block}
 .tlt .tln{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.newc{font-style:normal;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--been);border:1px solid var(--been);border-radius:999px;padding:1px 6px;margin-left:8px;vertical-align:1px;white-space:nowrap}
+.newc{font-style:normal;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--been-ink);border:1px solid var(--been);border-radius:999px;padding:1px 6px;margin-left:8px;vertical-align:1px;white-space:nowrap}
 small .newc{margin-left:0;margin-right:6px}
 
 .plist{margin-bottom:6px}
@@ -333,10 +333,10 @@ small .newc{margin-left:0;margin-right:6px}
 .prow .prio > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .pdot{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--line);cursor:pointer;padding:0}
 .pdot svg{width:19px;height:19px}
-.pdot[aria-pressed="true"]{color:var(--want)}
+.pdot[aria-pressed="true"]{color:var(--want-ink)}
 .pdot:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .more > .prio{margin:2px 0 10px}
-.onwish{font-size:12px;color:var(--want);white-space:nowrap}
+.onwish{font-size:12px;color:var(--want-ink);white-space:nowrap}
 
 .qmodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .qmode{font:inherit;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;gap:2px}
@@ -355,7 +355,7 @@ small .newc{margin-left:0;margin-right:6px}
 .qstats{display:flex;justify-content:center;gap:28px}
 .qstats b{display:block;font-family:var(--f-display);font-size:24px;font-variant-numeric:tabular-nums}
 .qstats span{font-size:12.5px;color:var(--muted)}
-.qfb b{color:var(--been)}
+.qfb b{color:var(--been-ink)}
 .qrow button,.qfb{scroll-margin-bottom:calc(var(--ad-h) + var(--nav-h) + 24px + env(safe-area-inset-bottom,0px))}
 .qcard{display:grid;gap:14px;padding:18px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .qprompt{margin:0;color:var(--muted);font-size:14px;text-align:center}
@@ -363,20 +363,20 @@ small .newc{margin-left:0;margin-right:6px}
 .qshape{display:block;width:100%;max-width:280px;height:180px;margin:0 auto}
 .qshape path{fill:var(--accent);stroke:var(--accent);stroke-width:.4;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .mname{font-weight:500;color:var(--muted)}
-.pname small.warn{color:var(--want);font-weight:700}
+.pname small.warn{color:var(--want-ink);font-weight:700}
 .wnote{margin-top:14px;font-size:12px}
 .msub{margin-top:14px}
 .qsubj{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,7vw,34px);line-height:1.1;text-align:center;text-wrap:balance}
 .qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
 .qopt{font:inherit;font-size:15px;font-weight:700;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left}
 .qopt:disabled{cursor:default;color:var(--muted)}
-.qopt.ok{background:var(--been-soft);border-color:var(--been);color:var(--been)}
-.qopt.bad{background:var(--want-soft);border-color:var(--want);color:var(--want)}
+.qopt.ok{background:var(--been-soft);border-color:var(--been);color:var(--been-ink)}
+.qopt.bad{background:var(--want-soft);border-color:var(--want);color:var(--want-ink)}
 .qfb{font-size:14px}
 .qrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .qend{text-align:center}
 .qend p{margin:0}
-.qbig{font-family:var(--f-display);font-weight:800;font-size:56px;line-height:1;color:var(--been);font-variant-numeric:tabular-nums}
+.qbig{font-family:var(--f-display);font-weight:800;font-size:56px;line-height:1;color:var(--been-ink);font-variant-numeric:tabular-nums}
 
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--ad-h) + var(--nav-h) + 26px + env(safe-area-inset-bottom,0px));z-index:30;max-width:min(92vw,420px);
   display:flex;gap:10px;align-items:center;padding:11px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;box-shadow:0 10px 30px rgb(0 0 0 / .25)}
@@ -514,7 +514,7 @@ html.native .rate{bottom:calc(var(--ad-h) + var(--nav-h) + 12px)}
 /* Gradovi */
 .cities{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .cities span{font-size:13px;padding:4px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
-.cities span.cap{border-color:var(--been);color:var(--been);font-weight:700}
+.cities span.cap{border-color:var(--been);color:var(--been-ink);font-weight:700}
 /* Dnevni izazov */
 .stamp.ph.phok{background-size:cover!important;background-position:center!important;position:relative;overflow:hidden}
 .stamp.ph.phok::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.64));border-radius:inherit;pointer-events:none}
@@ -594,7 +594,7 @@ ul.list,.tl,.backup,.st,.yrs,.pick,.qmode,.emptyp,.daily{border-radius:20px}
 .bnav{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--ad-h) + 21px + env(safe-area-inset-bottom,0px));
   border:1px solid var(--line);border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow);padding:0 6px}
 .bnav button{border-radius:16px;margin:6px 2px}
-.bnav button[aria-current="page"]{color:var(--been);background:var(--been-soft)}
+.bnav button[aria-current="page"]{color:var(--been-ink);background:var(--been-soft)}
 body{padding-bottom:calc(var(--ad-h) + var(--nav-h) + 29px + env(safe-area-inset-bottom,0px))}
 html.native body{padding-bottom:calc(var(--ad-h) + var(--nav-h) + 16px)}
 html.native .bnav{bottom:calc(var(--ad-h) + 8px)}
@@ -678,7 +678,7 @@ html.native .rate{bottom:calc(var(--ad-h) + var(--nav-h) + 12px)}
 /* kriva „kada je najlepše“ u podacima o državi */
 .tide{margin-top:12px;border-radius:18px;background:var(--surface);padding:12px 12px 6px}
 .tide .th{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:700}
-.tide .th em{font-style:normal;color:var(--want)}
+.tide .th em{font-style:normal;color:var(--want-ink)}
 .tide svg{display:block;width:100%;height:96px}
 .tide .ln{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
 .tide .ar{fill:var(--accent);opacity:.16}
@@ -761,7 +761,7 @@ html.native .rate{bottom:calc(var(--ad-h) + var(--nav-h) + 22px)}
 .bnav button[aria-current="page"] svg{color:var(--pop-ink)}
 
 /* ===== Preglednije: pune ploče, narandžasta umesto ružičaste, 3 pečata u redu ===== */
-:root{--want:#B45309;--want-soft:#FDEBD3;--gl:rgb(250 251 245 / .96);--surface:#FFFFFF;--line:#E1E7D3;--st3:#2F6DB5}
+:root{--been-ink:var(--been);--want-ink:var(--want);--want:#B45309;--want-soft:#FDEBD3;--gl:rgb(250 251 245 / .96);--surface:#FFFFFF;--line:#E1E7D3;--st3:#2F6DB5}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--want:#FFB054;--want-soft:#3D2810;--gl:rgb(18 22 11 / .95);--surface:#1F2716;--line:#2F3923;--st3:#8CC0FF}}
 :root[data-theme="dark"]{--want:#FFB054;--want-soft:#3D2810;--gl:rgb(18 22 11 / .95);--surface:#1F2716;--line:#2F3923;--st3:#8CC0FF}
 header .stat.want b{color:var(--pop-want,#FFD59A)}
@@ -841,7 +841,7 @@ li.prow .pdot svg{width:17px;height:17px}
 .pdot[aria-pressed="false"]{color:color-mix(in srgb,var(--muted) 45%,transparent)}
 li.prow > .btn{width:38px;height:38px;padding:0;justify-content:center}
 li.prow > .btn .lbl{display:none}
-li.prow .onwish{font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--want-soft);color:var(--want);white-space:nowrap}
+li.prow .onwish{font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--want-soft);color:var(--want-ink);white-space:nowrap}
 ul.plist{gap:6px}
 
 .journal .jfoot:last-child{justify-content:space-between}
@@ -864,9 +864,9 @@ header .stat{flex-wrap:wrap;row-gap:0;max-width:100%}
 header .stat > span{min-width:0}
 
 /* Paleta „Orbita“: svemirska plava + cijan (obišao) i korala (želim), usklađena sa satelitskim globusom */
-html:root{--bg:#F3F6FB!important;--surface:#FFFFFF!important;--line:#DCE3EE!important;--ink:#0B1324!important;--muted:#55627A!important;--accent:#0B7C99!important;--accent-soft:#CFF3FA!important;--been:#0FA3B8!important;--been-soft:#D6F5F8!important;--want:#E0475F!important;--want-soft:#FDE0E5!important;--hero:#CFF3FA!important;--on-accent:#FFFFFF!important;--gl:rgb(246 249 253 / .96)!important;--gl-b:rgb(255 255 255 / .9)!important;--pop:#7FEAF5!important;--pop-ink:#03252E!important;--pop-glow:#38E1F2!important;--pop-halo:rgb(56 225 242 / .2)!important;--pop-want:#FF9AA6!important;--st0:#0B7C99!important;--st1:#1D6E5A!important;--st2:#C2410C!important;--st3:#5B3FD0!important;--st4:#8A6514!important}
-@media (prefers-color-scheme: dark){html:root:not([data-theme="light"]){--bg:#070D1C!important;--surface:#111A2E!important;--line:#22304A!important;--ink:#E6EEFA!important;--muted:#93A3BE!important;--accent:#38E1F2!important;--accent-soft:#0E3443!important;--been:#38E1F2!important;--been-soft:#0E3443!important;--want:#FF6F7F!important;--want-soft:#3D1620!important;--hero:#0E3443!important;--on-accent:#04131C!important;--gl:rgb(10 17 34 / .94)!important;--gl-b:rgb(255 255 255 / .12)!important;--pop:#7FEAF5!important;--pop-ink:#03252E!important;--pop-glow:#38E1F2!important;--pop-halo:rgb(56 225 242 / .2)!important;--pop-want:#FF9AA6!important;--st0:#38E1F2!important;--st1:#5FD3B4!important;--st2:#FF8A6B!important;--st3:#A9B8FF!important;--st4:#E8C46A!important;color-scheme:dark}}
-html:root[data-theme="dark"]{--bg:#070D1C!important;--surface:#111A2E!important;--line:#22304A!important;--ink:#E6EEFA!important;--muted:#93A3BE!important;--accent:#38E1F2!important;--accent-soft:#0E3443!important;--been:#38E1F2!important;--been-soft:#0E3443!important;--want:#FF6F7F!important;--want-soft:#3D1620!important;--hero:#0E3443!important;--on-accent:#04131C!important;--gl:rgb(10 17 34 / .94)!important;--gl-b:rgb(255 255 255 / .12)!important;--pop:#7FEAF5!important;--pop-ink:#03252E!important;--pop-glow:#38E1F2!important;--pop-halo:rgb(56 225 242 / .2)!important;--pop-want:#FF9AA6!important;--st0:#38E1F2!important;--st1:#5FD3B4!important;--st2:#FF8A6B!important;--st3:#A9B8FF!important;--st4:#E8C46A!important;color-scheme:dark}
+html:root{--bg:#F3F6FB!important;--surface:#FFFFFF!important;--line:#DCE3EE!important;--ink:#0B1324!important;--muted:#55627A!important;--accent:#0B7C99!important;--accent-soft:#CFF3FA!important;--been:#0FA3B8!important;--been-soft:#D6F5F8!important;--want:#E0475F!important;--want-soft:#FDE0E5!important;--been-ink:#0A7385!important;--want-ink:#C0263F!important;--hero:#CFF3FA!important;--on-accent:#FFFFFF!important;--gl:rgb(246 249 253 / .96)!important;--gl-b:rgb(255 255 255 / .9)!important;--pop:#7FEAF5!important;--pop-ink:#03252E!important;--pop-glow:#38E1F2!important;--pop-halo:rgb(56 225 242 / .2)!important;--pop-want:#FF9AA6!important;--st0:#0B7C99!important;--st1:#1D6E5A!important;--st2:#C2410C!important;--st3:#5B3FD0!important;--st4:#8A6514!important}
+@media (prefers-color-scheme: dark){html:root:not([data-theme="light"]){--bg:#070D1C!important;--surface:#111A2E!important;--line:#22304A!important;--ink:#E6EEFA!important;--muted:#93A3BE!important;--accent:#38E1F2!important;--accent-soft:#0E3443!important;--been:#38E1F2!important;--been-soft:#0E3443!important;--want:#FF6F7F!important;--want-soft:#3D1620!important;--been-ink:#38E1F2!important;--want-ink:#FF6F7F!important;--hero:#0E3443!important;--on-accent:#04131C!important;--gl:rgb(10 17 34 / .94)!important;--gl-b:rgb(255 255 255 / .12)!important;--pop:#7FEAF5!important;--pop-ink:#03252E!important;--pop-glow:#38E1F2!important;--pop-halo:rgb(56 225 242 / .2)!important;--pop-want:#FF9AA6!important;--st0:#38E1F2!important;--st1:#5FD3B4!important;--st2:#FF8A6B!important;--st3:#A9B8FF!important;--st4:#E8C46A!important;color-scheme:dark}}
+html:root[data-theme="dark"]{--bg:#070D1C!important;--surface:#111A2E!important;--line:#22304A!important;--ink:#E6EEFA!important;--muted:#93A3BE!important;--accent:#38E1F2!important;--accent-soft:#0E3443!important;--been:#38E1F2!important;--been-soft:#0E3443!important;--want:#FF6F7F!important;--want-soft:#3D1620!important;--been-ink:#38E1F2!important;--want-ink:#FF6F7F!important;--hero:#0E3443!important;--on-accent:#04131C!important;--gl:rgb(10 17 34 / .94)!important;--gl-b:rgb(255 255 255 / .12)!important;--pop:#7FEAF5!important;--pop-ink:#03252E!important;--pop-glow:#38E1F2!important;--pop-halo:rgb(56 225 242 / .2)!important;--pop-want:#FF9AA6!important;--st0:#38E1F2!important;--st1:#5FD3B4!important;--st2:#FF8A6B!important;--st3:#A9B8FF!important;--st4:#E8C46A!important;color-scheme:dark}
 /* Globus bez okvira: samo kugla na nebu */
 .mapbox.globe,.mapbox:has(#globe:not([hidden])){background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible}
 
@@ -912,7 +912,7 @@ html.has-native p.nat-only{display:flex!important}
 .qpc .fl{font-size:22px;flex:none}
 .qpc .nm{overflow-wrap:anywhere}
 .qpc[aria-pressed="true"]{background:var(--been-soft);border-color:var(--been);box-shadow:inset 0 0 0 1px var(--been)}
-.qpc[aria-pressed="true"]::after{content:"✓";margin-left:auto;color:var(--been);font-weight:800}
+.qpc[aria-pressed="true"]::after{content:"✓";margin-left:auto;color:var(--been-ink);font-weight:800}
 .qp-none{color:var(--muted);grid-column:1/-1;text-align:center;margin:24px 0}
 .qp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-weight:800}
 .qpopen{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px dashed var(--accent);background:transparent;color:var(--accent);font:inherit;font-weight:800;font-size:14px;margin-top:8px}
@@ -1421,7 +1421,7 @@ const T = {
   cmpQr:"QR kod", cmpJump:"Uporedi", shareBtn:"Podeli", shareMenuAria:"Šta želiš da podeliš?", shareFlatS:"ravna mapa sveta, slika za objavu", shareGlobeS:"globus kako ga sada vidiš", shareStoryS:"9:16 za Instagram ili WhatsApp status", qpT:"Koje države su već iza tebe?", natOnly:"Radi u Android aplikaciji.", meTabs:"Delovi stranice Ja", meStats:"Statistika", cmpInvite:"Pozovi prijatelja", cmpMore:"Imaš kod od prijatelja ili ti treba tvoj kod?", jEmptyT:"Ovako izgleda tvoj dnevnik", a11yMap:"Mapa sveta: posećeno {b} od 195 država ({p}%), na listi želja je {w}.", a11yList:"Posećene: {c}.", a11yMore:" i još {n}", a11yHow:"Države možeš da označiš i preko liste ispod mape ili dugmeta Brzo označi države.", yrOpenT:"Tvoja {y}", yrOpenS:"Godišnji pregled tvojih putovanja", yrHello:"Godišnji pregled", yrIntro:"Ovako je izgledala tvoja godina na putu. Dodirni desno za dalje.", yrCountriesK:"Posećene države", yrFresh:"od toga {n} prvi put", yrNoFresh:"sve su ti već bile poznate", yrTripsK:"Putovanja", yrCities:"i {n} gradova", yrContsK:"Kontinenti", yrTotal:"Ukupno posećeno: {n} država, {p}% sveta.", yrQuizK:"Dana u kvizu", yrQuizS:"Znanje o svetu raste.", yrMapK:"Tvoja mapa {y}.", yrShare:"Podeli kao priču", yrStoryK:"MOJA GODINA NA PUTU", yrStC:"država", yrStN:"novih", yrStT:"putovanja", yrStG:"gradova", yrFile:"moja-{y}-putovanja.png", wishT:"Predlog sa liste želja", wishHint:"Prvog u mesecu javi koje države sa liste želja je tada najlepše posetiti.", wishTitle:"Gde ovog meseca? 🌍", wishBody:"Sada je idealno vreme za: {c}.", wishMore:" i još {n}", wishSet:"Predlog sa liste želja je uključen.", qpP:"Dodirni države koje želiš da označiš kao posećene. Uvek možeš da dodaš još kasnije.", qpSearch:"Pretraži državu", qpDone:"Gotovo", qpClose:"Izađi", qpOpen:"Brzo označi države", qpCount:"Posećeno: {n}", qpNone:"Nema takve države.", cmpQrHint:"Neka prijatelj skenira kod kamerom telefona.", cmpOpened:"Prijateljeva mapa je otvorena — pogledaj poređenje.", cmpMapAria:"Mapa poređenja", cmpLegBoth:"oboje", cmpLegMe:"samo ti", cmpLegThem:"samo {f}",
   remT:"Podsetnik za dnevni kviz", remOff:"Isključen", remOn:"Uključen", remAt:"u", remHint:"Svakog dana te podseti na novi izazov i da ne prekineš niz.", remDenied:"Obaveštenja su isključena za aplikaciju. Uključi ih u podešavanjima telefona.", remSet:"Podsetnik je uključen u {t}.", remTitle:"Dnevni izazov te čeka", remStreak:"Niz od {n} dana je u opasnosti — odigraj današnji kviz!", remNew:"10 pitanja, 15 sekundi za svako. Koliko znaš danas?",
   yearErr:"Upiši godinu od 1900. do {y}.", accT:"Nalog (neobavezno)", accP:"Prijavi se Google nalogom: tvoje države, putovanja i rezultati čuvaju se u oblaku i prenose na novi telefon.", accIn:"Prijavi se preko Google-a", accInWait:"Prijavljivanje…", accInErr:"Prijava nije uspela. Proveri internet i pokušaj ponovo.", accEdit:"Izmeni profil", accOut:"Odjavi se", accFirst:"Ime", accLast:"Prezime", accSave:"Sačuvaj", accCancel:"Otkaži", accSaving:"Čuvanje u oblaku…", accSaved:"Sačuvano u oblaku · {t}", accErr:"Nije sačuvano u oblaku (nema interneta?). Pokušaću ponovo.", accHello:"Prijavljen nalog: {n}. Podaci se čuvaju u oblaku.", accOutDone:"Odjava je uspela. Podaci ostaju na ovom telefonu.", accMerged:"Podaci iz oblaka su spojeni sa podacima na telefonu.", accLoaded:"Podaci su preuzeti iz oblaka.", accDel:"Obriši nalog i podatke iz oblaka", accDelQ:"Nalog i sve kopije u oblaku biće trajno obrisani. Podaci na ovom telefonu ostaju. Ovo se ne može poništiti.", accDelYes:"Obriši trajno", accDelDone:"Nalog je obrisan.", accDelErr:"Brisanje nije uspelo. Proveri internet i pokušaj ponovo.", autoBk:"Automatska rezervna kopija je uključena: Android je čuva na tvom Google nalogu i vraća je kad instaliraš aplikaciju na novom telefonu.", autoRestored:"Podaci su vraćeni iz automatske rezervne kopije.", cmpClear:"Ukloni poređenje",
-  stCaps:"prestonica", stCityList:"Gradovi", dFrom:"Od", dTo:"Do", dErr:"Datum „Do“ ne može biti pre datuma „Od“.", stDays:"Dani na putovanjima", stDaysTot:"Ukupno dana", stDaysLong:"Najduže putovanje", stDaysAvg:"Prosečno trajanje", stDaysNone:"Upiši datume putovanja (od–do) u Dnevnik i ovde ćeš videti koliko si dana proveo na putu.", stBudDay:"Prosek po danu", cost:"Trošak", costPh:"npr. 850", cur:"Valuta", stampShare:"Podeli pečat", fileStamp:"pecat-putovanja.png", stBudget:"Budžet putovanja", stBudNone:"Upiši trošak putovanja u Dnevnik i ovde ćeš videti ukupan budžet.", stBudTotal:"Ukupno", stBudAvg:"Prosek po putovanju", stBudMax:"Najskuplje", stBudYear:"Najviše potrošeno", stBudN:"Putovanja sa troškom: {n}", stBudN2:"Putovanja sa datumima: {n}", budIn:"Prikaži u", ratesApprox:"Približan kurs", ratesFrom:"Kurs od {d}", ratesRefresh:"Osveži kurs", ratesOk:"Kurs je osvežen.", ratesErr:"Kurs nije osvežen. Proveri internet.", tlTitle:"Mapa kroz godine", tlNone:"Upiši godine putovanja u Dnevnik i gledaj kako se tvoja mapa puni.", tlPlay:"Pusti", tlPause:"Pauza", tlYear:"Godina", tlNew:"nove", tlNoYear:"bez upisane godine", stampStory:"Moj pečat",  stCityNone:"Upiši gradove u Dnevnik i ovde će se pojaviti.",
+  stCaps:"prestonica", stCityList:"Gradovi", dFrom:"Od", dTo:"Do", dErr:"Datum „Do“ ne može biti pre datuma „Od“.", stDays:"Dani na putovanjima", stDaysTot:"Ukupno dana", stDaysLong:"Najduže putovanje", stDaysAvg:"Prosečno trajanje", stDaysNone:"Upiši datume putovanja (od–do) u Dnevnik i ovde ćeš videti koliko si dana proveo na putu.", stBudDay:"Prosek po danu", cost:"Trošak", costPh:"npr. 850", cur:"Valuta", stampShare:"Podeli pečat", fileStamp:"pecat-putovanja.png", stBudget:"Budžet putovanja", stBudNone:"Upiši trošak putovanja u Dnevnik i ovde ćeš videti ukupan budžet.", stBudTotal:"Ukupno", stBudAvg:"Prosek po putovanju", stBudMax:"Najskuplje", stBudYear:"Najviše potrošeno", stBudN:"Putovanja sa troškom: {n}", stBudN2:"Putovanja sa datumima: {n}", budIn:"Prikaži u", ratesApprox:"Približan kurs", ratesFrom:"Kurs od {d}", ratesRefresh:"Osveži kurs", ratesOk:"Kurs je osvežen.", ratesErr:"Kurs nije osvežen. Proveri internet.", tlTitle:"Mapa kroz godine", tlNone:"Upiši godine putovanja u Dnevnik i gledaj kako se tvoja mapa puni.", tlPlay:"Pusti", tlPause:"Pauza", tlYear:"Godina", tlNew:"nove", tlNoYear:"bez upisane godine", tlShare:"Podeli mapu kroz godine", tlImgT:"Moja mapa kroz godine", tlImgSub:"{n} od {y0} do {y1}", tlFile:"mapa-kroz-godine.png", spHead:"Planiram put: {f} {c}, {d}.", spDaysH:"Plan po danima:", spPlacesH:"Znamenitosti:", spLink:"Ceo plan, sa mapom i uvozom u aplikaciju: {l}", stampStory:"Moj pečat",  stCityNone:"Upiši gradove u Dnevnik i ovde će se pojaviti.",
   wDanger:"Ne putovati (savet za putovanja)", wRisk:"Preispitajte putovanje (savet za putovanja)", wNote:"Predlozi ne obuhvataju države sa upozorenjem za putovanja (stanje: novembar 2026).",
   mTitle:"Ovog meseca", mText:"Države sa tvoje liste želja kojima je ovo najbolje vreme za posetu.", mNone:"Nijednoj državi sa tvoje liste želja ovo nije najbolje vreme za posetu.", mOther:"Još država kojima je ovo najbolje vreme", privacy:"Politika privatnosti",
   qCap:"Koji je glavni grad ove države?", qCapRev:"Kojoj državi je ovo glavni grad?", qRight:"Tačno.", qWrong:"Netačno. Tačan odgovor: {a}", qNext:"Dalje", qFinish:"Rezultat",
@@ -1496,7 +1496,7 @@ const T = {
   cmpQr:"QR code", cmpJump:"Compare", shareBtn:"Share", shareMenuAria:"What would you like to share?", shareFlatS:"flat world map, image for a post", shareGlobeS:"the globe as you see it now", shareStoryS:"9:16 for Instagram or WhatsApp status", qpT:"Where have you been?", natOnly:"Works in the Android app.", meTabs:"Sections of the Me page", meStats:"Stats", cmpInvite:"Invite a friend", cmpMore:"Have a friend\'s code or need yours?", jEmptyT:"This is what your journal looks like", a11yMap:"World map: you have visited {b} of 195 countries ({p}%), {w} are on your wish list.", a11yList:"Visited: {c}.", a11yMore:" and {n} more", a11yHow:"You can also mark countries with the list below the map or the Quick-mark countries button.", yrOpenT:"Your {y}", yrOpenS:"Your year of travel in review", yrHello:"Year in review", yrIntro:"Here is what your year on the road looked like. Tap right to continue.", yrCountriesK:"Countries you visited", yrFresh:"{n} of them for the first time", yrNoFresh:"you had been to all of them before", yrTripsK:"Trips", yrCities:"and {n} cities", yrContsK:"Continents", yrTotal:"In total you have visited {n} countries, {p}% of the world.", yrQuizK:"Days of quiz", yrQuizS:"Your world knowledge is growing.", yrMapK:"Your {y} map", yrShare:"Share as a story", yrStoryK:"MY YEAR OF TRAVEL", yrStC:"countries", yrStN:"new", yrStT:"trips", yrStG:"cities", yrFile:"my-{y}-travels.png", wishT:"Wish-list suggestion", wishHint:"On the 1st of each month, see which wish-list countries are best to visit then.", wishTitle:"Where to this month? 🌍", wishBody:"Now is a great time for: {c}.", wishMore:" and {n} more", wishSet:"Wish-list suggestion is on.", qpP:"Tap the countries you\'ve visited. You can always add more later.", qpSearch:"Search for a country", qpDone:"Done", qpClose:"Close", qpOpen:"Quick-mark countries", qpCount:"Visited: {n}", qpNone:"No such country.", cmpQrHint:"Let your friend scan it with their phone camera.", cmpOpened:"Your friend's map is open — see the comparison.", cmpMapAria:"Comparison map", cmpLegBoth:"both", cmpLegMe:"only you", cmpLegThem:"only {f}",
   remT:"Daily quiz reminder", remOff:"Off", remOn:"On", remAt:"at", remHint:"A daily nudge for the new challenge so your streak doesn't break.", remDenied:"Notifications are off for the app. Turn them on in your phone settings.", remSet:"Reminder set for {t}.", remTitle:"Your daily challenge is waiting", remStreak:"Your {n}-day streak is at risk — play today's quiz!", remNew:"10 questions, 15 seconds each. How much do you know today?",
   yearErr:"Enter a year from 1900 to {y}.", accT:"Account (optional)", accP:"Sign in with Google: your countries, trips and scores are kept in the cloud and move with you to a new phone.", accIn:"Sign in with Google", accInWait:"Signing in…", accInErr:"Sign-in failed. Check your connection and try again.", accEdit:"Edit profile", accOut:"Sign out", accFirst:"First name", accLast:"Last name", accSave:"Save", accCancel:"Cancel", accSaving:"Saving to the cloud…", accSaved:"Saved to the cloud · {t}", accErr:"Not saved to the cloud (offline?). Will retry.", accHello:"Signed in as {n}. Your data is kept in the cloud.", accOutDone:"Signed out. Your data stays on this phone.", accMerged:"Cloud data was merged with the data on this phone.", accLoaded:"Your data was loaded from the cloud.", accDel:"Delete account and cloud data", accDelQ:"Your account and all cloud copies will be permanently deleted. Data on this phone stays. This can't be undone.", accDelYes:"Delete permanently", accDelDone:"Account deleted.", accDelErr:"Couldn't delete. Check your connection and try again.", autoBk:"Automatic backup is on: Android keeps it in your Google account and restores it when you install the app on a new phone.", autoRestored:"Your data was restored from the automatic backup.", cmpClear:"Clear comparison",
-  stCaps:"capitals", stCityList:"Cities", dFrom:"From", dTo:"To", dErr:"The “To” date can’t be before the “From” date.", stDays:"Days travelling", stDaysTot:"Total days", stDaysLong:"Longest trip", stDaysAvg:"Average length", stDaysNone:"Add trip dates (from–to) in the Journal to see how many days you have spent travelling.", stBudDay:"Average per day", cost:"Cost", costPh:"e.g. 850", cur:"Currency", stampShare:"Share stamp", fileStamp:"travel-stamp.png", stBudget:"Travel budget", stBudNone:"Add the cost of your trips in the Journal to see your total budget here.", stBudTotal:"Total", stBudAvg:"Average per trip", stBudMax:"Most expensive", stBudYear:"Biggest year", stBudN:"Trips with a cost: {n}", stBudN2:"Trips with dates: {n}", budIn:"Show in", ratesApprox:"Approximate rates", ratesFrom:"Rates from {d}", ratesRefresh:"Update rates", ratesOk:"Rates updated.", ratesErr:"Couldn’t update rates. Check your connection.", tlTitle:"Map through the years", tlNone:"Add trip years in the Journal and watch your map fill up.", tlPlay:"Play", tlPause:"Pause", tlYear:"Year", tlNew:"new", tlNoYear:"without a year", stampStory:"My stamp",  stCityNone:"Add cities to your Journal and they'll show up here.",
+  stCaps:"capitals", stCityList:"Cities", dFrom:"From", dTo:"To", dErr:"The “To” date can’t be before the “From” date.", stDays:"Days travelling", stDaysTot:"Total days", stDaysLong:"Longest trip", stDaysAvg:"Average length", stDaysNone:"Add trip dates (from–to) in the Journal to see how many days you have spent travelling.", stBudDay:"Average per day", cost:"Cost", costPh:"e.g. 850", cur:"Currency", stampShare:"Share stamp", fileStamp:"travel-stamp.png", stBudget:"Travel budget", stBudNone:"Add the cost of your trips in the Journal to see your total budget here.", stBudTotal:"Total", stBudAvg:"Average per trip", stBudMax:"Most expensive", stBudYear:"Biggest year", stBudN:"Trips with a cost: {n}", stBudN2:"Trips with dates: {n}", budIn:"Show in", ratesApprox:"Approximate rates", ratesFrom:"Rates from {d}", ratesRefresh:"Update rates", ratesOk:"Rates updated.", ratesErr:"Couldn’t update rates. Check your connection.", tlTitle:"Map through the years", tlNone:"Add trip years in the Journal and watch your map fill up.", tlPlay:"Play", tlPause:"Pause", tlYear:"Year", tlNew:"new", tlNoYear:"without a year", tlShare:"Share map through the years", tlImgT:"My map through the years", tlImgSub:"{n} from {y0} to {y1}", tlFile:"map-through-the-years.png", spHead:"I’m planning a trip: {f} {c}, {d}.", spDaysH:"Day by day:", spPlacesH:"Places to visit:", spLink:"Full plan, with a map and import into the app: {l}", stampStory:"My stamp",  stCityNone:"Add cities to your Journal and they'll show up here.",
   wDanger:"Do not travel (travel advisory)", wRisk:"Reconsider travel (travel advisory)", wNote:"Suggestions leave out countries with a travel warning (as of November 2026).",
   mTitle:"This month", mText:"Countries on your wish list that are best to visit right now.", mNone:"None of the countries on your wish list are at their best this month.", mOther:"More countries at their best right now", privacy:"Privacy policy",
   qCap:"What is the capital of this country?", qCapRev:"Which country has this capital?", qRight:"Correct.", qWrong:"Not quite. Correct answer: {a}", qNext:"Next", qFinish:"See result",
@@ -3276,7 +3276,7 @@ function tlHTML(){
   if(tlYear==null || tlYear < d.min || tlYear > d.max) tlYear = d.max;
   return `<details class="yrs tl2 stfold" data-sec="st-tl" ${secOpen("st-tl") ? "open" : ""}><summary><h3>${t("tlTitle")}</h3><small>${d.min}–${d.max}</small></summary><canvas id="tlCv" width="640" height="${Math.round(640*VB0.h/VB0.w)}" role="img"></canvas>
     <div class="tlrow"><button type="button" class="savebtn" id="tlPlay" data-tlplay>${tlTimer ? t("tlPause") : t("tlPlay")}</button><b id="tlY">${tlYear}</b><span id="tlN" aria-live="polite" aria-atomic="true"></span></div>
-    <input type="range" id="tlR" min="${d.min}" max="${d.max}" step="1" value="${tlYear}" aria-label="${t("tlYear")}"><div class="tlax"><span>${d.min}</span><span>${d.max}</span></div></details>`;
+    <input type="range" id="tlR" min="${d.min}" max="${d.max}" step="1" value="${tlYear}" aria-label="${t("tlYear")}"><div class="tlax"><span>${d.min}</span><span>${d.max}</span></div>${downloads ? `<button type="button" class="savebtn" data-tlshare>📤 ${t("tlShare")}</button>` : ""}</details>`;
 }
 function tlDraw(){
   const cv = $("tlCv"); if(!cv || !VB0) return;
@@ -5437,7 +5437,7 @@ function dayPlanHTML(){
   const x = extraGet(); if(!x.next) return "";
   const days = (x.plan && x.plan.days) || [];
   const body = days.map((txt, i)=>`<div class="pday"><label for="pday${i}"><b>${fill(t("plDay"), {n:i+1})}</b> · ${esc(dayDate(x.next.date, i))}</label>
-      <textarea id="pday${i}" class="cmpin" data-pday="${i}" rows="2" maxlength="400" placeholder="${esc(t("plPh"))}">${esc(txt)}</textarea></div>`).join("");
+      <textarea id="pday${i}" class="cmpin" data-pday="${i}" rows="2" maxlength="400" placeholder="${esc(t("plPh"))}">${esc(txt)}</textarea>${pcOfDay(x, i + 1)}</div>`).join("");
   return `<details class="plsec" data-sec="days" ${secOpen("days") ? "open" : ""}><summary><span>🗓 ${t("plTitle")}</span><small>${days.length ? daysTxt(days.length) : t("plNone")}</small></summary>
     <div class="plbody">${days.length ? body : `<p class="secp">${t("plEmpty")}</p>`}
     <div class="nxrow">${days.length < PL_MAX ? `<button type="button" class="savebtn" data-pl="add">+ ${t("plAdd")}</button>` : ""}${days.length ? `<button type="button" class="link" data-pl="rm">${t("plRm")}</button>` : ""}</div>
@@ -5629,7 +5629,7 @@ document.addEventListener("click", e=>{
   const x = extraGet(); if(!x.next) return;
   if(x.plan) document.querySelectorAll("[data-pday]").forEach(ta=>{ const i = +ta.dataset.pday; if(i < x.plan.days.length) x.plan.days[i] = ta.value; });
   if(b.dataset.pl==="add"){ x.plan = x.plan || {days:[]}; x.plan.days.push(""); extraSet(x); renderPlan(); const ta = document.getElementById("pday" + (x.plan.days.length - 1)); if(ta) ta.focus(); return; }
-  if(b.dataset.pl==="rm"){ if(x.plan){ x.plan.days.pop(); if(!x.plan.days.length) delete x.plan; extraSet(x); renderPlan(); } return; }
+  if(b.dataset.pl==="rm"){ if(x.plan){ x.plan.days.pop(); const nd = x.plan.days.length; for(const pl of x.places || []) if(pl.d > nd) delete pl.d; if(pcDraft.d > nd) pcDraft.d = 0; if(!nd) delete x.plan; extraSet(x); renderPlan(); } return; }
   if(b.dataset.ex==="del"){ const ex = x.exp; if(ex){ ex.items.splice(+b.dataset.i, 1); extraSet(x); renderPlan(); } return; }
 });
 /* ---------- dokumenta: istek pasoša, lične karte i osiguranja (obaveštenje 30 i 7 dana ranije) ---------- */
@@ -5765,13 +5765,78 @@ function planInHTML(){
 async function sharePlan(){
   const x = extraGet(); if(!x.next) return;
   const code = await planCode(), c = BY_CODE[x.next.code];
-  const text = fill(t("spMsg"), {f:c.flag, c:c.name, d:nxDateTxt(x.next.date).replace(/\.$/, ""), l:CMP_URL + code});
+  const text = planText(x, c, CMP_URL + code);
   try{
     if(window.__nativeShareText){ await window.__nativeShareText(text, t("spTitle")); return; }
     if(navigator.share){ await navigator.share({text}); return; }
   }catch(e){ if(e && e.name==="AbortError") return; }
   try{ await navigator.clipboard.writeText(text); toast(t("spCopied")); }catch(e){ toast(t("spCopied")); }
 }
+// znamenitosti jednog dana, ispod teksta tog dana u planu
+function pcOfDay(x, d){
+  const l = (x.places || []).filter(p=>p.d===d); if(!l.length) return "";
+  return `<ul class="pdpl" aria-label="${esc(t("pcTitle"))}">${l.map(p=>`<li class="${p.v ? "ok" : ""}">${PC_ICON[p.c]} ${esc(p.n)}</li>`).join("")}</ul>`;
+}
+// plan kao čitljiv tekst (Viber, WhatsApp, poruka), sa linkom za ceo plan i uvoz
+function planText(x, c, link){
+  const lines = [fill(t("spHead"), {f:c.flag, c:c.name, d:nxDateTxt(x.next.date).replace(/\.$/, "")})];
+  const days = (x.plan && x.plan.days) || [], places = x.places || [];
+  const dl = days.map((txt, i)=>{
+    const pl = places.filter(p=>p.d===i + 1).map(p=>PC_ICON[p.c] + " " + p.n);
+    const body = [txt.replace(/\s+/g, " ").trim(), pl.join(", ")].filter(Boolean).join(" · ");
+    return body ? `${fill(t("plDay"), {n:i + 1})} (${dayDate(x.next.date, i)}): ${body}` : "";
+  }).filter(Boolean);
+  if(dl.length) lines.push("", t("spDaysH"), ...dl);
+  const free = places.filter(p=>!p.d || p.d > days.length);
+  if(free.length) lines.push("", t("spPlacesH"), ...free.map(p=>`${PC_ICON[p.c]} ${p.n}${p.a ? " (" + p.a + ")" : ""}`));
+  let text = lines.join("\n");
+  if(text.length > 3000) text = text.slice(0, 2990).replace(/\s+\S*$/, "") + " …";
+  return text + "\n\n" + fill(t("spLink"), {l:link});
+}
+// mapa kroz godine kao slika za mreže (1080×1350): do 6 malih mapa kroz vreme i nove države po godinama
+function tlPick(min, max){
+  const n = max - min + 1; if(n <= 6) return Array.from({length:n}, (_, i)=>min + i);
+  const out = new Set(); for(let i = 0; i < 6; i++) out.add(Math.round(min + (max - min) * i / 5));
+  return [...out];
+}
+async function tlShare(){
+  const d = tlData(); if(d.min==null || !VB0 || !downloads) return;
+  const btn = document.querySelector("[data-tlshare]"); if(btn) btn.disabled = true;
+  try{
+    if(!tlPaths){ tlPaths = []; for(const el of $("map").children){ if(el.tagName !== "path") continue; try{ tlPaths.push({code: el.dataset.code || "", cover: el.classList.contains("cover"), p: new Path2D(el.getAttribute("d"))}); }catch(e){} } }
+    const cs = getComputedStyle(document.documentElement), V = (n, f) => cs.getPropertyValue(n).trim() || f;
+    const col = {bg:V("--bg", "#0A1430"), surface:V("--surface", "#14213F"), ink:V("--ink", "#F3F6FB"), muted:V("--muted", "#A9B6CF"), been:V("--been", "#4A7A00"), land:V("--land", "#2A3A5C"), ocean:V("--ocean", "#16284A"), line:V("--line", "#2B3A5E")};
+    const CW = 1080, CH = 1350, PAD = 56, cv = document.createElement("canvas"); cv.width = CW; cv.height = CH;
+    const g = cv.getContext("2d"), F = (w, px) => `${w} ${px}px Manrope, system-ui, sans-serif`;
+    g.fillStyle = col.bg; g.fillRect(0, 0, CW, CH);
+    const on = (code, y) => code && isBeen(code) && (d.first[code] ? d.first[code] <= y : y === d.max);
+    const cnt = y => COUNTRIES.filter(c=>on(c.code, y)).length;
+    const nTot = cnt(d.max), en = lang==="en", word = n => en ? (n===1 ? "country" : "countries") : srPl(n, "država", "države", "država");
+    g.textBaseline = "alphabetic"; g.textAlign = "left";
+    g.fillStyle = col.ink; g.font = F(800, 64); g.fillText(t("tlImgT"), PAD, 120);
+    g.fillStyle = col.muted; g.font = F(600, 30); g.fillText(fill(t("tlImgSub"), {n:`${nTot} ${word(nTot)}`, y0:d.min, y1:d.max}), PAD, 168);
+    // mreža malih mapa 2×3
+    const years = tlPick(d.min, d.max), cols = 2, gap = 24, cw = (CW - PAD*2 - gap) / cols, mh = Math.round(cw * VB0.h / VB0.w), ch = mh + 64;
+    years.forEach((y, i)=>{
+      const x0 = PAD + (i % cols) * (cw + gap), y0 = 210 + Math.floor(i / cols) * (ch + gap);
+      g.save(); g.fillStyle = col.surface; g.beginPath(); g.roundRect(x0, y0, cw, ch, 20); g.fill();
+      g.beginPath(); g.roundRect(x0 + 12, y0 + 12, cw - 24, mh - 12, 12); g.clip(); g.fillStyle = col.ocean; g.fillRect(x0, y0, cw, mh + 12);
+      const sc = (cw - 24) / VB0.w; g.setTransform(sc, 0, 0, sc, x0 + 12 - VB0.x*sc, y0 + 12 - VB0.y*sc);
+      for(const o of tlPaths || []){ g.fillStyle = on(o.code, y) ? col.been : col.land; g.fill(o.p); }
+      g.restore();
+      const n = cnt(y);
+      g.fillStyle = col.ink; g.font = F(800, 30); g.fillText(String(y), x0 + 20, y0 + mh + 42);
+      g.textAlign = "right"; g.fillStyle = col.muted; g.font = F(600, 24); g.fillText(`${n} ${word(n)}`, x0 + cw - 20, y0 + mh + 42); g.textAlign = "left";
+    });
+    g.fillStyle = col.muted; g.font = F(700, 26); g.textAlign = "center"; g.fillText(t("storyFoot"), CW/2, CH - 56); g.textAlign = "left";
+    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    await downloads.save({filename: t("tlFile"), data: blob});
+  }catch(e){
+    const k = e && (e.code || (e.name==="AbortError" ? "declined" : ""));
+    if(k!=="declined") toast(k==="rate_limited" ? t("wait") : t("cantSave"), true);
+  }finally{ if(btn) btn.disabled = false; }
+}
+document.addEventListener("click", e=>{ if(e.target.closest && e.target.closest("[data-tlshare]")) tlShare(); });
 function openPlanLink(u){
   readPlan(u).then(p=>{
     if(!p){ toast(t("spBad"), true); return; }
