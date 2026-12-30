@@ -32,7 +32,7 @@ ok(await p.$('[data-nx=share]')!==null,'share button');
 await p.evaluate(()=>{navigator.share=undefined; navigator.clipboard.writeText=async t=>{window.__CB=t;};});
 await p.click('[data-nx=share]'); await p.waitForTimeout(500);
 const cb=await p.evaluate(()=>window.__CB||'');
-ok(/srdjan89np\.github\.io\/atlas-putovanja\/c\/#AT1\./.test(cb),'share text has link: '+cb.slice(0,120));
+ok(/atlas-putovanja\.web\.app\/c\/#AT1\./.test(cb),'share text has link: '+cb.slice(0,120));
 // promeni sledeće putovanje u Italiju pa otvori link
 await p.evaluate(()=>{localStorage.setItem('atlas-putovanja-v1-extra',JSON.stringify({next:{code:'IT',date:'2027-05-01'},pack:{items:[{t:'Kišobran',c:'other',ok:false}],tpl:[]}}));renderPlan();});
 await p.evaluate(l=>window.__atlasOpenUrl('atlasputovanja://c/'+l.split('#')[1]),cb); await p.waitForTimeout(800);

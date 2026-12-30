@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uporedi putovanja · Atlas putovanja</title>
+<meta name="theme-color" content="#0A1430">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Uporedi putovanja sa mnom · Atlas putovanja">
+<meta property="og:description" content="Otvori link u aplikaciji Atlas putovanja i vidi koje države su nam zajedničke.">
+<meta property="og:image" content="https://atlas-putovanja.web.app/img/og.jpg">
+<link rel="icon" href="/img/icon-192.png">
+<style>
+:root{--ink:#F3F6FB;--muted:#A9B6CF;--pop:#7FEAF5;--pop-ink:#03252E}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 50% 25%,#1B2E5C 0%,#0A1430 55%,#03060F 100%)}
+main{width:min(440px,100%);text-align:center}
+img.icon{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 30px rgb(0 0 0 / .4)}
+h1{font-size:28px;line-height:1.15;margin:20px 0 8px;letter-spacing:-.02em}
+p{color:var(--muted);line-height:1.5;margin:0 0 22px}
+a.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:800;text-decoration:none;margin:10px 0}
+a.primary{background:var(--pop);color:var(--pop-ink)}
+a.ghost{border:1px solid rgb(255 255 255 / .35);color:var(--ink)}
+code{display:block;word-break:break-all;background:rgb(255 255 255 / .08);border-radius:12px;padding:12px;font-size:12px;color:var(--muted);margin-top:18px}
+small{display:block;color:var(--muted);margin-top:14px}
+#plan{text-align:left;background:rgb(255 255 255 / .06);border:1px solid rgb(255 255 255 / .12);border-radius:18px;padding:16px 18px;margin:0 0 18px}
+#plan h2{font-size:18px;margin:0 0 4px}#plan .when{color:var(--muted);margin:0 0 12px;font-size:14px}
+#plan h3{font-size:14px;margin:14px 0 6px;color:var(--pop)}#plan ol,#plan ul{margin:0;padding-left:20px;line-height:1.5}#plan ol{list-style:none;padding-left:0}#plan li{margin:0 0 6px}
+#plan li small{display:inline;margin:0;font-size:13px}#plan a{color:var(--pop)}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="/img/icon-192.png" alt="">
+  <h1 id="h" data-sr="Prijatelj te poziva da uporedite putovanja" data-en="A friend wants to compare travels with you">Prijatelj te poziva da uporedite putovanja</h1>
+  <p id="p" data-sr="Otvori link u aplikaciji Atlas putovanja i vidi koje države su vam zajedničke, a koje ima samo jedno od vas." data-en="Open the link in the Travel Atlas app and see where you've both been — and where only one of you has.">Otvori link u aplikaciji Atlas putovanja i vidi koje države su vam zajedničke, a koje ima samo jedno od vas.</p>
+  <section id="plan" hidden aria-live="polite"></section>
+  <a class="btn primary" id="open" href="#" data-sr="Otvori u aplikaciji" data-en="Open in the app">Otvori u aplikaciji</a>
+  <a class="btn ghost" id="play" href="https://play.google.com/store/apps/details?id=rs.atlasputovanja.app" data-sr="Preuzmi sa Google Play" data-en="Get it on Google Play">Preuzmi sa Google Play</a>
+  <small data-sr="Nemaš aplikaciju? Instaliraj je, pa ponovo otvori ovaj link." data-en="Don't have the app? Install it, then open this link again.">Nemaš aplikaciju? Instaliraj je, pa ponovo otvori ovaj link.</small>
+  <code id="code" hidden></code>
+</main>
+<script>
+async function showPlan(code, en){
+  try{
+    var b = code.slice(4).replace(/-/g,"+").replace(/_/g,"/"); while(b.length % 4) b += "=";
+    var bin = atob(b), bytes = new Uint8Array(bin.length); for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if(code[2] === "1"){ if(!window.DecompressionStream) return; bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()); }
+    var o = JSON.parse(new TextDecoder().decode(bytes)); if(!o || !/^[A-Z]{2}$/.test(o.c || "") || !/^\d{4}-\d\d-\d\d$/.test(o.d || "")) return;
+    var L = en ? "en-GB" : "sr-Latn", country = o.c;
+    try{ country = new Intl.DisplayNames([L], {type:"region"}).of(o.c === "XK" ? "RS" : o.c) || o.c; }catch(e){}
+    var ymd = o.d.split("-").map(Number), start = new Date(ymd[0], ymd[1] - 1, ymd[2]);
+    var day = function(i){ var x = new Date(ymd[0], ymd[1] - 1, ymd[2] + i); return new Intl.DateTimeFormat(L, {weekday:"short", day:"numeric", month:"short"}).format(x); };
+    var ICON = {sight:"🏛", museum:"🖼", food:"🍽", nature:"🌳", beach:"🏖", fun:"🎡", shop:"🛍", other:"📍"};
+    var sec = document.getElementById("plan"); sec.textContent = "";
+    var el = function(tag, txt, parent){ var e = document.createElement(tag); if(txt != null) e.textContent = txt; (parent || sec).appendChild(e); return e; };
+    el("h2", country);
+    el("p", new Intl.DateTimeFormat(L, {day:"numeric", month:"long", year:"numeric"}).format(start), sec).className = "when";
+    var days = Array.isArray(o.p) ? o.p.slice(0, 30) : [], places = Array.isArray(o.z) ? o.z.slice(0, 100).filter(function(a){ return Array.isArray(a) && a[0]; }) : [];
+    var placeLi = function(a, ul){
+      var li = el("li", (ICON[a[1]] || "📍") + " " + String(a[0]).slice(0, 60), ul);
+      if(typeof a[3] === "number" && typeof a[4] === "number" && Math.abs(a[3]) <= 90 && Math.abs(a[4]) <= 180){ li.appendChild(document.createTextNode(" · ")); var m = document.createElement("a"); m.href = "https://www.google.com/maps/search/?api=1&query=" + a[3] + "," + a[4]; m.rel = "noopener"; m.target = "_blank"; m.textContent = en ? "map" : "mapa"; li.appendChild(m); }
+    };
+    if(days.length){
+      el("h3", en ? "Day by day" : "Plan po danima"); var ol = el("ol");
+      days.forEach(function(txt, i){
+        var li = el("li", null, ol), b = el("b", (en ? "Day " : "Dan ") + (i + 1), li); el("small", " · " + day(i), li);
+        if(String(txt || "").trim()) el("div", String(txt).slice(0, 400), li);
+        var mine = places.filter(function(a){ return +a[2] === i + 1; });
+        if(mine.length){ var ul = el("ul", null, li); mine.forEach(function(a){ placeLi(a, ul); }); }
+      });
+    }
+    var free = places.filter(function(a){ return !(+a[2] >= 1 && +a[2] <= days.length); });
+    if(free.length){ el("h3", en ? "Places to visit" : "Znamenitosti"); var ul2 = el("ul"); free.forEach(function(a){ placeLi(a, ul2); }); }
+    if(Array.isArray(o.k) && o.k.length) el("p", (en ? "Packing list: " : "Spisak za put: ") + o.k.length + (en ? " items (in the app)" : " stavki (u aplikaciji)"), sec).className = "when";
+    if(days.length || places.length || (o.k && o.k.length)) sec.hidden = false;
+  }catch(e){}
+}
+(function(){
+  var en = !/^sr|^hr|^bs|^sh/i.test(navigator.language || "");
+  if(en){ document.documentElement.lang = "en"; document.querySelectorAll("[data-en]").forEach(function(e){ e.textContent = e.getAttribute("data-en"); }); document.title = "Compare travels · Travel Atlas"; }
+  var m = decodeURIComponent(location.hash || "").match(/A(?:[PQ]1|T[01])\.[A-Za-z0-9_.-]+/);
+  var code = m ? m[0] : "";
+  var duel = code.indexOf("AQ1.") === 0, parts = code.split(".");
+  var name = "";
+  try{ var nb = /^AT/.test(code) ? "" : duel ? parts[5] : parts[2]; if(nb){ var b = nb.replace(/-/g,"+").replace(/_/g,"/"); while(b.length % 4) b += "="; name = decodeURIComponent(escape(atob(b))); } }catch(e){}
+  var h = document.getElementById("h"), p = document.getElementById("p");
+  var plan = /^AT[01]\./.test(code);
+  if(plan){
+    h.textContent = en ? "A travel buddy shared a trip plan with you" : "Saputnik deli plan puta sa tobom";
+    p.textContent = en ? "Here is the plan. Open the link in the Travel Atlas app to import it with one tap, with the packing list and reminders." : "Evo plana. Otvori link u aplikaciji Atlas putovanja i uvezi ga jednim dodirom, sa spiskom za put i podsetnicima.";
+    document.title = en ? "Trip plan · Travel Atlas" : "Plan puta · Atlas putovanja";
+    showPlan(code, en);
+  } else if(duel){
+    var pts = parseInt(parts[3], 10) || 0, who = name || (en ? "A friend" : "Prijatelj");
+    h.textContent = en ? who + " challenges you to a quiz duel" : who + " te izaziva na kviz duel";
+    p.textContent = en ? who + " scored " + pts + " points. Open the link in the Travel Atlas app, answer the same questions and see who wins." : who + " ima " + pts + " poena. Otvori link u aplikaciji Atlas putovanja, odgovori na ista pitanja i vidi ko je bolji.";
+    document.title = en ? "Quiz duel · Travel Atlas" : "Kviz duel · Atlas putovanja";
+  } else if(name){ h.textContent = en ? name + " wants to compare travels with you" : name + " te poziva da uporedite putovanja"; }
+  var play = "https://play.google.com/store/apps/details?id=rs.atlasputovanja.app";
+  var android = /Android/i.test(navigator.userAgent);
+  var open = document.getElementById("open");
+  if(code){
+    var c = document.getElementById("code"); c.textContent = code; c.hidden = android || plan;
+    open.href = android ? "intent://c/" + code + "#Intent;scheme=atlasputovanja;package=rs.atlasputovanja.app;S.browser_fallback_url=" + encodeURIComponent(play) + ";end" : "atlasputovanja://c/" + code;
+    if(android && !plan) setTimeout(function(){ location.href = open.href; }, 300);
+  } else { open.href = play; }
+})();
+</script>
+</body>
+</html>

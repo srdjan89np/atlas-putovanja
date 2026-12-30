@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas putovanja: mapa sveta</title>
+<meta name="description" content="Označi posećene države na mapi sveta, vodi dnevnik putovanja i planiraj sledeće putovanje.">
+<meta property="og:title" content="Atlas putovanja: mapa sveta">
+<meta property="og:description" content="Mapa posećenih država, dnevnik putovanja i plan za sledeće putovanje.">
+<meta property="og:image" content="https://atlas-putovanja.web.app/img/og.jpg">
+<link rel="icon" href="/img/icon-192.png">
+<style>
+:root{color-scheme:dark;--ink:#E6EEFA;--muted:#93A3BE;--pop:#7FEAF5}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 0%,#16294A,#070D1C);color:var(--ink);font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+main{max-width:420px}img{width:96px;height:96px;border-radius:24px}h1{font-size:26px;margin:16px 0 8px}p{color:var(--muted);margin:0 0 22px}
+a.btn{display:block;padding:14px 18px;border-radius:999px;background:var(--pop);color:#03252E;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <img src="/img/icon-192.png" alt="">
+  <h1 id="t">Atlas putovanja</h1>
+  <p id="d">Označi posećene države na mapi sveta, vodi dnevnik putovanja i planiraj sledeće putovanje.</p>
+  <a class="btn" id="b" href="https://play.google.com/store/apps/details?id=rs.atlasputovanja.app">Preuzmi sa Google Play</a>
+</main>
+<script>
+if(!/^(sr|hr|bs|sh|cnr|me)\b/i.test(navigator.language || "")){ document.documentElement.lang = "en"; document.title = "Travel Atlas: world map";
+  document.getElementById("t").textContent = "Travel Atlas"; document.getElementById("d").textContent = "Mark the countries you have visited on a world map, keep a travel journal and plan your next trip."; document.getElementById("b").textContent = "Get it on Google Play"; }
+</script>
+</body>
+</html>

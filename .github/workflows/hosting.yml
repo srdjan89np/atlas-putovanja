@@ -1,0 +1,31 @@
+# Firebase Hosting: https://atlas-putovanja.web.app (linkovi za plan puta i poređenje sa prijateljem).
+# Objavljuje folder web/ kad se on promeni na main grani, ili ručno (Run workflow).
+# Tajna FIREBASE_SERVICE_ACCOUNT = JSON ključ servisnog naloga iz Firebase konzole
+# (Project settings → Service accounts → Generate new private key); unosi je vlasnik repozitorijuma.
+name: Firebase Hosting
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "firebase.json", ".github/workflows/hosting.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hosting
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Provera tajne
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then echo "::error::Nedostaje tajna FIREBASE_SERVICE_ACCOUNT"; exit 1; fi
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: atlas-putovanja
+          channelId: live

@@ -17,7 +17,7 @@ ok(L==='sr'?/^Planiram put: .* Japan, /.test(lines[0]):/^I’m planning a trip: 
 ok((L==='sr'?/Dan 1 \(.*\): Dolazak, Šinjuku · 🍽 Ichiran ramen/:/Day 1 \(.*\): Dolazak, Šinjuku · 🍽 Ichiran ramen/).test(txt),'day 1 line');
 ok((L==='sr'?/Dan 3 \(.*\): 🏛 Senso-ji/:/Day 3 \(.*\): 🏛 Senso-ji/).test(txt),'empty day text with place');
 ok(/🖼 Ghibli Museum \(Mitaka, Japan\)/.test(txt),'free place listed');
-ok(/https:\/\/srdjan89np\.github\.io\/atlas-putovanja\/c\/#AT1\./.test(lines[lines.length-1]),'link last');
+ok(/https:\/\/atlas-putovanja\.web\.app\/c\/#AT1\./.test(lines[lines.length-1]),'link last');
 // deljenje šalje taj tekst
 const sent=await p.evaluate(async()=>{let got=null;window.__nativeShareText=async(t)=>{got=t;};await sharePlan();delete window.__nativeShareText;return got;});
 ok(sent===txt,'sharePlan sends readable text');
@@ -27,13 +27,13 @@ const pl=await p.evaluate(()=>extraGet().places.map(x=>x.d||0));
 ok(pl.join()==='1,2,0,0','remove day clears day on places '+pl.join());
 // web stranica za prijatelja bez aplikacije
 const code=await p.evaluate(()=>planCode());
-const html=fs.readFileSync(path.join(__dirname,'..','docs','c','index.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'..','web','c','index.html'),'utf8');
 const w=await b.newContext({locale:L==='sr'?'sr-Latn-RS':'en-GB',userAgent:'Mozilla/5.0 (X11; Linux x86_64) Chrome/130'});
-await w.route(/^https?:\/\/(?!srdjan89np\.github\.io)/,r=>r.abort());
-await w.route(/srdjan89np\.github\.io\/atlas-putovanja\/c\//,r=>r.fulfill({contentType:'text/html; charset=utf-8',body:html}));
-await w.route(/srdjan89np\.github\.io\/atlas-putovanja\/img\//,r=>r.fulfill({status:404,body:''}));
+await w.route(/^https?:\/\/(?!atlas-putovanja\.web\.app)/,r=>r.abort());
+await w.route(/atlas-putovanja\.web\.app\/c\//,r=>r.fulfill({contentType:'text/html; charset=utf-8',body:html}));
+await w.route(/atlas-putovanja\.web\.app\/img\//,r=>r.fulfill({status:404,body:''}));
 const wp=await w.newPage();const werr=[];wp.on('pageerror',e=>werr.push(e.message));
-await wp.goto('https://srdjan89np.github.io/atlas-putovanja/c/#'+code);await wp.waitForTimeout(800);
+await wp.goto('https://atlas-putovanja.web.app/c/#'+code);await wp.waitForTimeout(800);
 const pt=await wp.$eval('#plan',e=>e.hidden?'':e.innerText);
 ok(/Japan/.test(pt)&&/Ichiran ramen/.test(pt)&&/Imperial Palace/.test(pt)&&/Ghibli Museum/.test(pt)&&/Senso-ji/.test(pt),'web page shows plan: '+pt.replace(/\n/g,' | ').slice(0,200));
 ok((L==='sr'?/Plan po danima/:/Day by day/).test(pt)&&(L==='sr'?/Dan 1/:/Day 1/).test(pt),'web page day headers');
@@ -42,7 +42,7 @@ ok(ml.length===2&&ml.every(h=>/google\.com\/maps\/search/.test(h)),'web map link
 ok(werr.length===0,'web no errors '+werr.join('|'));
 // XSS: naziv sa HTML-om ostaje tekst
 await p.evaluate(()=>{const x=extraGet();x.places.push({n:'<img src=x onerror=alert(1)>',c:'other'});extraSet(x);});
-const code2=await p.evaluate(()=>planCode());await wp.goto('about:blank');await wp.goto('https://srdjan89np.github.io/atlas-putovanja/c/#'+code2);await wp.waitForTimeout(600);
+const code2=await p.evaluate(()=>planCode());await wp.goto('about:blank');await wp.goto('https://atlas-putovanja.web.app/c/#'+code2);await wp.waitForTimeout(600);
 ok(await wp.$('#plan img')===null&&/<img src=x/.test(await wp.$eval('#plan',e=>e.innerText)),'web escapes names');
 await wp.screenshot({path:path.join(OUT,'plan-web-'+L+'.png'),fullPage:true});await w.close();
 // mapa kroz godine: slika
