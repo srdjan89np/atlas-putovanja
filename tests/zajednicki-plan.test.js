@@ -66,6 +66,10 @@ ok(DB[id].members.join()==='U1'&&!(await B.p.evaluate(()=>extraGet().shared))&&(
 // vlasnik prestaje da deli
 await A.p.click('[data-sh=leave]');await A.p.waitForTimeout(800);
 ok(!DB[id]&&!(await A.p.evaluate(()=>extraGet().shared)),'owner stops sharing (doc deleted)');
+// odjava dok je plan uključen: poruka da se prijavi, bez slanja
+await A.p.evaluate(()=>{const x=extraGet();x.shared={id:'Ab3dEf6hIj9kLm2nOp5q',role:'owner',owner:'U1',upd:1,members:['U1','U2'],names:{U1:'S',U2:'A'}};localStorage.setItem('atlas-putovanja-v1-extra',JSON.stringify(x));acc={};renderPlan();});await A.p.waitForTimeout(200);
+ok(await A.p.$('.shcard:not(.on) [data-sh=login]')!==null && await A.p.$('.shcard.on')===null,'signed out with shared plan: sign-in card');
+await A.p.evaluate(()=>{const x=extraGet();delete x.shared;localStorage.setItem('atlas-putovanja-v1-extra',JSON.stringify(x));});
 // bez naloga: poruka da se prijavi
 await A.p.evaluate(()=>{acc={};renderPlan();});await A.p.waitForTimeout(200);
 ok(await A.p.$('.shcard [data-sh=login]')!==null,'logged out: sign-in hint');
