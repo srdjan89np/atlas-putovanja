@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Lični podaci: samo vlasnik naloga
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Zajednički plan puta: vide ga i menjaju samo članovi (najviše 10).
+    // Ko ima link (nasumična oznaka od 20 znakova) može samo da doda sebe u članove.
+    match /trips/{id} {
+      function signed() { return request.auth != null; }
+      function member() { return signed() && request.auth.uid in resource.data.members; }
+      function okSize() { return request.resource.data.members.size() <= 10 && request.resource.data.data.size() < 300000; }
+      allow read: if member();
+      allow create: if signed() && id.size() == 20
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members == [request.auth.uid]
+        && request.resource.data.data is string && okSize();
+      allow update: if signed() && request.resource.data.owner == resource.data.owner && okSize() && (
+          // član menja plan ili napušta plan (vlasnik ostaje)
+          (member() && resource.data.owner in request.resource.data.members
+             && request.resource.data.members.toSet().difference(resource.data.members.toSet()).size() == 0
+             && (request.auth.uid == resource.data.owner
+                 || resource.data.members.toSet().difference(request.resource.data.members.toSet()).hasOnly([request.auth.uid])))
+          // pridruživanje preko linka: dodaje samo sebe, plan se ne menja
+          || (!(request.auth.uid in resource.data.members)
+             && request.resource.data.members.toSet() == resource.data.members.toSet().union([request.auth.uid].toSet())
+             && request.resource.data.data == resource.data.data
+             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'names', 'updated']))
+        );
+      allow delete: if signed() && request.auth.uid == resource.data.owner;
+    }
+  }
+}

@@ -177,16 +177,24 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-
 .ach{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0 0 8px}
 .ach h2{font-family:var(--f-display);font-weight:700;font-size:18px;margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .ach h2 em{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:500}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.badge{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;padding:9px 11px;border-radius:10px;border:1px dashed var(--line);color:var(--muted)}
-.badge .seal{grid-row:1/3;width:38px;height:38px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px dashed var(--line);font-family:var(--f-mono);font-size:10.5px;line-height:1.05;font-variant-numeric:tabular-nums;flex:none}
-.badge .seal i{font-style:normal}
-.badge .seal i + i{font-size:9px;opacity:.75;border-top:1px solid currentColor;padding-top:1px;margin-top:1px}
-.badge b{font-size:13.5px;color:var(--ink);line-height:1.2}
-.badge small{font-size:11.5px;line-height:1.3}
-.badge.on{border:1px solid var(--been);background:var(--been-soft)}
-.badge.on .seal{border:0;background:var(--been);color:var(--on-accent)}
-.badge.on .seal svg{width:15px;height:15px}
+.achlvl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin:0 0 12px}
+.achlvl b{font-size:15px;color:var(--ink)}.achlvl small{display:block;color:var(--muted);font-size:12.5px;margin:1px 0 7px}
+.lvring{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--been) calc(var(--p)*1%),var(--line) 0)}.lvring b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--surface);font-size:19px}
+.lvbar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.lvbar i{display:block;height:100%;border-radius:9px;background:var(--been)}
+.achf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.achf button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}.achf button[aria-pressed="true"]{background:var(--been);border-color:var(--been);color:var(--on-accent)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 8px}
+.badge{display:grid;justify-items:center;text-align:center;gap:2px;padding:2px 2px 4px;color:var(--muted);position:relative}
+.badge .medal{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;margin-bottom:5px;position:relative}
+.badge .medal span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:27px;line-height:1}
+.badge.off .medal span{background:var(--surface);border:1.5px dashed var(--line);filter:grayscale(1);opacity:.55}
+.badge.go .medal{background:conic-gradient(var(--been) calc(var(--p)*1%),var(--line) 0)}.badge.go .medal span{background:var(--surface);width:58px;height:58px;filter:grayscale(.6)}
+.badge.on .medal span{width:66px;height:66px;box-shadow:inset 0 -4px 8px rgb(0 0 0 / .18),inset 0 3px 6px rgb(255 255 255 / .45),0 3px 10px rgb(0 0 0 / .18)}
+.badge.m-b .medal span{background:radial-gradient(circle at 35% 30%,#F3C39A,#C77B45 60%,#8E4F25)}
+.badge.m-s .medal span{background:radial-gradient(circle at 35% 30%,#FFFFFF,#C9D1DC 60%,#8C97A6)}
+.badge.m-g .medal span{background:radial-gradient(circle at 35% 30%,#FFF1A8,#F2BE3A 60%,#B9831A)}
+.badge b{font-size:13px;color:var(--ink);line-height:1.2}
+.badge small{font-size:11.5px;line-height:1.25;font-variant-numeric:tabular-nums}
+.badge.on small{color:var(--ink);font-weight:600}
 
 .journal{display:grid;gap:10px;margin:2px 0 8px;padding:12px 14px;border-radius:10px;border:1px solid var(--been);background:var(--been-soft)}
 .journal .jh{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--been-ink);font-weight:500}
@@ -584,7 +592,6 @@ ul.list,.tl,.backup,.st,.yrs,.pick,.qmode,.emptyp,.daily{border-radius:20px}
 .btn{border-radius:12px}
 .savebtn,.yhead .yshare{border-radius:12px}
 .chip{border-radius:999px}
-.badge{border-radius:16px}
 .sortsel,.jadd select,.cmpin{border-radius:12px}
 .zoom button{border-radius:12px}
 .onb-card{border-radius:26px}
@@ -809,23 +816,10 @@ li.grp{margin-top:4px}
 .grpb[aria-expanded="true"]{background:var(--accent-soft);color:var(--ink)}
 .grpb .gbar{width:72px;height:8px;border-radius:8px}
 li.grp + li.c{margin-top:2px}
-/* dostignuća: 2 u redu */
-.badges{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.badge{grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;padding:12px;border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:0 1px 2px rgb(0 0 0 / .04),0 4px 14px rgb(0 0 0 / .04);color:var(--muted)}
-.badge .seal{grid-row:1/3;width:46px;height:46px;font-size:12px}
-.badge b{font-size:14.5px;font-weight:800}
-.badge.on{background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--muted);box-shadow:inset 4px 0 0 var(--been),0 4px 14px rgb(0 0 0 / .04)}
-.badge{gap:2px 10px;padding:12px 10px 12px 12px}
-.badge .seal{width:40px;height:40px}
-.badge{align-content:center;grid-template-rows:auto auto}
-.badge b{align-self:end}
-.badge small{align-self:start}
-.badge b{font-size:14px}
-.badge small{font-size:12px}
-.badge:not(.on) b{color:var(--muted)}
+/* dostignuća: medalje */
 .badge b,.badge small{min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
 /* krupna slova na telefonu (Android veličina fonta): dostignuća u jednoj koloni */
-body.bigtext .badges{grid-template-columns:minmax(0,1fr)}
+body.bigtext .badges{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
 
 .name strong{overflow-wrap:normal;word-break:normal;hyphens:auto}
 li.c{gap:10px;padding-right:10px}
@@ -948,6 +942,8 @@ html.has-native p.nat-only{display:flex!important}
 .pk-more,.pk-clear{margin-top:8px;min-height:40px}
 .pk-add{display:flex;gap:8px;margin-top:10px}.pk-add input{flex:1;min-width:0}
 .pk-done{margin:10px 0 0;font-weight:700;color:var(--accent)}
+.shcard{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 14px}.shcard p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}.shcard.on{border-color:var(--accent)}.shinv{border:2px solid var(--accent);background:var(--accent-soft)}
+.acc-new{display:grid;gap:2px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:13.5px}.acc-new span{color:var(--ink)}.acc-new .link{justify-self:start}
 .vt{display:grid;gap:6px;margin:4px 0 10px}.vth{font-size:12.5px;font-weight:700;color:var(--muted)}
 .vtrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.vtb{display:grid;justify-items:center;gap:2px;min-height:56px;padding:6px 4px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12.5px;font-weight:700;line-height:1.2;text-align:center}
 .vtb span{font-size:18px}.vtb[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft)}
@@ -1269,6 +1265,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
   </section>
   <section class="ach" data-mt="ach" data-i18n-aria="ach" aria-label="Dostignuća">
     <h2><span data-i18n="ach">Dostignuća</span> <em id="achCount"></em></h2>
+    <div id="achLvl"></div>
+    <div class="achf" id="achF" role="group" data-i18n-aria="ach" aria-label="Dostignuća"></div>
     <div class="badges" id="badges"></div>
   </section>
 
@@ -1392,7 +1390,7 @@ const T = {
  sr:{eyebrow:"195 država · ISO 3166", title:"Atlas putovanja", visited:"posećeno", ofWorld:"država sveta", onWish:"na listi želja",
   worldMap:"Mapa sveta", mapAria:"Mapa sveta sa označenim državama", loadingMap:"Učitavanje mape…", mapFail:"Mapa trenutno ne može da se učita. Lista ispod radi normalno.",
   zoomIn:"Uvećaj", zoomOut:"Umanji", zoomAll:"Cela mapa", been:"Posećeno", want:"Želim", all:"Sve", hint:"Dodirni državu na mapi da je označiš.", share:"Podeli mapu",
-  contsAria:"Napredak po kontinentima", ach:"Dostignuća", unlocked:"otključano", searchPh:"Pretraži državu ili kod (npr. JP)", searchAria:"Pretraga država", filterAria:"Filter po statusu",
+  contsAria:"Napredak po kontinentima", ach:"Dostignuća", unlocked:"otključano", achLv:"Nivo {n}", achLvN:["Početnik","Turista","Putnik","Avanturista","Istraživač","Moreplovac","Svetski putnik","Ambasador","Globus","Legenda"], achLvNext:"{p} / {q} poena do nivoa {n}", achLvTop:"Najviši nivo. Svaka čast!", achF_all:"Sve", achF_c:"Države", achF_t:"Gradovi", achF_q:"Kviz", achM_b:"bronza", achM_s:"srebro", achM_g:"zlato", searchPh:"Pretraži državu ili kod (npr. JP)", searchAria:"Pretraga država", filterAria:"Filter po statusu",
   emptyWant:"Lista želja je prazna. Označi zvezdicom države koje želiš da posetiš.", emptyBeen:"Još nema posećenih država. Označi kvačicom gde si već bio.", emptySearch:"Nijedna država ne odgovara pretrazi.",
   moreInfo:"Više informacija", wantVisit:"Želim da posetim", visitedL:"Posećeno",
   fCap:"Glavni grad", fPop:"Stanovništvo", fArea:"Površina", fDens:"Gustina", fCur:"Valuta", fLang:"Jezik", fTel:"Pozivni broj", fSide:"Saobraćaj",
@@ -1447,7 +1445,7 @@ const T = {
   cmpQr:"QR kod", cmpJump:"Uporedi", shareBtn:"Podeli", shareMenuAria:"Šta želiš da podeliš?", shareFlatS:"ravna mapa sveta, slika za objavu", shareGlobeS:"globus kako ga sada vidiš", shareStoryS:"9:16 za Instagram ili WhatsApp status", geoBtn:"📷 Pronađi države iz slika", geoBusy:"Čitam lokaciju sa slika…", geoNone:"Na izabranim slikama nema lokacije iz država sa mape.", geoNoGps:"Izabrane slike nemaju lokaciju. Uključi lokaciju u kameri ili dozvoli aplikaciji pristup lokaciji u slikama.", geoFound:"Pronađeno: {n} na {p} sa lokacijom.", geoAdded:"Nove države na mapi: {c}. Novih putovanja u Dnevniku: {t}.", geoUndo:"Poništi", geoUndone:"Uvoz je poništen.", geoErr:"Slike nije moguće pročitati. Pokušaj ponovo.", routeAria:"Ruta putovanja: {l}", qpT:"Koje države su već iza tebe?", natOnly:"Radi u Android aplikaciji.", meTabs:"Delovi stranice Ja", meStats:"Statistika", cmpInvite:"Pozovi prijatelja", cmpMore:"Imaš kod od prijatelja ili ti treba tvoj kod?", jEmptyT:"Ovako izgleda tvoj dnevnik", a11yMap:"Mapa sveta: posećeno {b} od 195 država ({p}%), na listi želja je {w}.", a11yList:"Posećene: {c}.", a11yMore:" i još {n}", a11yHow:"Države možeš da označiš i preko liste ispod mape ili dugmeta Brzo označi države.", yrOpenT:"Tvoja {y}", yrOpenS:"Godišnji pregled tvojih putovanja", yrHello:"Godišnji pregled", yrIntro:"Ovako je izgledala tvoja godina na putu. Dodirni desno za dalje.", yrCountriesK:"Posećene države", yrFresh:"od toga {n} prvi put", yrNoFresh:"sve su ti već bile poznate", yrTripsK:"Putovanja", yrCities:"i {n} gradova", yrContsK:"Kontinenti", yrTotal:"Ukupno posećeno: {n} država, {p}% sveta.", yrQuizK:"Dana u kvizu", yrQuizS:"Znanje o svetu raste.", yrMapK:"Tvoja mapa {y}.", yrShare:"Podeli kao priču", yrStoryK:"MOJA GODINA NA PUTU", yrStC:"država", yrStN:"novih", yrStT:"putovanja", yrStG:"gradova", yrFile:"moja-{y}-putovanja.png", wishT:"Predlog sa liste želja", wishHint:"Prvog u mesecu javi koje države sa liste želja je tada najlepše posetiti.", wishTitle:"Gde ovog meseca? 🌍", wishBody:"Sada je idealno vreme za: {c}.", wishMore:" i još {n}", wishSet:"Predlog sa liste želja je uključen.", qpP:"Dodirni države koje želiš da označiš kao posećene. Uvek možeš da dodaš još kasnije.", qpSearch:"Pretraži državu", qpDone:"Gotovo", qpClose:"Izađi", qpOpen:"Brzo označi države", qpCount:"Posećeno: {n}", qpNone:"Nema takve države.", cmpQrHint:"Neka prijatelj skenira kod kamerom telefona.", cmpOpened:"Prijateljeva mapa je otvorena — pogledaj poređenje.", cmpMapAria:"Mapa poređenja", cmpLegBoth:"oboje", cmpLegMe:"samo ti", cmpLegThem:"samo {f}",
   remT:"Podsetnik za dnevni kviz", remOff:"Isključen", remOn:"Uključen", remAt:"u", remHint:"Svakog dana te podseti na novi izazov i da ne prekineš niz.", remDenied:"Obaveštenja su isključena za aplikaciju. Uključi ih u podešavanjima telefona.", remSet:"Podsetnik je uključen u {t}.", remTitle:"Dnevni izazov te čeka", remStreak:"Niz od {n} dana je u opasnosti — odigraj današnji kviz!", remNew:"10 pitanja, 15 sekundi za svako. Koliko znaš danas?",
   yearErr:"Upiši godinu od 1900. do {y}.", accT:"Nalog (neobavezno)", accP:"Prijavi se Google nalogom: tvoje države, putovanja i rezultati čuvaju se u oblaku i prenose na novi telefon.", accIn:"Prijavi se preko Google-a", accInWait:"Prijavljivanje…", accInErr:"Prijava nije uspela. Proveri internet i pokušaj ponovo.", accEdit:"Izmeni profil", accOut:"Odjavi se", accFirst:"Ime", accLast:"Prezime", accSave:"Sačuvaj", accCancel:"Otkaži", accSaving:"Čuvanje u oblaku…", accSaved:"Sačuvano u oblaku · {t}", accErr:"Nije sačuvano u oblaku (nema interneta?). Pokušaću ponovo.", accHello:"Prijavljen nalog: {n}. Podaci se čuvaju u oblaku.", accOutDone:"Odjava je uspela. Podaci ostaju na ovom telefonu.", accMerged:"Podaci iz oblaka su spojeni sa podacima na telefonu.", accLoaded:"Podaci su preuzeti iz oblaka.", accDel:"Obriši nalog i podatke iz oblaka", accDelQ:"Nalog i sve kopije u oblaku biće trajno obrisani. Podaci na ovom telefonu ostaju. Ovo se ne može poništiti.", accDelYes:"Obriši trajno", accDelDone:"Nalog je obrisan.", accDelErr:"Brisanje nije uspelo. Proveri internet i pokušaj ponovo.", autoBk:"Automatska rezervna kopija je uključena: Android je čuva na tvom Google nalogu i vraća je kad instaliraš aplikaciju na novom telefonu.", autoRestored:"Podaci su vraćeni iz automatske rezervne kopije.", cmpClear:"Ukloni poređenje",
-  stCaps:"prestonica", stCityList:"Gradovi", dFrom:"Od", dTo:"Do", dErr:"Datum „Do“ ne može biti pre datuma „Od“.", stDays:"Dani na putovanjima", stDaysTot:"Ukupno dana", stDaysLong:"Najduže putovanje", stDaysAvg:"Prosečno trajanje", stDaysNone:"Upiši datume putovanja (od–do) u Dnevnik i ovde ćeš videti koliko si dana proveo na putu.", stBudDay:"Prosek po danu", cost:"Trošak", costPh:"npr. 850", cur:"Valuta", stampShare:"Podeli pečat", fileStamp:"pecat-putovanja.png", stBudget:"Budžet putovanja", stBudNone:"Upiši trošak putovanja u Dnevnik i ovde ćeš videti ukupan budžet.", stBudTotal:"Ukupno", stBudAvg:"Prosek po putovanju", stBudMax:"Najskuplje", stBudYear:"Najviše potrošeno", stBudN:"Putovanja sa troškom: {n}", stBudN2:"Putovanja sa datumima: {n}", budIn:"Prikaži u", ratesApprox:"Približan kurs", ratesFrom:"Kurs od {d}", ratesRefresh:"Osveži kurs", ratesOk:"Kurs je osvežen.", ratesErr:"Kurs nije osvežen. Proveri internet.", tlTitle:"Mapa kroz godine", tlNone:"Upiši godine putovanja u Dnevnik i gledaj kako se tvoja mapa puni.", tlPlay:"Pusti", tlPause:"Pauza", tlYear:"Godina", tlNew:"nove", tlNoYear:"bez upisane godine", spMe:"Ja", spTitle2:"Ko putuje", spAdd:"Dodaj", spAddPh:"Ime saputnika", spRm:"Ukloni", spHint:"Dodaj saputnike da bi aplikacija izračunala ko kome koliko duguje.", spPaid:"Ko je platio", spPaidBy:"plaća: {n}", spEach:"Deli se na {n}: {v} po osobi.", spWho:"Ko kome duguje", spEven:"Svi su platili jednako, niko nikome ne duguje.", spShare:"Pošalji obračun", spTxtHead:"Troškovi puta: {f} {c}", spTxtTot:"Ukupno {v}, deli se na {n}: {e} po osobi.", spDup:"To ime je već na listi (najviše 10 saputnika).", vtTitle:"Vrsta posete", vt_trip:"Putovanje", vt_live:"Život ovde", vt_transit:"Samo presedanje", vtTransitNote:"Presedanje se ne broji u posećene države i na mapi je samo isprekidan obris.", vtStatsT:"Vrsta posete", vtStBeen:"Putovanja", vtStTransit:"Samo presedanja", vtStNote:"Dodirni državu da presedanje pretvoriš u putovanje.", tlShare:"Podeli mapu kroz godine", posterT:"Poster za štampu", posterS:"PDF za A4, A3 ili 50×70 cm", posterHead:"Moj svet", posterStyle:"Stil", posterSize:"Veličina (položeno)", pst_paper:"Papir", pst_dark:"Tamni", pst_water:"Akvarel", posterSave:"Sačuvaj PDF za štampu", posterNote:"Visoka rezolucija, spremno za štampariju.", posterFile:"atlas-poster", tlImgT:"Moja mapa kroz godine", tlImgSub:"{n} od {y0} do {y1}", tlFile:"mapa-kroz-godine.png", spHead:"Planiram put: {f} {c}, {d}.", spDaysH:"Plan po danima:", spPlacesH:"Znamenitosti:", spLink:"Ceo plan, sa mapom i uvozom u aplikaciju: {l}", stampStory:"Moj pečat",  stCityNone:"Upiši gradove u Dnevnik i ovde će se pojaviti.",
+  stCaps:"prestonica", stCityList:"Gradovi", dFrom:"Od", dTo:"Do", dErr:"Datum „Do“ ne može biti pre datuma „Od“.", stDays:"Dani na putovanjima", stDaysTot:"Ukupno dana", stDaysLong:"Najduže putovanje", stDaysAvg:"Prosečno trajanje", stDaysNone:"Upiši datume putovanja (od–do) u Dnevnik i ovde ćeš videti koliko si dana proveo na putu.", stBudDay:"Prosek po danu", cost:"Trošak", costPh:"npr. 850", cur:"Valuta", stampShare:"Podeli pečat", fileStamp:"pecat-putovanja.png", stBudget:"Budžet putovanja", stBudNone:"Upiši trošak putovanja u Dnevnik i ovde ćeš videti ukupan budžet.", stBudTotal:"Ukupno", stBudAvg:"Prosek po putovanju", stBudMax:"Najskuplje", stBudYear:"Najviše potrošeno", stBudN:"Putovanja sa troškom: {n}", stBudN2:"Putovanja sa datumima: {n}", budIn:"Prikaži u", ratesApprox:"Približan kurs", ratesFrom:"Kurs od {d}", ratesRefresh:"Osveži kurs", ratesOk:"Kurs je osvežen.", ratesErr:"Kurs nije osvežen. Proveri internet.", tlTitle:"Mapa kroz godine", tlNone:"Upiši godine putovanja u Dnevnik i gledaj kako se tvoja mapa puni.", tlPlay:"Pusti", tlPause:"Pauza", tlYear:"Godina", tlNew:"nove", tlNoYear:"bez upisane godine", spMe:"Ja", spTitle2:"Ko putuje", spAdd:"Dodaj", spAddPh:"Ime saputnika", spRm:"Ukloni", spHint:"Dodaj saputnike da bi aplikacija izračunala ko kome koliko duguje.", spPaid:"Ko je platio", spPaidBy:"plaća: {n}", spEach:"Deli se na {n}: {v} po osobi.", spWho:"Ko kome duguje", spEven:"Svi su platili jednako, niko nikome ne duguje.", spShare:"Pošalji obračun", spTxtHead:"Troškovi puta: {f} {c}", spTxtTot:"Ukupno {v}, deli se na {n}: {e} po osobi.", spDup:"To ime je već na listi (najviše 10 saputnika).", vtTitle:"Vrsta posete", vt_trip:"Putovanje", vt_live:"Život ovde", vt_transit:"Samo presedanje", vtTransitNote:"Presedanje se ne broji u posećene države i na mapi je samo isprekidan obris.", vtStatsT:"Vrsta posete", vtStBeen:"Putovanja", vtStTransit:"Samo presedanja", vtStNote:"Dodirni državu da presedanje pretvoriš u putovanje.", shTitle:"Zajednički plan", shP:"Pozovi do {n} saputnika: svi vide i uređuju isti plan po danima, znamenitosti, spisak za put i troškove.", shPLogin:"Prijavi se Google nalogom (Ja → Podešavanja) i pozovi do {n} saputnika da zajedno uređujete ovaj plan.", shCreate:"Napravi zajednički plan", shGoLogin:"Prijavi se", shOn:"Zajednički plan je uključen", shWho:"Saputnici ({n} od {m}):", shNote:"Izmene se šalju svima automatski. Kad dvoje menja isto u isto vreme, važi poslednja izmena.", shInvite:"Pozovi saputnike", shPull:"Osveži", shLeave:"Napusti plan", shStop:"Prestani da deliš", shInvT:"Poziv u zajednički plan", shInvP:"Saputnik te poziva da zajedno uređujete plan puta.", shInvReplace:"Saputnik te poziva da zajedno uređujete plan puta. Tvoj trenutni plan biće zamenjen zajedničkim.", shInvLogin:"Za zajednički plan prijavi se Google nalogom, pa ponovo otvori link ili dodirni Pridruži se.", shJoin:"Pridruži se", shDecline:"Ne sada", shJoined:"Sada si u zajedničkom planu.", shFull:"Plan je pun (najviše 10 saputnika) ili poziv više ne važi.", shGone:"Zajednički plan više ne postoji.", shRemoved:"Više nisi u ovom zajedničkom planu.", shLeft:"Više nisi u zajedničkom planu. Kopija plana ostaje kod tebe.", shErr:"Ne mogu da se povežem. Proveri internet i pokušaj ponovo.", shDenied:"Zajednički plan trenutno nije dostupan.", shUpdated:"Nova izmena zajedničkog plana: {n}.", shInviteTxt:"Hajde da zajedno planiramo put: {f} {c}. Otvori link u aplikaciji Atlas putovanja: {l}", shLoginInfo:"Novo: u Planu možeš da napraviš zajednički plan sa saputnicima.", shAccInfo:"Napravi plan puta koji zajedno uređuje do {n} saputnika.", shToPlan:"Otvori Plan", tlShare:"Podeli mapu kroz godine", posterT:"Poster za štampu", posterS:"PDF za A4, A3 ili 50×70 cm", posterHead:"Moj svet", posterStyle:"Stil", posterSize:"Veličina (položeno)", pst_paper:"Papir", pst_dark:"Tamni", pst_water:"Akvarel", posterSave:"Sačuvaj PDF za štampu", posterNote:"Visoka rezolucija, spremno za štampariju.", posterFile:"atlas-poster", tlImgT:"Moja mapa kroz godine", tlImgSub:"{n} od {y0} do {y1}", tlFile:"mapa-kroz-godine.png", spHead:"Planiram put: {f} {c}, {d}.", spDaysH:"Plan po danima:", spPlacesH:"Znamenitosti:", spLink:"Ceo plan, sa mapom i uvozom u aplikaciju: {l}", stampStory:"Moj pečat",  stCityNone:"Upiši gradove u Dnevnik i ovde će se pojaviti.",
   wDanger:"Ne putovati (savet za putovanja)", wRisk:"Preispitajte putovanje (savet za putovanja)", wNote:"Predlozi ne obuhvataju države sa upozorenjem za putovanja (stanje: novembar 2026).",
   mTitle:"Ovog meseca", mText:"Države sa tvoje liste želja kojima je ovo najbolje vreme za posetu.", mNone:"Nijednoj državi sa tvoje liste želja ovo nije najbolje vreme za posetu.", mOther:"Još država kojima je ovo najbolje vreme", privacy:"Politika privatnosti",
   qCap:"Koji je glavni grad ove države?", qCapRev:"Kojoj državi je ovo glavni grad?", qRight:"Tačno.", qWrong:"Netačno. Tačan odgovor: {a}", qNext:"Dalje", qFinish:"Rezultat",
@@ -1467,7 +1465,7 @@ const T = {
  en:{eyebrow:"195 countries · ISO 3166", title:"Travel Atlas", visited:"visited", ofWorld:"of all countries", onWish:"on wish list",
   worldMap:"World map", mapAria:"World map with marked countries", loadingMap:"Loading map…", mapFail:"The map can't load right now. The list below still works.",
   zoomIn:"Zoom in", zoomOut:"Zoom out", zoomAll:"Whole map", been:"Visited", want:"Want to go", all:"All", hint:"Tap a country on the map to mark it.", share:"Share map",
-  contsAria:"Progress by continent", ach:"Achievements", unlocked:"unlocked", searchPh:"Search a country or code (e.g. JP)", searchAria:"Search countries", filterAria:"Filter by status",
+  contsAria:"Progress by continent", ach:"Achievements", unlocked:"unlocked", achLv:"Level {n}", achLvN:["Beginner","Tourist","Traveller","Adventurer","Explorer","Seafarer","Globetrotter","Ambassador","Globe","Legend"], achLvNext:"{p} / {q} points to level {n}", achLvTop:"Top level. Well done!", achF_all:"All", achF_c:"Countries", achF_t:"Cities", achF_q:"Quiz", achM_b:"bronze", achM_s:"silver", achM_g:"gold", searchPh:"Search a country or code (e.g. JP)", searchAria:"Search countries", filterAria:"Filter by status",
   emptyWant:"Your wish list is empty. Star the countries you want to visit.", emptyBeen:"No visited countries yet. Tick the ones you've been to.", emptySearch:"No country matches your search.",
   moreInfo:"More info", wantVisit:"Want to visit", visitedL:"Visited",
   fCap:"Capital", fPop:"Population", fArea:"Area", fDens:"Density", fCur:"Currency", fLang:"Language", fTel:"Calling code", fSide:"Driving",
@@ -1522,7 +1520,7 @@ const T = {
   cmpQr:"QR code", cmpJump:"Compare", shareBtn:"Share", shareMenuAria:"What would you like to share?", shareFlatS:"flat world map, image for a post", shareGlobeS:"the globe as you see it now", shareStoryS:"9:16 for Instagram or WhatsApp status", geoBtn:"📷 Find countries from photos", geoBusy:"Reading locations from photos…", geoNone:"None of the selected photos has a location in a country on the map.", geoNoGps:"The selected photos have no location. Turn on location in the camera, or allow the app to access photo locations.", geoFound:"Found {n} in {p} with a location.", geoAdded:"New countries on the map: {c}. New trips in the Journal: {t}.", geoUndo:"Undo", geoUndone:"The import was undone.", geoErr:"The photos couldn't be read. Please try again.", routeAria:"Trip route: {l}", qpT:"Where have you been?", natOnly:"Works in the Android app.", meTabs:"Sections of the Me page", meStats:"Stats", cmpInvite:"Invite a friend", cmpMore:"Have a friend\'s code or need yours?", jEmptyT:"This is what your journal looks like", a11yMap:"World map: you have visited {b} of 195 countries ({p}%), {w} are on your wish list.", a11yList:"Visited: {c}.", a11yMore:" and {n} more", a11yHow:"You can also mark countries with the list below the map or the Quick-mark countries button.", yrOpenT:"Your {y}", yrOpenS:"Your year of travel in review", yrHello:"Year in review", yrIntro:"Here is what your year on the road looked like. Tap right to continue.", yrCountriesK:"Countries you visited", yrFresh:"{n} of them for the first time", yrNoFresh:"you had been to all of them before", yrTripsK:"Trips", yrCities:"and {n} cities", yrContsK:"Continents", yrTotal:"In total you have visited {n} countries, {p}% of the world.", yrQuizK:"Days of quiz", yrQuizS:"Your world knowledge is growing.", yrMapK:"Your {y} map", yrShare:"Share as a story", yrStoryK:"MY YEAR OF TRAVEL", yrStC:"countries", yrStN:"new", yrStT:"trips", yrStG:"cities", yrFile:"my-{y}-travels.png", wishT:"Wish-list suggestion", wishHint:"On the 1st of each month, see which wish-list countries are best to visit then.", wishTitle:"Where to this month? 🌍", wishBody:"Now is a great time for: {c}.", wishMore:" and {n} more", wishSet:"Wish-list suggestion is on.", qpP:"Tap the countries you\'ve visited. You can always add more later.", qpSearch:"Search for a country", qpDone:"Done", qpClose:"Close", qpOpen:"Quick-mark countries", qpCount:"Visited: {n}", qpNone:"No such country.", cmpQrHint:"Let your friend scan it with their phone camera.", cmpOpened:"Your friend's map is open — see the comparison.", cmpMapAria:"Comparison map", cmpLegBoth:"both", cmpLegMe:"only you", cmpLegThem:"only {f}",
   remT:"Daily quiz reminder", remOff:"Off", remOn:"On", remAt:"at", remHint:"A daily nudge for the new challenge so your streak doesn't break.", remDenied:"Notifications are off for the app. Turn them on in your phone settings.", remSet:"Reminder set for {t}.", remTitle:"Your daily challenge is waiting", remStreak:"Your {n}-day streak is at risk — play today's quiz!", remNew:"10 questions, 15 seconds each. How much do you know today?",
   yearErr:"Enter a year from 1900 to {y}.", accT:"Account (optional)", accP:"Sign in with Google: your countries, trips and scores are kept in the cloud and move with you to a new phone.", accIn:"Sign in with Google", accInWait:"Signing in…", accInErr:"Sign-in failed. Check your connection and try again.", accEdit:"Edit profile", accOut:"Sign out", accFirst:"First name", accLast:"Last name", accSave:"Save", accCancel:"Cancel", accSaving:"Saving to the cloud…", accSaved:"Saved to the cloud · {t}", accErr:"Not saved to the cloud (offline?). Will retry.", accHello:"Signed in as {n}. Your data is kept in the cloud.", accOutDone:"Signed out. Your data stays on this phone.", accMerged:"Cloud data was merged with the data on this phone.", accLoaded:"Your data was loaded from the cloud.", accDel:"Delete account and cloud data", accDelQ:"Your account and all cloud copies will be permanently deleted. Data on this phone stays. This can't be undone.", accDelYes:"Delete permanently", accDelDone:"Account deleted.", accDelErr:"Couldn't delete. Check your connection and try again.", autoBk:"Automatic backup is on: Android keeps it in your Google account and restores it when you install the app on a new phone.", autoRestored:"Your data was restored from the automatic backup.", cmpClear:"Clear comparison",
-  stCaps:"capitals", stCityList:"Cities", dFrom:"From", dTo:"To", dErr:"The “To” date can’t be before the “From” date.", stDays:"Days travelling", stDaysTot:"Total days", stDaysLong:"Longest trip", stDaysAvg:"Average length", stDaysNone:"Add trip dates (from–to) in the Journal to see how many days you have spent travelling.", stBudDay:"Average per day", cost:"Cost", costPh:"e.g. 850", cur:"Currency", stampShare:"Share stamp", fileStamp:"travel-stamp.png", stBudget:"Travel budget", stBudNone:"Add the cost of your trips in the Journal to see your total budget here.", stBudTotal:"Total", stBudAvg:"Average per trip", stBudMax:"Most expensive", stBudYear:"Biggest year", stBudN:"Trips with a cost: {n}", stBudN2:"Trips with dates: {n}", budIn:"Show in", ratesApprox:"Approximate rates", ratesFrom:"Rates from {d}", ratesRefresh:"Update rates", ratesOk:"Rates updated.", ratesErr:"Couldn’t update rates. Check your connection.", tlTitle:"Map through the years", tlNone:"Add trip years in the Journal and watch your map fill up.", tlPlay:"Play", tlPause:"Pause", tlYear:"Year", tlNew:"new", tlNoYear:"without a year", spMe:"Me", spTitle2:"Who’s travelling", spAdd:"Add", spAddPh:"Travel buddy’s name", spRm:"Remove", spHint:"Add your travel buddies and the app works out who owes whom.", spPaid:"Who paid", spPaidBy:"paid by {n}", spEach:"Split between {n}: {v} each.", spWho:"Who owes whom", spEven:"Everyone paid the same, nobody owes anything.", spShare:"Send the breakdown", spTxtHead:"Trip costs: {f} {c}", spTxtTot:"Total {v}, split between {n}: {e} each.", spDup:"That name is already on the list (up to 10 buddies).", vtTitle:"Type of visit", vt_trip:"Trip", vt_live:"Lived here", vt_transit:"Layover only", vtTransitNote:"Layovers don\u2019t count as visited countries and show only as a dashed outline on the map.", vtStatsT:"Type of visit", vtStBeen:"Trips", vtStTransit:"Layovers only", vtStNote:"Tap a country to turn a layover into a trip.", tlShare:"Share map through the years", posterT:"Print poster", posterS:"PDF for A4, A3 or 50×70 cm", posterHead:"My world", posterStyle:"Style", posterSize:"Size (landscape)", pst_paper:"Paper", pst_dark:"Dark", pst_water:"Watercolour", posterSave:"Save print-ready PDF", posterNote:"High resolution, ready for a print shop.", posterFile:"atlas-poster", tlImgT:"My map through the years", tlImgSub:"{n} from {y0} to {y1}", tlFile:"map-through-the-years.png", spHead:"I’m planning a trip: {f} {c}, {d}.", spDaysH:"Day by day:", spPlacesH:"Places to visit:", spLink:"Full plan, with a map and import into the app: {l}", stampStory:"My stamp",  stCityNone:"Add cities to your Journal and they'll show up here.",
+  stCaps:"capitals", stCityList:"Cities", dFrom:"From", dTo:"To", dErr:"The “To” date can’t be before the “From” date.", stDays:"Days travelling", stDaysTot:"Total days", stDaysLong:"Longest trip", stDaysAvg:"Average length", stDaysNone:"Add trip dates (from–to) in the Journal to see how many days you have spent travelling.", stBudDay:"Average per day", cost:"Cost", costPh:"e.g. 850", cur:"Currency", stampShare:"Share stamp", fileStamp:"travel-stamp.png", stBudget:"Travel budget", stBudNone:"Add the cost of your trips in the Journal to see your total budget here.", stBudTotal:"Total", stBudAvg:"Average per trip", stBudMax:"Most expensive", stBudYear:"Biggest year", stBudN:"Trips with a cost: {n}", stBudN2:"Trips with dates: {n}", budIn:"Show in", ratesApprox:"Approximate rates", ratesFrom:"Rates from {d}", ratesRefresh:"Update rates", ratesOk:"Rates updated.", ratesErr:"Couldn’t update rates. Check your connection.", tlTitle:"Map through the years", tlNone:"Add trip years in the Journal and watch your map fill up.", tlPlay:"Play", tlPause:"Pause", tlYear:"Year", tlNew:"new", tlNoYear:"without a year", spMe:"Me", spTitle2:"Who’s travelling", spAdd:"Add", spAddPh:"Travel buddy’s name", spRm:"Remove", spHint:"Add your travel buddies and the app works out who owes whom.", spPaid:"Who paid", spPaidBy:"paid by {n}", spEach:"Split between {n}: {v} each.", spWho:"Who owes whom", spEven:"Everyone paid the same, nobody owes anything.", spShare:"Send the breakdown", spTxtHead:"Trip costs: {f} {c}", spTxtTot:"Total {v}, split between {n}: {e} each.", spDup:"That name is already on the list (up to 10 buddies).", vtTitle:"Type of visit", vt_trip:"Trip", vt_live:"Lived here", vt_transit:"Layover only", vtTransitNote:"Layovers don\u2019t count as visited countries and show only as a dashed outline on the map.", vtStatsT:"Type of visit", vtStBeen:"Trips", vtStTransit:"Layovers only", vtStNote:"Tap a country to turn a layover into a trip.", shTitle:"Shared plan", shP:"Invite up to {n} travel buddies: everyone sees and edits the same day-by-day plan, places, packing list and costs.", shPLogin:"Sign in with Google (Me → Settings) and invite up to {n} travel buddies to edit this plan together.", shCreate:"Create a shared plan", shGoLogin:"Sign in", shOn:"Shared plan is on", shWho:"Travel buddies ({n} of {m}):", shNote:"Changes are sent to everyone automatically. If two people change the same thing at once, the last change wins.", shInvite:"Invite travel buddies", shPull:"Refresh", shLeave:"Leave the plan", shStop:"Stop sharing", shInvT:"Invitation to a shared plan", shInvP:"A travel buddy invites you to edit a trip plan together.", shInvReplace:"A travel buddy invites you to edit a trip plan together. Your current plan will be replaced by the shared one.", shInvLogin:"To join a shared plan, sign in with Google, then open the link again or tap Join.", shJoin:"Join", shDecline:"Not now", shJoined:"You joined the shared plan.", shFull:"The plan is full (up to 10 buddies) or the invitation is no longer valid.", shGone:"The shared plan no longer exists.", shRemoved:"You are no longer in this shared plan.", shLeft:"You left the shared plan. You keep a copy of the plan.", shErr:"Can\u2019t connect. Check your internet and try again.", shDenied:"Shared plans aren\u2019t available right now.", shUpdated:"{n} changed the shared plan.", shInviteTxt:"Let\u2019s plan the trip together: {f} {c}. Open the link in the Travel Atlas app: {l}", shLoginInfo:"New: in Plan you can create a shared plan with your travel buddies.", shAccInfo:"Create a trip plan that up to {n} travel buddies edit together.", shToPlan:"Open Plan", tlShare:"Share map through the years", posterT:"Print poster", posterS:"PDF for A4, A3 or 50×70 cm", posterHead:"My world", posterStyle:"Style", posterSize:"Size (landscape)", pst_paper:"Paper", pst_dark:"Dark", pst_water:"Watercolour", posterSave:"Save print-ready PDF", posterNote:"High resolution, ready for a print shop.", posterFile:"atlas-poster", tlImgT:"My map through the years", tlImgSub:"{n} from {y0} to {y1}", tlFile:"map-through-the-years.png", spHead:"I’m planning a trip: {f} {c}, {d}.", spDaysH:"Day by day:", spPlacesH:"Places to visit:", spLink:"Full plan, with a map and import into the app: {l}", stampStory:"My stamp",  stCityNone:"Add cities to your Journal and they'll show up here.",
   wDanger:"Do not travel (travel advisory)", wRisk:"Reconsider travel (travel advisory)", wNote:"Suggestions leave out countries with a travel warning (as of November 2026).",
   mTitle:"This month", mText:"Countries on your wish list that are best to visit right now.", mNone:"None of the countries on your wish list are at their best this month.", mOther:"More countries at their best right now", privacy:"Privacy policy",
   qCap:"What is the capital of this country?", qCapRev:"Which country has this capital?", qRight:"Correct.", qWrong:"Not quite. Correct answer: {a}", qNext:"Next", qFinish:"See result",
@@ -2543,7 +2541,7 @@ function renderPlan(){
   const wish = COUNTRIES.filter(c=>isWant(c.code)).sort((a,b)=>(prio[b.code]||0)-(prio[a.code]||0));
   const mon = new Date().getMonth()+1;
   const monName = new Intl.DateTimeFormat(lang==="en" ? "en-GB" : "sr-Latn", {month:"long"}).format(new Date(2024, mon-1, 15));
-  let html = `<h1 class="ptitle">${t("planTitle")}</h1>${planInHTML()}${nextCardHTML()}${flightHTML()}${dayPlanHTML()}${placesHTML()}${expHTML()}${packHTML()}${docsHTML()}<h2 class="sech">${t("mTitle")} <span class="mname">· ${esc(monName)}</span></h2>`;
+  let html = `<h1 class="ptitle">${t("planTitle")}</h1>${shHTML()}${planInHTML()}${nextCardHTML()}${flightHTML()}${dayPlanHTML()}${placesHTML()}${expHTML()}${packHTML()}${docsHTML()}<h2 class="sech">${t("mTitle")} <span class="mname">· ${esc(monName)}</span></h2>`;
   const now = wish.filter(c=>bestIn(c.code, mon));
   html += `<p class="secp">${now.length ? t("mText") : t("mNone")}</p>`;
   if(now.length) html += `<ul class="list plist">` + now.map(c=>`<li class="prow">
@@ -2930,20 +2928,20 @@ function setPage(name){
 }
 
 const ACH = [
-  {t:"Prvi pečat", d:"Prva posećena država", te:"First stamp", de:"First country visited", n:1},
-  {t:"Putnik", d:"10 posećenih država", te:"Traveller", de:"10 countries visited", n:10},
-  {t:"Svetski putnik", d:"25 posećenih država", te:"Globetrotter", de:"25 countries visited", n:25},
-  {t:"Istraživač", d:"50 posećenih država", te:"Explorer", de:"50 countries visited", n:50},
-  {t:"Klub 100", d:"100 posećenih država", te:"Club 100", de:"100 countries visited", n:100},
-  {t:"Legenda", d:"Svih 195 država sveta", te:"Legend", de:"All 195 countries", n:195},
-  {t:"Svi kontinenti", d:"Bar jedna država na svakom kontinentu", te:"All continents", de:"At least one country on every continent", conts:true},
-  {t:"Ceo kontinent", d:"Sve države jednog kontinenta", te:"Whole continent", de:"Every country on one continent", full:true},
-  {t:"Oko Mediterana", d:"10 mediteranskih država", te:"Around the Mediterranean", de:"10 Mediterranean countries", set:"ES FR MC IT MT SI HR BA ME AL GR TR CY SY LB IL PS EG LY TN DZ MA", n:10},
-  {t:"Ostrvljanin", d:"5 ostrvskih država", te:"Islander", de:"5 island nations", set:"IS IE GB MT CY JP PH ID SG LK MV BH NZ FJ KI MH FM NR PW WS SB TO TV VU PG TL MG MU SC KM CV ST AG BS BB CU DM DO GD HT JM KN LC VC TT", n:5},
-  {t:"Gradski putnik", d:"25 gradova u dnevniku", te:"City hopper", de:"25 cities in your journal", city:"all", n:25},
-  {t:"Prestonice", d:"10 glavnih gradova", te:"Capitals", de:"10 capital cities", city:"cap", n:10},
-  {t:"Bez greške", d:"Kviz sa svih 10 tačnih odgovora", te:"Flawless", de:"A quiz with all 10 answers right", quiz:"perfect", n:1},
-  {t:"Munjevit", d:"1.600 poena u jednom kvizu", te:"Lightning", de:"1,600 points in one quiz", quiz:"pts", n:1600},
+  {t:"Prvi pečat", ic:"🌍", m:"b", g:"c", d:"Prva posećena država", te:"First stamp", de:"First country visited", n:1},
+  {t:"Putnik", ic:"🧳", m:"b", g:"c", d:"10 posećenih država", te:"Traveller", de:"10 countries visited", n:10},
+  {t:"Svetski putnik", ic:"🌐", m:"s", g:"c", d:"25 posećenih država", te:"Globetrotter", de:"25 countries visited", n:25},
+  {t:"Istraživač", ic:"🧭", m:"g", g:"c", d:"50 posećenih država", te:"Explorer", de:"50 countries visited", n:50},
+  {t:"Klub 100", ic:"🏆", m:"g", g:"c", d:"100 posećenih država", te:"Club 100", de:"100 countries visited", n:100},
+  {t:"Legenda", ic:"👑", m:"g", g:"c", d:"Svih 195 država sveta", te:"Legend", de:"All 195 countries", n:195},
+  {t:"Svi kontinenti", ic:"🗺️", m:"s", g:"c", d:"Bar jedna država na svakom kontinentu", te:"All continents", de:"At least one country on every continent", conts:true},
+  {t:"Ceo kontinent", ic:"⛰️", m:"g", g:"c", d:"Sve države jednog kontinenta", te:"Whole continent", de:"Every country on one continent", full:true},
+  {t:"Oko Mediterana", ic:"🌊", m:"s", g:"c", d:"10 mediteranskih država", te:"Around the Mediterranean", de:"10 Mediterranean countries", set:"ES FR MC IT MT SI HR BA ME AL GR TR CY SY LB IL PS EG LY TN DZ MA", n:10},
+  {t:"Ostrvljanin", ic:"🏝️", m:"b", g:"c", d:"5 ostrvskih država", te:"Islander", de:"5 island nations", set:"IS IE GB MT CY JP PH ID SG LK MV BH NZ FJ KI MH FM NR PW WS SB TO TV VU PG TL MG MU SC KM CV ST AG BS BB CU DM DO GD HT JM KN LC VC TT", n:5},
+  {t:"Gradski putnik", ic:"🏙️", m:"s", g:"t", d:"25 gradova u dnevniku", te:"City hopper", de:"25 cities in your journal", city:"all", n:25},
+  {t:"Prestonice", ic:"🏛️", m:"b", g:"t", d:"10 glavnih gradova", te:"Capitals", de:"10 capital cities", city:"cap", n:10},
+  {t:"Bez greške", ic:"🎯", m:"s", g:"q", d:"Kviz sa svih 10 tačnih odgovora", te:"Flawless", de:"A quiz with all 10 answers right", quiz:"perfect", n:1},
+  {t:"Munjevit", ic:"⚡", m:"g", g:"q", d:"1.600 poena u jednom kvizu", te:"Lightning", de:"1,600 points in one quiz", quiz:"pts", n:1600},
 ];
 function achState(){
   const been = COUNTRIES.filter(c=>isBeen(c.code));
@@ -3082,6 +3080,7 @@ function cmpMapSVG(both, me, them, f){
 // Otvoren link prijatelja (iz aplikacije ili sa veba): sačuvaj kod i prikaži poređenje
 function openFriendLink(url){
   let u = String(url||""); try{ u = decodeURIComponent(u); }catch(e){ /* pokvaren link: koristi ga takav kakav je */ }
+  if(shOpenInvite(u)) return true;
   if(PLAN_RE.test(u)) return openPlanLink(u);
   const du = readDuel(u); if(du){ openDuel(du); return true; }
   const fr = readCode(u); if(!fr) return false;
@@ -3329,15 +3328,35 @@ function tlPlay(){
   tlTimer = setInterval(()=>{ const rr = $("tlR"); if(!rr || !rr.offsetParent){ tlStop(); return; } if(tlYear >= +rr.max){ tlStop(); return; } tlYear++; rr.value = tlYear; tlDraw(); }, 700);
 }
 document.addEventListener("input", e=>{ if(e.target && e.target.id==="budCur"){ try{ localStorage.setItem("atlas-budcur", e.target.value); }catch(er){} renderAch(); const s2 = $("budCur"); if(s2) s2.focus(); return; } if(e.target && e.target.id==="tlR"){ tlStop(); tlYear = +e.target.value; tlDraw(); } });
+const ACH_F = ["all", "c", "t", "q"], ACH_XP = {b:100, s:250, g:500};
+let achF = "all";
+function fmtN(n){ return (+n || 0).toLocaleString(lang==="en" ? "en-US" : "sr-Latn-RS"); }
+// Poeni: 20 po posećenoj državi, 5 po gradu iz dnevnika i bonus za svaku medalju. Svaki sledeći nivo traži 150 poena više.
+function achLevel(st){
+  let xp = COUNTRIES.filter(c=>isBeen(c.code)).length * 20 + (typeof visitedCities==="function" ? visitedCities().length * 5 : 0);
+  for(const x of st) if(x.done) xp += ACH_XP[x.a.m] || 0;
+  let n = 1, base = 0, step = 150;
+  while(xp >= base + step && n < 20){ base += step; n++; step += 150; }
+  const top = n >= 20, next = base + step;
+  return {n, xp, next, top, pct: top ? 100 : Math.round((xp - base) / step * 100)};
+}
+document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-achf]"); if(!b) return; achF = b.dataset.achf; renderAch(); const nb = document.querySelector(`[data-achf="${achF}"]`); if(nb) nb.focus(); });
 function renderAch(){
   renderStatsPage(); tlDraw(); mapA11y(); if(typeof yrUpdateEntry==="function") yrUpdateEntry(); if(document.getElementById("cmpRes") && typeof $ === "function") renderCompare();
   const st = achState(); let on = 0;
   const now = new Set(st.filter(x=>x.done).map(x=>x.a.t));
   if(announce && achKnown){ const fresh = st.filter(x=>x.done && !achKnown.has(x.a.t)); if(fresh.length) toast(t("achToast") + ": " + fresh.map(x=>lang==="en" ? x.a.te : x.a.t).join(", ")); }
   achKnown = now; announce = false;
+  const lv = achLevel(st), f = ACH_F.includes(achF) ? achF : "all";
+  $("achLvl").innerHTML = `<div class="achlvl"><span class="lvring" style="--p:${lv.pct}"><b>${lv.n}</b></span><div><b>${fill(t("achLv"), {n: lv.n})} · ${esc(t("achLvN")[Math.min(lv.n, t("achLvN").length) - 1])}</b><small>${lv.top ? t("achLvTop") : fill(t("achLvNext"), {p: fmtN(lv.xp), q: fmtN(lv.next), n: lv.n + 1})}</small><span class="lvbar"><i style="width:${lv.pct}%"></i></span></div></div>`;
+  $("achF").innerHTML = ACH_F.map(k=>`<button type="button" data-achf="${k}" aria-pressed="${k===f}">${t("achF_" + k)}</button>`).join("");
   $("badges").innerHTML = st.map(({a, have, need, done})=>{
     if(done) on++;
-    return `<div class="badge ${done?"on":""}"><span class="seal">${done ? ICON.been : `<i>${Math.min(have,need)}</i><i>${need}</i>`}</span><b>${lang==="en" ? a.te : a.t}</b><small>${a.full && a.dd ? a.dd : (lang==="en" ? a.de : a.d)}</small></div>`;
+    if(f !== "all" && a.g !== f) return "";
+    const pct = Math.round(Math.min(have, need) / need * 100), cls = done ? "on m-" + a.m : have > 0 ? "go" : "off";
+    const sub = done ? (a.full && a.dd ? a.dd : t("achM_" + a.m)) : `${fmtN(Math.min(have, need))}/${fmtN(need)}`;
+    const desc = a.full && a.dd && !done ? a.dd : (lang==="en" ? a.de : a.d);
+    return `<div class="badge ${cls}" title="${esc(desc)}"><span class="medal" style="--p:${pct}" aria-hidden="true"><span>${a.ic}</span></span><b>${lang==="en" ? a.te : a.t}</b><small>${esc(sub)}</small><span class="vh">${esc(desc)}${done ? "" : ", " + pct + "%"}</span></div>`;
   }).join("");
   $("achCount").textContent = `${on}/${ACH.length} ${t("unlocked")}`;
 }
@@ -5398,6 +5417,11 @@ function normExtra(x){
     if(dc && typeof dc==="object"){ const d = {}; for(const k of DOC_KEYS) if(/^\d{4}-\d\d-\d\d$/.test(dc[k]||"")) d[k] = dc[k]; if(Object.keys(d).length) o.docs = d; }
     const fl = normFlight(x.flight); if(fl) o.flight = fl;
     if(Array.isArray(x.places)){ const l = x.places.slice(0, PC_MAX).map(normPlace).filter(Boolean); if(l.length) o.places = l; }
+    const sh = x.shared; if(sh && typeof sh==="object" && /^[A-Za-z0-9]{20}$/.test(sh.id || "") && x.next){ const o2 = {id: sh.id, role: sh.role==="owner" ? "owner" : "member", upd: Math.max(0, Math.round(+sh.upd || 0))};
+      if(typeof sh.owner==="string" && sh.owner.length < 129) o2.owner = sh.owner;
+      if(Array.isArray(sh.members)) o2.members = sh.members.filter(u=>typeof u==="string" && u.length < 129).slice(0, 10);
+      if(sh.names && typeof sh.names==="object"){ o2.names = {}; for(const [k, v] of Object.entries(sh.names).slice(0, 10)) if(typeof k==="string" && k.length < 129) o2.names[k] = String(v || "").slice(0, 30); }
+      o.shared = o2; }
     if(x.vt && typeof x.vt==="object"){ const v = {}; for(const [k, val] of Object.entries(x.vt)) if(BY_CODE[k] && (val==="live" || val==="transit")) v[k] = val; if(Object.keys(v).length) o.vt = v; }
   }
   return o;
@@ -5422,7 +5446,7 @@ function extraGet(){
     return demoExtra(w, d); }
   try{ return normExtra(JSON.parse(localStorage.getItem(XKEY) || "{}")); }catch(e){ return {}; }
 }
-function extraSet(x){ if(DEMO){ toast(t("demoS")); return; } try{ localStorage.setItem(XKEY, JSON.stringify(normExtra(x))); }catch(e){} autoBackup(); setTimeout(widgetSync, 300); }
+function extraSet(x){ if(DEMO){ toast(t("demoS")); return; } try{ localStorage.setItem(XKEY, JSON.stringify(normExtra(x))); }catch(e){} autoBackup(); setTimeout(widgetSync, 300); if(typeof shQueue==="function") shQueue(); }
 function daysTo(date){ const [y,m,d] = date.split("-").map(Number), a = new Date(y, m-1, d), n = new Date(); n.setHours(0,0,0,0); return Math.round((a - n)/864e5); }
 const dayWord = n => lang==="en" ? (n===1 ? "day" : "days") : srPl(n, "dan", "dana", "dana");
 function nxDateTxt(date){ const [y,m,d] = date.split("-").map(Number); return new Intl.DateTimeFormat(lang==="en" ? "en-GB" : "sr-Latn", {weekday:"short", day:"numeric", month:"short", year:"numeric"}).format(new Date(y, m-1, d)); }
@@ -6187,6 +6211,136 @@ function vtStatsHTML(){
     + (tr.length ? `<div class="vtlist">${tr.map(c=>`<button type="button" class="vtc" data-vt="trip" data-code="${c}">${BY_CODE[c].flag} ${esc(BY_CODE[c].name)}</button>`).join("")}</div><small class="ppnote">${t("vtStNote")}</small>` : "") + `</div>`;
 }
 document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("[data-vt]"); if(!b) return; e.stopPropagation(); setVt(b.dataset.code, b.dataset.vt); }, true);
+/* ---------- zajednički plan: do 10 saputnika uređuje isti plan (Firestore trips/{id}, samo članovi vide i menjaju) ---------- */
+const TRIP_MAX = 10, FS_BASE = "https://firestore.googleapis.com/v1/projects/atlas-putovanja/databases/(default)/documents/";
+const SHARE_URL = "https://atlas-putovanja.web.app/t/#";
+const SH_RE = /(?:ATT\.|\/t\/#|atlasputovanja:\/\/t\/)([A-Za-z0-9]{20})/;
+let shUi = {busy:false, msg:"", invite:null}, shT = null, shApplying = false;
+const shOf = () => extraGet().shared || null;
+// delovi plana koji se dele (bez ličnih dokumenata i leta)
+function shPack(x){ const o = {next: x.next}; if(x.plan) o.plan = x.plan; if(x.places) o.places = x.places; if(x.pack) o.pack = x.pack; if(x.exp) o.exp = x.exp; return o; }
+function shRandomId(){ const a = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", b = new Uint8Array(20); crypto.getRandomValues(b); return [...b].map(v=>a[v % 62]).join(""); }
+async function shReq(path, method, body){
+  if(!window.__nativeAuth || !acc.uid) throw new Error("auth");
+  const tok = await window.__nativeAuth.token();
+  const r = await fetch(FS_BASE + path, {method, headers:{Authorization:"Bearer " + tok, "Content-Type":"application/json"}, body: body ? JSON.stringify(body) : undefined});
+  if(r.status === 404) return null;
+  if(r.status === 403) throw new Error("denied");
+  if(!r.ok) throw new Error("firestore " + r.status);
+  return method === "DELETE" ? true : r.json();
+}
+const shFields = d => { const f = (d && d.fields) || {}; const arr = k => ((f[k] && f[k].arrayValue && f[k].arrayValue.values) || []).map(v=>v.stringValue);
+  const names = {}; const nm = (f.names && f.names.mapValue && f.names.mapValue.fields) || {}; for(const k in nm) names[k] = String(nm[k].stringValue || "").slice(0, 30);
+  let data = null; try{ data = JSON.parse((f.data && f.data.stringValue) || "null"); }catch(e){}
+  return {owner: (f.owner && f.owner.stringValue) || "", members: arr("members"), names, data, updated: +((f.updated && f.updated.integerValue) || 0), by: (f.by && f.by.stringValue) || ""}; };
+const shMyName = () => (acc.first || accName() || t("spMe")).slice(0, 30);
+async function shCreate(){
+  const x = extraGet(); if(!x.next || !acc.uid || shUi.busy) return;
+  shUi.busy = true; shUi.msg = ""; renderPlan();
+  try{
+    const id = shRandomId(), now = Date.now();
+    await shReq("trips?documentId=" + id, "POST", {fields:{owner:sv(acc.uid), members:{arrayValue:{values:[sv(acc.uid)]}}, names:{mapValue:{fields:{[acc.uid]: sv(shMyName())}}},
+      data:sv(JSON.stringify(shPack(x))), updated:{integerValue:String(now)}, by:sv(acc.uid)}});
+    x.shared = {id, role:"owner", upd: now, names:{[acc.uid]: shMyName()}, members:[acc.uid]}; shApplying = true; extraSet(x); shApplying = false;
+    shUi.busy = false; renderPlan(); shInvite();
+  }catch(e){ shUi.busy = false; shUi.msg = t(String(e.message)==="denied" ? "shDenied" : "shErr"); renderPlan(); }
+}
+async function shInvite(){
+  const s = shOf(); if(!s) return; const x = extraGet(), c = BY_CODE[x.next.code];
+  const text = fill(t("shInviteTxt"), {f:c.flag, c:c.name, l: SHARE_URL + s.id});
+  try{ if(window.__nativeShareText){ await window.__nativeShareText(text, t("shTitle")); return; } if(navigator.share){ await navigator.share({text}); return; } }catch(e){ if(e && e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(text); }catch(e){} toast(t("spCopied"));
+}
+// slanje izmena (posle svake izmene plana, sa malim kašnjenjem)
+function shQueue(){ if(shApplying || !shOf() || !acc.uid) return; clearTimeout(shT); shT = setTimeout(shPush, 2000); }
+async function shPush(){
+  const x = extraGet(), s = x.shared; if(!s || !acc.uid || !x.next) return;
+  const now = Date.now();
+  try{
+    await shReq(`trips/${s.id}?updateMask.fieldPaths=data&updateMask.fieldPaths=updated&updateMask.fieldPaths=by&currentDocument.exists=true`, "PATCH",
+      {fields:{data:sv(JSON.stringify(shPack(x))), updated:{integerValue:String(now)}, by:sv(acc.uid)}});
+    s.upd = now; shApplying = true; extraSet(x); shApplying = false;
+  }catch(e){ if(String(e.message)==="denied"){ shDetach(t("shRemoved")); } }
+}
+// preuzimanje: novija verzija od saputnika zamenjuje lokalni plan
+async function shPull(quiet){
+  const s = shOf(); if(!s || !acc.uid) return;
+  let d; try{ d = await shReq(`trips/${s.id}`, "GET"); }catch(e){ if(String(e.message)==="denied") shDetach(t("shRemoved")); return; }
+  if(!d){ shDetach(t("shGone")); return; }
+  const f = shFields(d), x = extraGet(); x.shared = Object.assign({}, x.shared, {names: f.names, members: f.members, owner: f.owner});
+  let changedPlan = false;
+  if(f.data && f.data.next && f.updated > (s.upd || 0) && f.by !== acc.uid){
+    for(const k of ["plan","places","pack","exp"]) delete x[k];
+    if(!x.next || x.next.code !== f.data.next.code){ delete x.docs; delete x.flight; }
+    Object.assign(x, f.data); x.shared.upd = f.updated; changedPlan = true;
+  }
+  shApplying = true; extraSet(x); shApplying = false;
+  if(changedPlan){ if(!quiet) toast(fill(t("shUpdated"), {n: f.names[f.by] || "?"})); if(ui.page==="plan") renderPlan(); }
+  else if(ui.page==="plan") renderPlan();
+}
+function shDetach(msg){ const x = extraGet(); if(!x.shared) return; delete x.shared; shApplying = true; extraSet(x); shApplying = false; if(msg) toast(msg, true); if(ui.page==="plan") renderPlan(); }
+async function shLeave(){
+  const s = shOf(); if(!s) return;
+  shUi.busy = true; renderPlan();
+  try{
+    if(s.role==="owner" || s.owner===acc.uid) await shReq(`trips/${s.id}`, "DELETE");
+    else { const d = await shReq(`trips/${s.id}`, "GET"); if(d){ const f = shFields(d);
+      await shReq(`trips/${s.id}?updateMask.fieldPaths=members&updateMask.fieldPaths=updated&currentDocument.exists=true`, "PATCH", {fields:{members:{arrayValue:{values: f.members.filter(u=>u!==acc.uid).map(sv)}}, updated:{integerValue:String(Date.now())}}}); } }
+  }catch(e){}
+  shUi.busy = false; shDetach(t("shLeft"));
+}
+// poziv: link sa oznakom plana → pridruživanje posle potvrde
+function shOpenInvite(url){
+  const m = String(url || "").match(SH_RE); if(!m) return false;
+  shUi.invite = m[1]; setPage("plan"); renderPlan();
+  setTimeout(()=>{ const el = document.querySelector(".shinv"); if(el) el.scrollIntoView({block:"center", behavior:"smooth"}); }, 300);
+  return true;
+}
+async function shJoin(){
+  const id = shUi.invite; if(!id || !acc.uid || shUi.busy) return;
+  shUi.busy = true; shUi.msg = ""; renderPlan();
+  try{
+    const tok = await window.__nativeAuth.token(), name = `projects/atlas-putovanja/databases/(default)/documents/trips/${id}`;
+    const r = await fetch("https://firestore.googleapis.com/v1/projects/atlas-putovanja/databases/(default)/documents:commit", {method:"POST", headers:{Authorization:"Bearer " + tok, "Content-Type":"application/json"},
+      body: JSON.stringify({writes:[{update:{name, fields:{names:{mapValue:{fields:{[acc.uid]: sv(shMyName())}}}, updated:{integerValue:String(Date.now())}}},
+        updateMask:{fieldPaths:["names.`" + acc.uid + "`", "updated"]}, updateTransforms:[{fieldPath:"members", appendMissingElements:{values:[sv(acc.uid)]}}], currentDocument:{exists:true}}]})});
+    if(r.status === 403) throw new Error("full");
+    if(r.status === 404) throw new Error("gone");
+    if(!r.ok) throw new Error("err");
+    const x = extraGet(); x.shared = {id, role:"member", upd: 0}; shApplying = true; extraSet(x); shApplying = false;
+    shUi.invite = null; shUi.busy = false; await shPull(true); toast(t("shJoined")); renderPlan();
+  }catch(e){ shUi.busy = false; const k = String(e.message); shUi.msg = t(k==="full" ? "shFull" : k==="gone" ? "shGone" : "shErr"); renderPlan(); }
+}
+function shHTML(){
+  const x = extraGet(), s = x.shared;
+  if(shUi.invite && !(s && s.id===shUi.invite)){
+    const login = !acc.uid;
+    return `<div class="shcard shinv" role="region" aria-label="${esc(t("shTitle"))}"><b>👥 ${t("shInvT")}</b><p>${t(login ? "shInvLogin" : (x.next ? "shInvReplace" : "shInvP"))}</p>
+      ${shUi.msg ? `<p class="pcmsg" role="alert">${esc(shUi.msg)}</p>` : ""}
+      <div class="nxrow">${login ? `<button type="button" class="savebtn primary" data-sh="login">${t("shGoLogin")}</button>` : `<button type="button" class="savebtn primary" data-sh="join" ${shUi.busy ? "disabled" : ""}>${shUi.busy ? t("making") : t("shJoin")}</button>`}<button type="button" class="savebtn" data-sh="decline">${t("shDecline")}</button></div></div>`;
+  }
+  if(!x.next || nxEdit) return "";
+  if(!s){
+    if(!window.__nativeAuth) return "";
+    return `<div class="shcard"><b>👥 ${t("shTitle")}</b><p>${fill(t(acc.uid ? "shP" : "shPLogin"), {n: TRIP_MAX})}</p>${shUi.msg ? `<p class="pcmsg" role="alert">${esc(shUi.msg)}</p>` : ""}
+      <div class="nxrow">${acc.uid ? `<button type="button" class="savebtn primary" data-sh="create" ${shUi.busy ? "disabled" : ""}>${shUi.busy ? t("making") : t("shCreate")}</button>` : `<button type="button" class="savebtn" data-sh="login">${t("shGoLogin")}</button>`}</div></div>`;
+  }
+  const names = (s.members || []).map(u=>(s.names && s.names[u]) || "?"), owner = s.role==="owner" || s.owner===acc.uid;
+  return `<div class="shcard on"><b>👥 ${t("shOn")}</b><p>${esc(fill(t("shWho"), {n: names.length, m: TRIP_MAX}))}</p><ul class="spppl">${names.map(n=>`<li><span>${esc(n)}</span></li>`).join("")}</ul>
+    <small class="ppnote">${t("shNote")}</small>
+    <div class="nxrow">${names.length < TRIP_MAX ? `<button type="button" class="savebtn primary" data-sh="invite">📤 ${t("shInvite")}</button>` : ""}<button type="button" class="savebtn" data-sh="pull">↻ ${t("shPull")}</button><button type="button" class="savebtn" data-sh="leave" ${shUi.busy ? "disabled" : ""}>${t(owner ? "shStop" : "shLeave")}</button></div></div>`;
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest && e.target.closest("[data-sh]"); if(!b) return;
+  const a = b.dataset.sh;
+  if(DEMO){ toast(t("demoS")); return; }
+  if(a==="create") shCreate(); else if(a==="invite") shInvite(); else if(a==="join") shJoin();
+  else if(a==="decline"){ shUi.invite = null; shUi.msg = ""; renderPlan(); }
+  else if(a==="pull") shPull(false); else if(a==="leave") shLeave();
+  else if(a==="toplan"){ setPage("plan"); renderPlan(); }
+  else if(a==="login"){ setMeTab("set"); setPage("ach"); setTimeout(()=>{ const el = $("acc"); if(el) el.scrollIntoView({block:"center", behavior:"smooth"}); }, 300); }
+});
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") shPull(false); });
 function openPlanLink(u){
   readPlan(u).then(p=>{
     if(!p){ toast(t("spBad"), true); return; }
@@ -6420,6 +6574,7 @@ document.addEventListener("click", e=>{
   }
 });
 window.addEventListener("nativeready", ()=>scheduleNext(false));
+window.addEventListener("nativeready", ()=>setTimeout(()=>shPull(true), 1500));
 
 
 /* ---------- meni „Podeli“ (mapa, globus ili priča) ---------- */
@@ -6598,7 +6753,8 @@ function accRender(){
     return;
   }
   box.innerHTML = `<div class="acc-top"><button type="button" class="acc-av" data-acc="edit" aria-label="${esc(t("accEdit"))}">${accAvatar()}</button><div class="acc-id"><b>${esc(accName())}</b><small>${accStatus()}</small></div></div>
-    <div class="acc-row"><button type="button" class="savebtn" data-acc="edit">${t("accEdit")}</button><button type="button" class="savebtn" data-acc="out">${t("accOut")}</button></div>`;
+    <div class="acc-row"><button type="button" class="savebtn" data-acc="edit">${t("accEdit")}</button><button type="button" class="savebtn" data-acc="out">${t("accOut")}</button></div>
+    <div class="acc-new"><b>👥 ${t("shTitle")}</b><span>${fill(t("shAccInfo"), {n: TRIP_MAX})}</span><button type="button" class="link" data-sh="toplan">${t("shToPlan")}</button></div>`;
 }
 // Firestore REST: token iz Firebase Auth (Android), dokument users/{uid}
 async function fsReq(method, body){
@@ -6664,7 +6820,8 @@ async function accSignIn(){
     acc = {uid:u.uid, email:u.email || "", first:parts[0] || "", last:parts.slice(1).join(" "), synced:0};
     accUi.busy = false; accStore(); accRender();
     await cloudPull(true);
-    toast(fill(t("accHello"), {n:accName()}));
+    toast(fill(t("accHello"), {n:accName()}) + " " + t("shLoginInfo"));
+    if(shUi.invite) renderPlan();
   }catch(e){
     accUi.busy = false; accRender();
     const m = String((e && (e.message || e.code)) || "");

@@ -88,6 +88,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <h2>Pretraga mesta</h2>
 <p>Kad u Planu, kod Znamenitosti, dodirneš „Traži na mapi“, aplikacija šalje tekst iz polja za naziv (na primer naziv muzeja) i približnu lokaciju jednog većeg grada u državi putovanja servisu photon.komoot.io (OpenStreetMap). Ne šalje se ništa drugo; servis vidi i IP adresu uređaja. Mesta koja sačuvaš ostaju na telefonu.</p>
 
+<h2>Zajednički plan</h2>
+<p>Ako napraviš zajednički plan ili mu se pridružiš (potreban je nalog), plan puta (država i datum, dani, znamenitosti, spisak za put i troškovi) čuva se u Google Firebase Firestore, zajedno sa imenom sa tvog naloga i oznakama naloga članova. Plan vide i menjaju samo članovi (najviše 10). Lična dokumenta i ostali podaci se ne šalju. Kad vlasnik prestane da deli, plan se briše sa servera; kad član napusti plan, uklanja se sa spiska.</p>
+
 <h2>Uvoz država iz slika</h2>
 <p>Kad izabereš „Pronađi države iz slika“, aplikacija iz slika koje sama izabereš čita samo lokaciju i datum snimanja, na telefonu. Slike se ne kopiraju i ne šalju nikuda; čuvaju se samo države, godine i nazivi gradova koje dodaš na mapu i u Dnevnik. Zbog toga aplikacija traži dozvolu za pristup lokaciji u slikama (ACCESS_MEDIA_LOCATION), samo kada pokreneš uvoz.</p>
 
@@ -150,6 +153,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <h2>Place search</h2>
 <p>When you tap “Search the map” under Places to visit in Plan, the app sends the text you typed (for example a museum name) and the approximate location of a major city in the trip country to photon.komoot.io (OpenStreetMap). Nothing else is sent; the service also sees the device's IP address. Places you save stay on your phone.</p>
+
+<h2>Shared plan</h2>
+<p>If you create or join a shared plan (an account is required), the trip plan (country and date, days, places, packing list and costs) is stored in Google Firebase Firestore, together with your account name and the members' account IDs. Only members (up to 10) can see and edit it. Documents and other data are not sent. When the owner stops sharing, the plan is deleted from the server; when a member leaves, they are removed from the list.</p>
 
 <h2>Importing countries from photos</h2>
 <p>When you choose “Find countries from photos”, the app reads only the location and the date taken from the photos you pick, on your phone. Photos are not copied or sent anywhere; only the countries, years and city names added to your map and Journal are kept. For this the app asks for access to photo locations (ACCESS_MEDIA_LOCATION), only when you start the import.</p>
