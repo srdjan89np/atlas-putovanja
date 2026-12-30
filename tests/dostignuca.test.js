@@ -13,4 +13,12 @@ const el=await p.$('[data-mt=ach]');await el.scrollIntoViewIfNeeded();await el.s
 await p.click('[data-achf=q]');await p.waitForTimeout(200);ok(await p.$$eval('.badge',x=>x.length)===2,'quiz filter');
 ok(await p.getAttribute('[data-achf=q]','aria-pressed')==='true','filter pressed');
 await p.click('[data-achf=all]');
+// oblačić sa objašnjenjem
+await p.click('.badge[data-achtip="3"]');await p.waitForTimeout(200);
+ok(await p.isVisible('#achTip')&&/50/.test(await p.textContent('#achTip')),'tooltip explains medal');
+const tb=await p.evaluate(()=>{const r=document.getElementById('achTip').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;});ok(tb,'tooltip inside screen');
+if(w===320) await (await p.$('[data-mt=ach]')).screenshot({path:path.join(OUT,`dostignuca-tip-${L}.png`)});
+await p.click('#achLvl');await p.waitForTimeout(150);ok(!(await p.isVisible('#achTip')),'click outside closes');
+await p.click('[data-achtip=lv]');await p.waitForTimeout(150);ok(/20/.test(await p.textContent('#achTip')),'level info');
+await p.keyboard.press('Escape');ok(!(await p.isVisible('#achTip')),'escape closes');
 ok(errs.length===0,'no errors '+errs.join('|'));await b.close();}})();
