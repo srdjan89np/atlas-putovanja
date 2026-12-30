@@ -946,6 +946,13 @@ html.has-native p.nat-only{display:flex!important}
 .pk-more,.pk-clear{margin-top:8px;min-height:40px}
 .pk-add{display:flex;gap:8px;margin-top:10px}.pk-add input{flex:1;min-width:0}
 .pk-done{margin:10px 0 0;font-weight:700;color:var(--accent)}
+.pcadd{display:grid;gap:8px;margin-top:8px}.pcrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.pc-chips{display:flex;flex-wrap:wrap;gap:6px}.pclist .pk-box span b{display:block;font-weight:700;overflow-wrap:anywhere}.pclist .pk-box span small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.pc-map{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-weight:800;background:var(--accent);color:var(--accent-ink,#06162a);text-decoration:none}
+.pcres{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}.pcres li+li{border-top:1px solid var(--line)}
+.pcres button{width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;font-size:15px;padding:10px 12px;min-height:48px;display:grid;gap:2px}.pcres small{color:var(--muted);font-size:12px}
+.pcpick{margin:0;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;overflow-wrap:anywhere}.pcmsg{margin:0;font-size:13px;color:var(--muted)}
+.pcmap{margin:2px 0 0}.pcmap svg{width:100%;height:auto;display:block;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .acc{margin:4px 0 14px;padding:14px 16px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 20px rgb(10 20 48 / .07)}
 .acc-top{display:flex;align-items:center;gap:14px}
 .acc-av{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid var(--pop);background:var(--accent-soft);color:var(--accent);font:inherit;font-size:20px;font-weight:800;display:grid;place-items:center;overflow:hidden;padding:0}
@@ -1398,6 +1405,8 @@ const T = {
   sTitle:"Predlozi", sText:"Neposećene države blizu onih koje su već na tvojoj mapi.", sNear:"Blizu", sEmpty:"Predlozi se pojavljuju kad označiš bar jednu posećenu državu.",
   sNoMap:"Predlozi su dostupni kad se učita mapa.", sNone:"Nema predloga: sve države u blizini su već posećene.", onWishShort:"na listi želja", addWish:"Dodaj na listu želja",
   imgSaved:"Sačuvano u telefon: {w}", flTitle:"Let", flNone:"dodaj let", flNo:"Broj leta", flNoPh:"npr. JU 500", flDate:"Datum leta", flTime:"Vreme poletanja", flText:"Upiši let i podsetiću te dan ranije na online check-in, a 3 sata pre poletanja da kreneš na aerodrom.", flCheck:"Vreme je lokalno, mesta odakle letiš. Tačno vreme check-ina proveri kod avio-kompanije.", flStatus:"Status leta", flDel:"Ukloni let", flSet:"Podsetnici za let su uključeni", flBad:"Upiši broj leta, npr. JU 500", flOn:"Podsetnici: dan pre leta i 3 sata pre poletanja ({d}, {h})", flPast:"Ovaj let je prošao.", flCkT:"✈️ Check-in za let {f}", flCkB:"Kod većine avio-kompanija online check-in se otvara 24 sata pre leta. Let je {d} u {h}.", flGoT:"✈️ Vreme je za aerodrom", flGoB:"Let {f} poleće za 3 sata, u {h}. Srećan put!", pzTitle:"Osnovne fraze", pzHint:"Radi i bez interneta.", pz_hi:"Zdravo", pz_thx:"Hvala", pz_pls:"Molim", pz_yes:"Da", pz_no:"Ne", pz_sorry:"Izvinite", pz_much:"Koliko košta?", pz_wc:"Gde je toalet?", pz_cheers:"Živeli!", spShare:"Podeli plan", spTitle:"Plan puta", spMsg:"Planiram put: {f} {c}, {d}. Pogledaj plan po danima i spisak za put u aplikaciji Atlas putovanja: {l}", spInT:"Saputnik ti šalje plan puta", spInTn:"{n} ti šalje plan puta", spInDays:"plan za {n}", spInFl:"let {f}", spReplace:"Uvoz će zameniti tvoje sledeće putovanje ({c}).", spPast:"Ovo putovanje je već prošlo.", spImport:"Uvezi plan", spNo:"Ne, hvala", spDone:"Plan puta je uvezen", spBad:"Link plana nije ispravan", spCopied:"Link plana je kopiran. Pošalji ga saputniku.", plTitle:"Plan po danima", plNone:"još nema", plDay:"Dan {n}", plPh:"Mesta, izleti, rezervacije…", plEmpty:"Isplaniraj putovanje dan po dan: šta da vidiš, gde da jedeš, šta da rezervišeš.", plAdd:"Dodaj dan", plRm:"Ukloni poslednji dan", plHint:"Posle puta, „Kako je bilo?“ prenosi plan, datume i troškove u Dnevnik.", exTitle:"Troškovi puta", exNone:"još nema", exBudget:"Planirani budžet", exOver:"Prekoračeno za {v}", exLeft:"Ostalo je {v}", exCat:"Kategorija", exAmt:"Iznos", exNote:"Opis (neobavezno)", exDel:"Ukloni trošak", ex_stay:"Smeštaj", ex_trans:"Prevoz", ex_food:"Hrana i piće", ex_fun:"Ulaznice i izleti", ex_shop:"Kupovina", ex_other:"Ostalo", docTitle:"Dokumenta", docNone:"dodaj datume", docText:"Upiši kad ističu dokumenta. Podsetiću te 30 i 7 dana ranije.", doc_pass:"Pasoš važi do", doc_idc:"Lična karta važi do", doc_ins:"Putno osiguranje važi do", docExpired:"{d}: isteklo!", docSoon:"{d}: ističe za {n}.", docPassTrip:"Pasoš ističe pre sledećeg putovanja!", docPass6:"Pasoš važi manje od 6 meseci posle polaska. Mnoge zemlje to traže.", docInsTrip:"Putno osiguranje ističe pre polaska.", docSet:"Podsetnik je uključen.", docNTitle:"Dokument uskoro ističe", docNBody:"{d}: ističe za {n} ({date}).", ppTitle:"Pre puta", ppPlug:"Utičnica", ppPlugOk:"Naši utikači odgovaraju.", ppPlugEuro:"Tanki (euro) utikač radi, šuko ne. Ponesi adapter.", ppPlugNeed:"Treba ti adapter.", ppVolt:"Napon je niži: većina punjača radi (100–240 V), proveri fen i peglu.", ppTime:"Vreme", ppSame:"isto kao kod tebe", ppNow:"sada", ppMulti:"Više vremenskih zona, prikazano za prestonicu.", ppEm:"Hitni brojevi", ppEm2:"Policija {p} · Hitna {a}", ppEmNone:"Proveri na licu mesta", ppTip:"Napojnica", ppTip_0:"nije običaj", ppTip_R:"zaokruži račun", ppTip_5:"5–10%", ppTip_10:"oko 10%", ppTip_15:"15–20%, očekuje se", ppTip_I:"obično je uračunata u račun", ppWater:"Voda iz česme", ppWater_Y:"pitka", ppWater_N:"nije pitka, kupuj flaširanu", ppWater_P:"zavisi od mesta, sigurnije flaširana", ppAddAdapter:"+ Dodaj adapter u spisak za put", ppAdapterItem:"Adapter {p} ({c})", ppAdded:"Dodato u spisak za put.", ppSrc:"Orijentacioni podaci. Proveri pre puta.", cvTitle:"Konvertor valuta", cvAmt:"Iznos", cvFrom:"Iz valute", cvNoRate:"osveži kurs", pdfBtn:"Izvezi dnevnik u PDF", pdfTitle:"Moj putni dnevnik", pdfFile:"moj-putni-dnevnik.pdf", pdfC:"država", pdfT:"putovanja", pdfG:"gradova", pdfK:"kontinenata", pdfD:"dana na putu", pdfEmpty:"Još nema upisanih putovanja.", cmpFriends:"Prijatelji", cmpMatch:"Poklapanje", cmpScore:"Država", cmpConts:"Kontinenata", cmpLeadMe:"Vodiš za {n}. Samo nastavi!", cmpLeadThem:"{f} vodi za {n}. Vreme je za put!", cmpLeadTie:"Izjednačeno! Ko će prvi dalje?", cmpWishNext:"Sledeće zajedno: oboje želite", cmpAsk:"{f} je bio/la tamo, a ti želiš: pitaj za savete", cmpTell:"Ti si bio/la tamo, a {f} želi: preporuči mesta", cmpOld:"Kod koji si dobio/la ({f}) je star {n} dana. Zamoli za novi da vidiš šta je novo.", cmpImg:"Podeli kao sliku", cmpRemove:"Ukloni prijatelja ({f})", cmpFile:"poredjenje-mapa.png", yrOne:"Podeli ovu sliku", yrS1:"Države: {c} · Gradovi: {n}", yrPick:"Izaberi godinu", yrDaysK:"Dana na putu", yrDaysU:" dana", yrDaysS:"Najduže: {c}, {n}", yrCostK:"Potrošeno na putovanja", yrCostS:"Putovanja sa upisanim troškom: {n}", yrTopK:"Omiljena država", yrTopS:"{n} putovanja ove godine", qMapMode:"Na mapi", qMapQ:"Gde je {c}? Dodirni državu na mapi.", qMapAria:"Mapa za odgovor", qMapYou:"Dodirnuo/la si: {c}", qRegion:"Region", qWorld:"Ceo svet", qTime:"Brza runda", qTimeHint:"Što više tačnih za 60 sekundi", qBestT:"Najbolje: {s} tačnih", qTimeOf:"tačnih za 60 sekundi", qTimeProg:"Tačnih: {s}", qAcc:"Tačnost", qTitle:"Kviz", qIntro:"Deset pitanja, 15 sekundi za svako. Izaberi vrstu kviza.", qFlags:"Zastave", qCaps:"Glavni gradovi", qMix:"Mešano", qShapes:"Oblik države", qShape:"Koja je ovo država?", qShapeAria:"Obris države", qFlag:"Čija je ovo zastava?", qFlagAria:"Zastava",
+  pcTitle:"Znamenitosti", pcNone:"dodaj mesta", pcEmpty:"Muzeji, restorani, parkovi i druga mesta koja želiš da posetiš. Upiši naziv ili ga potraži na mapi.", pcName:"Naziv mesta", pcNamePh:"npr. Luvr", pcCat:"Vrsta", pcDay:"Dan", pcNoDay:"Bez dana", pcAdd:"Dodaj", pcSearch:"Traži na mapi", pcSearching:"Tražim…", pcNoRes:"Nema rezultata. Mesto možeš da dodaš i ručno.", pcOffline:"Pretraga sada ne radi (internet?). Mesto možeš da dodaš ručno.", pcSrc:"Pretraga: OpenStreetMap (Photon). Šalje se samo tekst koji ukucaš.", pcAll:"Sve", pcDel:"Ukloni", pcMap:"Otvori na mapi", pcPicked:"Lokacija: {a}", pcUnpick:"Ukloni lokaciju", pcNote:"Posećena mesta: {l}", pcMapT:"Mesta na mapi", pcDup:"To mesto je već na listi.", pcFull:"Lista je puna (najviše 100 mesta).", pcNeed:"Upiši naziv mesta.",
+  pcc_sight:"Znamenitost", pcc_museum:"Muzej i galerija", pcc_food:"Hrana i piće", pcc_nature:"Priroda i parkovi", pcc_beach:"Plaža", pcc_fun:"Zabava", pcc_shop:"Kupovina", pcc_other:"Ostalo",
   toTop:"Na vrh", grpAria:"Prikaži države: {c}", sortLbl:"Redosled", sortAz:"Abecedno", sortYear:"Po godini posete", sortPrio:"Po prioritetu",
   remind:"Dodato je 10 novih oznaka. Sačuvaj rezervnu kopiju podataka.", remindBtn:"Sačuvaj kopiju",
   stTitle:"Statistika", stArea:"površine sveta", stPop:"stanovništva sveta", stConts:"kontinenata", stTrips:"putovanja", stCities:"gradova", stFirst:"prvo putovanje", stTop:"najviše putovanja", stByYear:"Putovanja po godinama", stNoTrips:"Upiši putovanja u Dnevnik i ovde će se pojaviti godine.",
@@ -1471,6 +1480,8 @@ const T = {
   sTitle:"Suggestions", sText:"Countries you haven't visited that are close to ones you have.", sNear:"Near", sEmpty:"Suggestions appear once you mark at least one visited country.",
   sNoMap:"Suggestions are available once the map loads.", sNone:"No suggestions: you've visited every country nearby.", onWishShort:"on the wish list", addWish:"Add to wish list",
   imgSaved:"Saved to your phone: {w}", flTitle:"Flight", flNone:"add a flight", flNo:"Flight number", flNoPh:"e.g. BA 123", flDate:"Flight date", flTime:"Departure time", flText:"Add your flight and I’ll remind you a day before about online check-in, and 3 hours before take-off to leave for the airport.", flCheck:"Local time where you fly from. Check the exact check-in time with your airline.", flStatus:"Flight status", flDel:"Remove flight", flSet:"Flight reminders are on", flBad:"Enter a flight number, e.g. BA 123", flOn:"Reminders: the day before and 3 hours before take-off ({d}, {h})", flPast:"This flight has already left.", flCkT:"✈️ Check-in for flight {f}", flCkB:"Most airlines open online check-in 24 hours before the flight. Your flight is on {d} at {h}.", flGoT:"✈️ Time to head to the airport", flGoB:"Flight {f} takes off in 3 hours, at {h}. Have a great trip!", pzTitle:"Basic phrases", pzHint:"Works offline.", pz_hi:"Hello", pz_thx:"Thank you", pz_pls:"Please", pz_yes:"Yes", pz_no:"No", pz_sorry:"Excuse me", pz_much:"How much is it?", pz_wc:"Where is the toilet?", pz_cheers:"Cheers!", spShare:"Share plan", spTitle:"Trip plan", spMsg:"I’m planning a trip: {f} {c}, {d}. See the day-by-day plan and packing list in the Travel Atlas app: {l}", spInT:"A travel buddy sent you a trip plan", spInTn:"{n} sent you a trip plan", spInDays:"plan for {n}", spInFl:"flight {f}", spReplace:"Importing will replace your next trip ({c}).", spPast:"This trip is already over.", spImport:"Import plan", spNo:"No, thanks", spDone:"Trip plan imported", spBad:"This plan link isn’t valid", spCopied:"Plan link copied. Send it to your travel buddy.", plTitle:"Day-by-day plan", plNone:"none yet", plDay:"Day {n}", plPh:"Places, trips, bookings…", plEmpty:"Plan your trip day by day: what to see, where to eat, what to book.", plAdd:"Add a day", plRm:"Remove the last day", plHint:"After the trip, “How was it?” moves the plan, dates and costs into the Journal.", exTitle:"Trip costs", exNone:"none yet", exBudget:"Planned budget", exOver:"Over by {v}", exLeft:"{v} left", exCat:"Category", exAmt:"Amount", exNote:"Note (optional)", exDel:"Remove cost", ex_stay:"Accommodation", ex_trans:"Transport", ex_food:"Food and drinks", ex_fun:"Tickets and tours", ex_shop:"Shopping", ex_other:"Other", docTitle:"Documents", docNone:"add dates", docText:"Enter when your documents expire. I'll remind you 30 and 7 days before.", doc_pass:"Passport valid until", doc_idc:"ID card valid until", doc_ins:"Travel insurance valid until", docExpired:"{d}: expired!", docSoon:"{d}: expires in {n}.", docPassTrip:"Your passport expires before your next trip!", docPass6:"Your passport is valid for less than 6 months after departure. Many countries require that.", docInsTrip:"Your travel insurance expires before departure.", docSet:"Reminder is on.", docNTitle:"A document expires soon", docNBody:"{d}: expires in {n} ({date}).", ppTitle:"Before you go", ppPlug:"Plugs", ppPlugOk:"European plugs fit.", ppPlugEuro:"The thin (Euro) plug fits, Schuko doesn't. Bring an adapter.", ppPlugNeed:"You need an adapter.", ppVolt:"Lower voltage: most chargers work (100–240 V), check hair dryers and irons.", ppTime:"Time", ppSame:"same as yours", ppNow:"now", ppMulti:"Several time zones, shown for the capital.", ppEm:"Emergency", ppEm2:"Police {p} · Ambulance {a}", ppEmNone:"Check locally", ppTip:"Tipping", ppTip_0:"not customary", ppTip_R:"round up the bill", ppTip_5:"5–10%", ppTip_10:"about 10%", ppTip_15:"15–20%, expected", ppTip_I:"usually included in the bill", ppWater:"Tap water", ppWater_Y:"safe to drink", ppWater_N:"not safe, buy bottled", ppWater_P:"depends on the place, bottled is safer", ppAddAdapter:"+ Add an adapter to the packing list", ppAdapterItem:"Adapter {p} ({c})", ppAdded:"Added to the packing list.", ppSrc:"Approximate data. Check before you go.", cvTitle:"Currency converter", cvAmt:"Amount", cvFrom:"From currency", cvNoRate:"update rates", pdfBtn:"Export journal as PDF", pdfTitle:"My travel journal", pdfFile:"my-travel-journal.pdf", pdfC:"countries", pdfT:"trips", pdfG:"cities", pdfK:"continents", pdfD:"days travelling", pdfEmpty:"No trips written down yet.", cmpFriends:"Friends", cmpMatch:"Match", cmpScore:"Countries", cmpConts:"Continents", cmpLeadMe:"You lead by {n}. Keep going!", cmpLeadThem:"{f} leads by {n}. Time for a trip!", cmpLeadTie:"It's a tie! Who goes next?", cmpWishNext:"Next together: you both want to go", cmpAsk:"Ask {f} for tips: they've been, you want to go", cmpTell:"Recommend to {f}: you've been, they want to go", cmpOld:"{f}'s code is {n} days old. Ask for a new one to see what's changed.", cmpImg:"Share as image", cmpRemove:"Remove {f}", cmpFile:"map-comparison.png", yrOne:"Share this slide", yrS1:"Countries: {c} · Cities: {n}", yrPick:"Pick a year", yrDaysK:"Days travelling", yrDaysU:" days", yrDaysS:"Longest: {c}, {n}", yrCostK:"Spent on travel", yrCostS:"Trips with a cost: {n}", yrTopK:"Favourite country", yrTopS:"{n} trips this year", qMapMode:"On the map", qMapQ:"Where is {c}? Tap the country on the map.", qMapAria:"Map for your answer", qMapYou:"You tapped: {c}", qRegion:"Region", qWorld:"Whole world", qTime:"Speed round", qTimeHint:"As many right answers as you can in 60 seconds", qBestT:"Best: {s} correct", qTimeOf:"correct in 60 seconds", qTimeProg:"Correct: {s}", qAcc:"Accuracy", qTitle:"Quiz", qIntro:"Ten questions, 15 seconds each. Pick a quiz type.", qFlags:"Flags", qCaps:"Capitals", qMix:"Mixed", qShapes:"Country shapes", qShape:"Which country is this?", qShapeAria:"Country outline", qFlag:"Whose flag is this?", qFlagAria:"Flag",
+  pcTitle:"Places to visit", pcNone:"add places", pcEmpty:"Museums, restaurants, parks and other places you want to visit. Type a name or search the map.", pcName:"Place name", pcNamePh:"e.g. Louvre", pcCat:"Type", pcDay:"Day", pcNoDay:"No day", pcAdd:"Add", pcSearch:"Search the map", pcSearching:"Searching…", pcNoRes:"No results. You can still add the place by hand.", pcOffline:"Search isn't working right now (internet?). You can add the place by hand.", pcSrc:"Search: OpenStreetMap (Photon). Only the text you type is sent.", pcAll:"All", pcDel:"Remove", pcMap:"Open on the map", pcPicked:"Location: {a}", pcUnpick:"Remove location", pcNote:"Places visited: {l}", pcMapT:"Places on the map", pcDup:"That place is already on the list.", pcFull:"The list is full (up to 100 places).", pcNeed:"Type the name of the place.",
+  pcc_sight:"Landmark", pcc_museum:"Museum and gallery", pcc_food:"Food and drink", pcc_nature:"Nature and parks", pcc_beach:"Beach", pcc_fun:"Fun", pcc_shop:"Shopping", pcc_other:"Other",
   toTop:"Back to top", grpAria:"Show countries: {c}", sortLbl:"Order", sortAz:"A–Z", sortYear:"By year visited", sortPrio:"By priority",
   remind:"You've added 10 new marks. Save a backup of your data.", remindBtn:"Save backup",
   stTitle:"Statistics", stArea:"of the world's area", stPop:"of the world's population", stConts:"continents", stTrips:"trips", stCities:"cities", stFirst:"first trip", stTop:"most trips", stByYear:"Trips by year", stNoTrips:"Add trips to the Journal and the years will show up here.",
@@ -2506,7 +2517,7 @@ function renderPlan(){
   const wish = COUNTRIES.filter(c=>isWant(c.code)).sort((a,b)=>(prio[b.code]||0)-(prio[a.code]||0));
   const mon = new Date().getMonth()+1;
   const monName = new Intl.DateTimeFormat(lang==="en" ? "en-GB" : "sr-Latn", {month:"long"}).format(new Date(2024, mon-1, 15));
-  let html = `<h1 class="ptitle">${t("planTitle")}</h1>${planInHTML()}${nextCardHTML()}${flightHTML()}${dayPlanHTML()}${expHTML()}${packHTML()}${docsHTML()}<h2 class="sech">${t("mTitle")} <span class="mname">· ${esc(monName)}</span></h2>`;
+  let html = `<h1 class="ptitle">${t("planTitle")}</h1>${planInHTML()}${nextCardHTML()}${flightHTML()}${dayPlanHTML()}${placesHTML()}${expHTML()}${packHTML()}${docsHTML()}<h2 class="sech">${t("mTitle")} <span class="mname">· ${esc(monName)}</span></h2>`;
   const now = wish.filter(c=>bestIn(c.code, mon));
   html += `<p class="secp">${now.length ? t("mText") : t("mNone")}</p>`;
   if(now.length) html += `<ul class="list plist">` + now.map(c=>`<li class="prow">
@@ -5354,6 +5365,7 @@ function normExtra(x){
     const dc = x.docs;
     if(dc && typeof dc==="object"){ const d = {}; for(const k of DOC_KEYS) if(/^\d{4}-\d\d-\d\d$/.test(dc[k]||"")) d[k] = dc[k]; if(Object.keys(d).length) o.docs = d; }
     const fl = normFlight(x.flight); if(fl) o.flight = fl;
+    if(Array.isArray(x.places)){ const l = x.places.slice(0, PC_MAX).map(normPlace).filter(Boolean); if(l.length) o.places = l; }
   }
   return o;
 }
@@ -5368,6 +5380,8 @@ function demoExtra(w, d){
   o.exp = {budget:2500, cur:"EUR", items:[{c:"stay",a:820,n:en?"Hotel, 4 nights":"Hotel, 4 noći"},{c:"trans",a:640,n:en?"Flights":"Avionske karte"},{c:"food",a:180,n:""},{c:"fun",a:95,n:en?"Museum tickets":"Ulaznice za muzej"}]};
   o.docs = {pass:ymd(pass), ins:ymd(ins)};
   o.flight = {no:"JU 500", date:ymd(d), time:"07:15"};
+  o.places = en ? [{n:"Old town", c:"sight", d:2, v:true}, {n:"National museum", c:"museum", d:2}, {n:"Local food market", c:"food", d:4}, {n:"City park", c:"nature", d:1, v:true}, {n:"Night market and street food", c:"food", d:3}]
+    : [{n:"Stari grad", c:"sight", d:2, v:true}, {n:"Nacionalni muzej", c:"museum", d:2}, {n:"Pijaca sa lokalnom hranom", c:"food", d:4}, {n:"Gradski park", c:"nature", d:1, v:true}, {n:"Noćna pijaca i ulična hrana", c:"food", d:3}];
   return o;
 }
 function extraGet(){
@@ -5447,11 +5461,141 @@ function expHTML(){
     </div></details>`;
 }
 let exAll = false;
+/* ---------- znamenitosti: mesta za obilazak uz sledeće putovanje (ručni unos ili pretraga preko OpenStreetMap-a) ---------- */
+const PC_MAX = 100, PC_CATS = ["sight","museum","food","nature","beach","fun","shop","other"];
+const PC_ICON = {sight:"🏛", museum:"🖼", food:"🍽", nature:"🌳", beach:"🏖", fun:"🎡", shop:"🛍", other:"📍"};
+let pcFilter = "", pcRes = null, pcPick = null, pcBusy = false, pcMsg = "", pcDraft = {n:"", c:"sight", d:0};
+const placesTxt = n => n + " " + (lang==="en" ? (n===1 ? "place" : "places") : srPl(n, "mesto", "mesta", "mesta"));
+function normPlace(p){
+  if(!p || typeof p!=="object") return null;
+  const n = String(p.n || "").replace(/\s+/g, " ").trim().slice(0, 60); if(!n) return null;
+  const o = {n, c: PC_CATS.includes(p.c) ? p.c : "other"};
+  const d = Math.round(+p.d); if(d >= 1 && d <= PL_MAX) o.d = d;
+  if(p.v) o.v = true;
+  const lat = p.lat == null ? NaN : +p.lat, lon = p.lon == null ? NaN : +p.lon;
+  if(isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && (lat || lon)){ o.lat = Math.round(lat*1e5)/1e5; o.lon = Math.round(lon*1e5)/1e5; }
+  const a = String(p.a || "").replace(/\s+/g, " ").trim().slice(0, 60); if(a) o.a = a;
+  return o;
+}
+// vrsta mesta iz OpenStreetMap oznake (osm_key / osm_value)
+function pcCatOf(k, v){
+  k = String(k || ""); v = String(v || "");
+  if(v==="beach") return "beach";
+  if(["museum","gallery","arts_centre"].includes(v)) return "museum";
+  if(k==="amenity" && ["restaurant","cafe","bar","pub","fast_food","ice_cream","biergarten","food_court"].includes(v)) return "food";
+  if(["theme_park","zoo","aquarium","theatre","cinema","nightclub","stadium","water_park","casino","concert_hall","amusement_arcade"].includes(v)) return "fun";
+  if(k==="shop" || ["marketplace","mall"].includes(v)) return "shop";
+  if(k==="natural" || k==="waterway" || ["park","garden","nature_reserve","national_park","protected_area","viewpoint"].includes(v)) return "nature";
+  if(k==="historic" || k==="man_made" || k==="bridge" || ["attraction","artwork","place_of_worship","church","cathedral","mosque","temple","monument","memorial"].includes(v)) return "sight";
+  return "other";
+}
+function pcFromFeature(f){
+  const p = f && f.properties, g = f && f.geometry;
+  if(!p || !g || !Array.isArray(g.coordinates)) return null;
+  const n = String(p.name || "").replace(/\s+/g, " ").trim(); if(!n) return null;
+  const a = [...new Set([p.city || p.district || p.county || p.state, p.country].filter(v=>v && v!==n))].join(", ");
+  return {n: n.slice(0, 60), c: pcCatOf(p.osm_key, p.osm_value), lat: +g.coordinates[1], lon: +g.coordinates[0], a: a.slice(0, 60), cc: String(p.countrycode || "").toUpperCase()};
+}
+const pcMapUrl = p => "https://www.google.com/maps/search/?api=1&query=" + p.lat + "," + p.lon;
+function pcMiniMap(list){
+  const pts = list.map((p, i)=>({p, i})).filter(o=>o.p.lat != null);
+  if(pts.length < 2) return "";
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for(const {p} of pts){ x0 = Math.min(x0, p.lon); x1 = Math.max(x1, p.lon); y0 = Math.min(y0, p.lat); y1 = Math.max(y1, p.lat); }
+  const W = 320, H = 180, pad = 22, k = Math.cos((y0 + y1) / 2 * Math.PI / 180);
+  const sx = Math.max((x1 - x0) * k, 1e-4), sy = Math.max(y1 - y0, 1e-4), s = Math.min((W - 2*pad) / sx, (H - 2*pad) / sy);
+  const ox = (W - sx*s) / 2, oy = (H - sy*s) / 2, xy = p => [Math.round((ox + (p.lon - x0)*k*s)*10)/10, Math.round((H - oy - (p.lat - y0)*s)*10)/10];
+  const byDay = {}; for(const o of pts) if(o.p.d) (byDay[o.p.d] = byDay[o.p.d] || []).push(o);
+  const lines = Object.values(byDay).filter(a=>a.length > 1).map(a=>`<polyline points="${a.map(o=>xy(o.p).join(",")).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4" opacity=".7"/>`).join("");
+  const dots = pts.map(({p, i})=>{ const [x, y] = xy(p); return `<g><circle cx="${x}" cy="${y}" r="14" fill="${p.v ? "var(--been)" : "var(--surface)"}" stroke="${p.v ? "var(--been)" : "var(--accent)"}" stroke-width="2.5"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="${p.v ? "#fff" : "var(--ink)"}">${i + 1}</text></g>`; }).join("");
+  return `<figure class="pcmap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("pcMapT"))}">${lines}${dots}</svg></figure>`;
+}
+function placesHTML(){
+  const x = extraGet(), n = x.next; if(nxEdit || !n) return "";
+  const list = x.places || [], v = list.filter(p=>p.v).length, days = ((x.plan && x.plan.days) || []).length;
+  const cats = PC_CATS.filter(c=>list.some(p=>p.c===c));
+  if(pcFilter && !cats.includes(pcFilter)) pcFilter = "";
+  const rows = list.map((p, i)=>({p, i})).filter(o=>!pcFilter || o.p.c===pcFilter).sort((A, B)=>(!!A.p.v - !!B.p.v) || ((A.p.d || 99) - (B.p.d || 99)) || (A.i - B.i));
+  const li = rows.map(({p, i})=>{ const meta = [t("pcc_" + p.c), p.d ? fill(t("plDay"), {n:p.d}) : "", p.a || ""].filter(Boolean).join(" · ");
+    return `<li class="${p.v ? "ok" : ""}"><button type="button" class="pk-box" data-pc="tog" data-i="${i}" role="checkbox" aria-checked="${!!p.v}"><i aria-hidden="true">${p.v ? "✓" : ""}</i><span><b>${PC_ICON[p.c]} ${esc(p.n)}</b><small>${esc(meta)}</small></span></button>${p.lat != null ? `<a class="pc-map" href="${pcMapUrl(p)}" rel="noopener" aria-label="${esc(t("pcMap"))}: ${esc(p.n)}">${i + 1}</a>` : ""}<button type="button" class="pk-del" data-pc="del" data-i="${i}" aria-label="${esc(t("pcDel"))}: ${esc(p.n)}">×</button></li>`; }).join("");
+  const chips = cats.length > 1 ? `<div class="pc-chips"><button type="button" class="pk-chip" data-pc="f" data-k="" aria-pressed="${!pcFilter}">${t("pcAll")}</button>${cats.map(c=>`<button type="button" class="pk-chip" data-pc="f" data-k="${c}" aria-pressed="${pcFilter===c}">${PC_ICON[c]} ${t("pcc_" + c)}</button>`).join("")}</div>` : "";
+  const dr = pcDraft, dsel = days ? `<label class="cmplbl"><span>${t("pcDay")}</span><select class="cmpin" name="d"><option value="0">${t("pcNoDay")}</option>${Array.from({length: days}, (_, j)=>`<option value="${j + 1}" ${dr.d===j + 1 ? "selected" : ""}>${fill(t("plDay"), {n:j + 1})}</option>`).join("")}</select></label>` : "";
+  const res = pcRes && pcRes.length ? `<ul class="pcres">${pcRes.map((r, j)=>`<li><button type="button" data-pc="pick" data-j="${j}"><b>${PC_ICON[r.c]} ${esc(r.n)}</b>${r.a ? `<small>${esc(r.a)}</small>` : ""}</button></li>`).join("")}</ul>` : "";
+  return `<details class="plsec" data-sec="places" ${secOpen("places") ? "open" : ""}><summary><span>🏛 ${t("pcTitle")}</span><small>${list.length ? v + " / " + list.length : t("pcNone")}</small></summary>
+    <div class="plbody">${list.length ? `<div class="pk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="${v}" aria-label="${esc(t("pcTitle"))}"><i style="width:${v / list.length * 100}%"></i></div>` : `<p class="secp">${t("pcEmpty")}</p>`}
+    ${chips}${pcMiniMap(list)}${li ? `<ul class="pk-list pclist">${li}</ul>` : ""}
+    <form class="pcadd" data-pc-form novalidate>
+      <label class="cmplbl"><span>${t("pcName")}</span><input class="cmpin" name="n" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="${esc(t("pcNamePh"))}" value="${esc(dr.n)}"></label>
+      <div class="pcrow"><label class="cmplbl"><span>${t("pcCat")}</span><select class="cmpin" name="c">${PC_CATS.map(c=>`<option value="${c}" ${c===dr.c ? "selected" : ""}>${PC_ICON[c]} ${t("pcc_" + c)}</option>`).join("")}</select></label>${dsel}</div>
+      ${pcPick ? `<p class="pcpick">📍 ${esc(fill(t("pcPicked"), {a: pcPick.a || pcPick.n}))} <button type="button" class="pk-del" data-pc="unpick" aria-label="${esc(t("pcUnpick"))}">×</button></p>` : ""}
+      <div class="nxrow"><button type="button" class="savebtn" data-pc="search" ${pcBusy ? "disabled" : ""}>🔍 ${pcBusy ? t("pcSearching") : t("pcSearch")}</button><button type="submit" class="savebtn primary">${t("pcAdd")}</button></div>
+      <p class="pcmsg" aria-live="polite">${esc(pcMsg)}</p>${res}
+      <small class="ppsrc">${t("pcSrc")}</small>
+    </form></div></details>`;
+}
+function pcReadForm(){
+  const f = document.querySelector("[data-pc-form]"); if(!f) return;
+  pcDraft = {n: f.n.value, c: PC_CATS.includes(f.c.value) ? f.c.value : "other", d: f.d ? +f.d.value || 0 : 0};
+}
+function pcRender(focusSel){
+  renderPlan();
+  const el = focusSel && document.querySelector(focusSel); if(el) el.focus({preventScroll:true});
+}
+async function pcSearch(){
+  const x = extraGet(); if(!x.next || pcBusy) return;
+  pcReadForm(); const q = pcDraft.n.replace(/\s+/g, " ").trim();
+  if(q.length < 2){ pcMsg = t("pcNeed"); pcRender("[data-pc-form] [name=n]"); return; }
+  pcBusy = true; pcMsg = ""; pcRes = null; pcRender();
+  const code = x.next.code, city = Object.values(CITY).flat().find(c=>c.cc===code);
+  const u = "https://photon.komoot.io/api/?limit=15&lang=en&q=" + encodeURIComponent(q.slice(0, 80)) + (city ? "&lat=" + city.lat + "&lon=" + city.lon : "");
+  try{
+    const ctl = new AbortController(), tm = setTimeout(()=>ctl.abort(), 9000);
+    const r = await fetch(u, {signal: ctl.signal, credentials:"omit", referrerPolicy:"no-referrer"}); clearTimeout(tm);
+    if(!r.ok) throw new Error("http " + r.status);
+    const j = await r.json(), all = (Array.isArray(j && j.features) ? j.features : []).map(pcFromFeature).filter(o=>o && isFinite(o.lat) && isFinite(o.lon));
+    const inC = all.filter(o=>o.cc===code || (code==="RS" && o.cc==="XK"));
+    pcRes = (inC.length ? inC : all).slice(0, 6);
+    if(!pcRes.length) pcMsg = t("pcNoRes");
+  }catch(e){ pcRes = null; pcMsg = t("pcOffline"); }
+  pcBusy = false; pcRender(pcRes && pcRes.length ? "[data-pc=pick]" : "[data-pc-form] [name=n]");
+}
+document.addEventListener("input", e=>{ const f = e.target && e.target.closest && e.target.closest("[data-pc-form]"); if(f) pcReadForm(); });
+document.addEventListener("change", e=>{ const f = e.target && e.target.closest && e.target.closest("[data-pc-form]"); if(f) pcReadForm(); });
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-pc]"); if(!b) return;
+  const a = b.dataset.pc;
+  if(a==="f"){ pcFilter = b.dataset.k || ""; pcRender(`[data-pc="f"][data-k="${pcFilter}"]`); return; }
+  if(a==="search"){ pcSearch(); return; }
+  if(a==="pick"){ const r = pcRes && pcRes[+b.dataset.j]; if(!r) return; pcReadForm(); pcPick = r; pcDraft.n = r.n; pcDraft.c = r.c; pcRes = null; pcMsg = ""; pcRender(".pcadd [type=submit]"); return; }
+  if(a==="unpick"){ pcReadForm(); pcPick = null; pcRender("[data-pc-form] [name=n]"); return; }
+  if(DEMO){ toast(t("demoS")); return; }
+  const x = extraGet(), list = x.places || [], p = list[+b.dataset.i]; if(!p) return;
+  if(a==="tog") p.v = !p.v; else if(a==="del") list.splice(+b.dataset.i, 1); else return;
+  pcReadForm(); x.places = list; extraSet(x);
+  const i = +b.dataset.i; pcRender(a==="tog" ? `[data-pc="tog"][data-i="${i}"]` : "[data-pc-form] [name=n]");
+});
+document.addEventListener("submit", e=>{
+  const f = e.target.closest && e.target.closest("[data-pc-form]"); if(!f) return;
+  e.preventDefault(); pcReadForm();
+  const name = pcDraft.n.replace(/\s+/g, " ").trim();
+  if(!name){ pcMsg = t("pcNeed"); pcRender("[data-pc-form] [name=n]"); return; }
+  if(DEMO){ toast(t("demoS")); return; }
+  const x = extraGet(), list = x.places || [];
+  if(list.length >= PC_MAX){ toast(t("pcFull"), true); return; }
+  if(list.some(p=>fold(p.n)===fold(name))){ toast(t("pcDup"), true); return; }
+  const pl = normPlace({n:name, c:pcDraft.c, d:pcDraft.d, lat: pcPick ? pcPick.lat : null, lon: pcPick ? pcPick.lon : null, a: pcPick ? pcPick.a : ""});
+  if(!pl) return;
+  list.push(pl); x.places = list; extraSet(x);
+  pcDraft = {n:"", c:pcDraft.c, d:pcDraft.d}; pcPick = null; pcRes = null; pcMsg = "";
+  pcRender("[data-pc-form] [name=n]");
+});
 function tripFromPlan(x){
   const o = {from: x.next.date, year: x.next.date.slice(0,4)}, days = ((x.plan && x.plan.days) || []);
   if(days.length > 1){ const [y,m,d] = x.next.date.split("-").map(Number); o.to = ymd(new Date(y, m-1, d + days.length - 1)); }
   const note = days.map((v, i)=>v.trim() ? fill(t("plDay"), {n:i+1}) + ": " + v.trim() : "").filter(Boolean).join("\n");
-  if(note) o.note = note.slice(0, 5000);
+  const vis = (x.places || []).filter(p=>p.v).map(p=>p.n);
+  const all = [note, vis.length ? fill(t("pcNote"), {l: vis.join(", ")}) : ""].filter(Boolean).join("\n\n");
+  if(all) o.note = all.slice(0, 5000);
   const {tot} = expSums(x.exp); if(tot){ o.cost = Math.round(tot*100)/100; o.cur = (x.exp && x.exp.cur) || curDef(); }
   return o;
 }
@@ -5591,6 +5735,7 @@ async function planCode(){
   if(x.plan && x.plan.days.some(d=>d.trim())) o.p = x.plan.days;
   if(x.pack && x.pack.items.length) o.k = x.pack.items.map(i=>[i.t, i.c]);
   if(x.flight && x.flight.no) o.f = x.flight;
+  if(x.places && x.places.length) o.z = x.places.slice(0, 40).map(p=>[p.n, p.c, p.d || 0, p.lat != null ? p.lat : null, p.lon != null ? p.lon : null, p.a || ""]);
   if(name) o.n = name;
   const raw = new TextEncoder().encode(JSON.stringify(o));
   try{ return "AT1." + b64u(await zip(raw, true)); }catch(e){ return "AT0." + b64u(raw); }
@@ -5603,14 +5748,15 @@ async function readPlan(text){
     if(!o || !BY_CODE[o.c] || !/^\d{4}-\d\d-\d\d$/.test(o.d || "")) return null;
     const p = Array.isArray(o.p) ? o.p.slice(0, PL_MAX).map(d=>String(d || "").slice(0, 400)) : [];
     const k = Array.isArray(o.k) ? o.k.slice(0, PK_MAX).filter(i=>Array.isArray(i) && i[0]).map(i=>[String(i[0]).replace(/\s+/g, " ").trim().slice(0, 40), PK_CATS.includes(i[1]) ? i[1] : "other"]).filter(i=>i[0]) : [];
-    return {c:o.c, d:o.d, p, k, f: normFlight(o.f), n: String(o.n || "").trim().slice(0, 24)};
+    const z = Array.isArray(o.z) ? o.z.slice(0, PC_MAX).map(a=>Array.isArray(a) ? normPlace({n:a[0], c:a[1], d:a[2], lat:a[3], lon:a[4], a:a[5]}) : null).filter(Boolean) : [];
+    return {c:o.c, d:o.d, p, k, z, f: normFlight(o.f), n: String(o.n || "").trim().slice(0, 24)};
   }catch(e){ return null; }
 }
 const itemsTxt = n => n + " " + (lang==="en" ? (n===1 ? "item" : "items") : srPl(n, "stavka", "stavke", "stavki"));
 function planInHTML(){
   const p = planPending; if(!p) return "";
   const c = BY_CODE[p.c], x = extraGet(), cur = x.next && (x.next.code !== p.c || x.plan) ? BY_CODE[x.next.code] : null, past = daysTo(p.d) < 0;
-  const bits = [p.p.length ? fill(t("spInDays"), {n: daysTxt(p.p.length)}) : "", p.k.length ? itemsTxt(p.k.length) : "", p.f && p.f.no ? fill(t("spInFl"), {f:p.f.no}) : ""].filter(Boolean).join(" · ");
+  const bits = [p.p.length ? fill(t("spInDays"), {n: daysTxt(p.p.length)}) : "", p.k.length ? itemsTxt(p.k.length) : "", p.z.length ? placesTxt(p.z.length) : "", p.f && p.f.no ? fill(t("spInFl"), {f:p.f.no}) : ""].filter(Boolean).join(" · ");
   return `<section class="nextc spin" id="spIn"><h3>${p.n ? esc(fill(t("spInTn"), {n:p.n})) : t("spInT")}</h3>
     <div class="nx-top"><span class="nx-flag" aria-hidden="true">${c.flag}</span><div class="nx-txt"><b>${esc(c.name)}</b><span>${esc(nxDateTxt(p.d))}</span>${bits ? `<span>${esc(bits)}</span>` : ""}</div></div>
     ${past ? `<p class="docwarn">${t("spPast")}</p>` : cur ? `<p class="docwarn">${esc(fill(t("spReplace"), {c:cur.name}))}</p>` : ""}
@@ -5640,11 +5786,12 @@ document.addEventListener("click", e=>{
   if(b.dataset.sp==="yes" && p){
     if(DEMO){ toast(t("demoS")); renderPlan(); return; }
     const x = extraGet();
-    if(!x.next || x.next.code !== p.c){ delete x.exp; delete x.pack; delete x.flight; }
+    if(!x.next || x.next.code !== p.c){ delete x.exp; delete x.pack; delete x.flight; delete x.places; }
     x.next = {code:p.c, date:p.d};
     if(p.p.length) x.plan = {days:p.p}; else delete x.plan;
     if(p.k.length) packAdd(x, p.k);
     if(p.f) x.flight = p.f;
+    if(p.z.length) x.places = p.z;
     extraSet(x); scheduleNext(true); scheduleFlight(); toast(t("spDone"));
   }
   renderPlan(); nextChipSync();
@@ -5830,15 +5977,15 @@ document.addEventListener("click", e=>{
     else if(a==="save"){
       const code = $("nxCode") && $("nxCode").value, date = $("nxDate") && $("nxDate").value;
       if(!BY_CODE[code] || !/^\d{4}-\d\d-\d\d$/.test(date||"")){ toast(t("nxNeed"), true); return; }
-      if(!x.next || x.next.code !== code){ delete x.pack; delete x.plan; delete x.exp; delete x.flight; }
+      if(!x.next || x.next.code !== code){ delete x.pack; delete x.plan; delete x.exp; delete x.flight; delete x.places; }
       x.next = {code, date}; extraSet(x); nxEdit = false; scheduleNext(true);
     }
-    else if(a==="del"){ delete x.next; delete x.pack; delete x.plan; delete x.exp; delete x.flight; extraSet(x); scheduleNext(false); scheduleFlight(); }
+    else if(a==="del"){ delete x.next; delete x.pack; delete x.plan; delete x.exp; delete x.flight; delete x.places; extraSet(x); scheduleNext(false); scheduleFlight(); }
     else if(a==="done"){
       // putovanje je prošlo: datumi, plan po danima i troškovi se prenose u novo putovanje u Dnevniku (korisnik ga pregleda i sačuva)
       clearTimeout(plSaveT); if(x.plan) document.querySelectorAll("[data-pday]").forEach(ta=>{ const i = +ta.dataset.pday; if(i < x.plan.days.length) x.plan.days[i] = ta.value; });
       const code = x.next && x.next.code, pre = x.next ? tripFromPlan(x) : null;
-      delete x.next; delete x.pack; delete x.plan; delete x.exp; delete x.flight; extraSet(x); scheduleNext(false); scheduleFlight();
+      delete x.next; delete x.pack; delete x.plan; delete x.exp; delete x.flight; delete x.places; extraSet(x); scheduleNext(false); scheduleFlight();
       if(code && !DEMO){
         if(!isBeen(code)){ marks[code] = "been"; delete prio[code]; changed(); }
         setPage("journal"); jStartTrip(code);
