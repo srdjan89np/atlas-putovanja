@@ -6,7 +6,7 @@ name: Firebase Hosting
 on:
   push:
     branches: [main]
-    paths: ["web/**", "firebase.json", ".github/workflows/hosting.yml"]
+    paths: ["web/**", "firebase.json", ".github/workflows/hosting.yml", "scripts/deals.js"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +24,13 @@ jobs:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           if [ -z "$SA" ]; then echo "::error::Nedostaje tajna FIREBASE_SERVICE_ACCOUNT"; exit 1; fi
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Avio ponude (da objava sajta ne obriše fajl sa cenama)
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+        run: node scripts/deals.js || true
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

@@ -1,0 +1,30 @@
+# Jednom dnevno: najjeftiniji letovi iz Beograda → https://atlas-putovanja.web.app/deals/BEG.json
+# Tajne: TRAVELPAYOUTS_TOKEN (Travelpayouts API token) i FIREBASE_SERVICE_ACCOUNT; unosi ih vlasnik repozitorijuma.
+name: Avio ponude
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hosting
+  cancel-in-progress: false
+jobs:
+  deals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Preuzmi cene
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+        run: node scripts/deals.js && ls -la web/deals || true
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: atlas-putovanja
+          channelId: live

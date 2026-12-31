@@ -7,7 +7,7 @@ const FONT=fs.readFileSync(path.join(__dirname,'..','fonts','manrope.woff')),MON
 const css=`@font-face{font-family:'Manrope';font-weight:500 800;src:url(data:font/woff;base64,${FONT.toString('base64')}) format('woff')}@font-face{font-family:'JetBrains Mono';src:url(data:font/woff;base64,${MONO.toString('base64')}) format('woff')}`;
 async function open(dsf=2,K=1,lang='sr'){
   const b=await chromium.launch(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{});const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:dsf,locale:lang==='en'?'en-GB':'sr-RS',timezoneId:'Europe/Belgrade'});
-  await ctx.route(/fonts\.googleapis\.com/,r=>r.fulfill({contentType:'text/css',body:css}));await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
+  await ctx.route(/fonts\.googleapis\.com/,r=>r.fulfill({contentType:'text/css',body:css}));await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());await ctx.route(/atlas-putovanja\.web\.app\/deals\//,r=>r.fulfill({status:200,contentType:'application/json',body:'{}'}));
   await ctx.addInitScript(([K,L])=>{window.__K=K;window.__LANG=L},[K,lang]);
   await ctx.addInitScript(()=>{ // fixed clock: Sun 29 Nov 2026 12:30, advancing
     const base=new Date('2026-12-06T12:30:00+01:00').getTime(), t0=Date.now(), RD=Date;
