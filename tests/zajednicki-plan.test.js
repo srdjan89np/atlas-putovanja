@@ -25,6 +25,8 @@ async function user(uid,first,extra){const {b,p}=await open(1,1,L);const errs=[]
 (async()=>{
 const A=await user('U1','Srđan',{next:{code:'JP',date:'2027-03-20'},plan:{days:['Dolazak','Grad']},places:[{n:'Ichiran ramen',c:'food',d:1}],docs:{pass:'2030-01-01'}});
 ok(await A.p.$('[data-sh=create]')!==null,'create button when logged in');
+await A.p.click('[data-sh=hide]');await A.p.waitForTimeout(150);ok(await A.p.$('[data-sh=create]')===null,'remove hides card');
+await A.p.evaluate(()=>{localStorage.removeItem('atlas-sh-hide');renderPlan();});await A.p.waitForTimeout(150);
 await A.p.click('[data-sh=create]');await A.p.waitForTimeout(600);
 const id=Object.keys(DB)[0];
 ok(id&&id.length===20&&DB[id].owner==='U1'&&DB[id].members.join()==='U1','doc created');
@@ -61,11 +63,11 @@ await C.p.click('[data-sh=join]');await C.p.waitForTimeout(700);
 ok(DB[id].members.length===10&&/10/.test(await C.p.textContent('.shinv')),'full at 10');
 DB[id].members=DB[id].members.slice(0,2);
 // saputnik napušta
-await B.p.click('[data-sh=leave]');await B.p.waitForTimeout(800);
+await B.p.click('[data-sh=leave]');await B.p.waitForTimeout(150);await B.p.click('[data-sh=leaveok]');await B.p.waitForTimeout(800);
 ok(DB[id].members.join()==='U1'&&!(await B.p.evaluate(()=>extraGet().shared))&&(await B.p.evaluate(()=>extraGet().next.code))==='JP','member leaves, keeps copy');
 // vlasnik prestaje da deli
-await A.p.click('[data-sh=leave]');await A.p.waitForTimeout(800);
-ok(!DB[id]&&!(await A.p.evaluate(()=>extraGet().shared)),'owner stops sharing (doc deleted)');
+await A.p.click('[data-sh=leave]');await A.p.waitForTimeout(150);ok(await A.p.$('[data-sh=invite]')===null,'confirm hides invite');await A.p.click('[data-sh=leaveok]');await A.p.waitForTimeout(800);
+ok(!DB[id]&&!(await A.p.evaluate(()=>extraGet().shared)),'owner stops sharing (doc deleted)');ok(/isključen|Sharing is off/.test(await A.p.evaluate(()=>window.__T.join('|'))),'owner stop message');{const h=await A.p.evaluate(()=>{const e=document.querySelector('.shcard');return (e?e.outerHTML:'none').slice(0,300)+' next:'+!!extraGet().next+' hide:'+localStorage.getItem('atlas-sh-hide')});ok(await A.p.$('[data-sh=invite]')===null&&await A.p.$('[data-sh=create]')!==null,'after stop: create, no invite '+h);}
 // odjava dok je plan uključen: poruka da se prijavi, bez slanja
 await A.p.evaluate(()=>{const x=extraGet();x.shared={id:'Ab3dEf6hIj9kLm2nOp5q',role:'owner',owner:'U1',upd:1,members:['U1','U2'],names:{U1:'S',U2:'A'}};localStorage.setItem('atlas-putovanja-v1-extra',JSON.stringify(x));acc={};renderPlan();});await A.p.waitForTimeout(200);
 ok(await A.p.$('.shcard:not(.on) [data-sh=login]')!==null && await A.p.$('.shcard.on')===null,'signed out with shared plan: sign-in card');
