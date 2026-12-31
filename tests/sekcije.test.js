@@ -9,9 +9,10 @@ const H=async()=>p.evaluate(()=>Math.round(document.documentElement.scrollHeight
 await p.evaluate(()=>setPage('plan')); await p.waitForTimeout(400);
 ok(await p.$$eval('.plsec[open]',a=>a.length)===0,'plan sections closed by default'); console.log('plan screens',await H());
 ok(await p.$('.pk-list, .pkl li')===null || await p.evaluate(()=>pkClosed()),'pack closed');
-await p.click('.plsec[data-sec=exp] summary'); await p.waitForTimeout(200);
-ok(await p.evaluate(()=>localStorage.getItem('atlas-sec-exp'))==='1','remembers open');
-await p.evaluate(()=>renderPlan()); ok(await p.$('.plsec[data-sec=exp][open]')!==null,'stays open after rerender');
+await p.click('[data-psheet=exp]'); await p.waitForTimeout(200);
+ok(await p.isVisible('#planSheet [data-sec=exp]'),'tile opens section in sheet');
+await p.evaluate(()=>renderPlan()); ok(await p.isVisible('#planSheet [data-sec=exp]'),'sheet stays open after rerender');
+await p.keyboard.press('Escape'); ok(!(await p.isVisible('#planSheet')),'escape closes sheet');
 await p.screenshot({path:path.join(OUT,'f-plan.png')});
 await p.evaluate(()=>gotoCountry('JP')); await p.waitForTimeout(600);
 const pr=await p.$('#list .more .prep'); await pr.screenshot({path:path.join(OUT,'f-prep.png')});

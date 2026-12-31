@@ -3,7 +3,7 @@ const {open,ok,watch,APP}=require('./harness.js');
 const L=process.argv[2]||'sr';
 (async()=>{const {b,p}=await open(1,1,L);const errs=watch(p);
 await p.evaluate(()=>localStorage.setItem('atlas-putovanja-v1-extra',JSON.stringify({next:{code:'ES',date:'2027-03-20'}})));await p.reload();await p.waitForTimeout(1500);
-await p.evaluate(()=>{setPage('plan');document.querySelectorAll('.plsec').forEach(d=>d.open=true);});await p.waitForTimeout(300);
+await p.evaluate(()=>{setPage('plan');planSheetOpen('docs');});await p.waitForTimeout(300);
 const r=await p.$$eval('input[type=date]',a=>a.map(e=>({v:!!e.value,d:e.classList.contains('dempty')})));
 ok(r.length>0&&r.every(x=>x.v?!x.d:x.d),'prazna polja za datum su označena (dempty), popunjena nisu: '+r.length);
 const el=await p.$('input[type=date][data-doc]');

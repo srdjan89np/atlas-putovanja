@@ -9,7 +9,7 @@ await p.reload();await p.waitForTimeout(1500);
 await p.evaluate(()=>{window.__T=[];window.toast=(m)=>window.__T.push(m);window.__NS=[];window.__nativeNotify={perm:async()=>true,set:async(l,ids)=>{window.__NS.push({l,ids});}};});
 // ---- let
 await p.evaluate(()=>{setPage('plan');});await p.waitForTimeout(300);
-ok(await p.$('[data-sec=flight]')!==null,'flight section shown');
+ok(await p.$('[data-psheet=flight]')!==null,'flight tile shown');await p.evaluate(()=>planSheetOpen('flight'));await p.waitForTimeout(200);
 await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true)); await p.fill('[data-fl=no]','ju500'); await p.dispatchEvent('[data-fl=no]','change'); await p.waitForTimeout(300);
 await p.fill('[data-fl=time]','06:30'); await p.dispatchEvent('[data-fl=time]','change'); await p.waitForTimeout(500);
 let x=await p.evaluate(()=>extraGet());
@@ -20,7 +20,7 @@ ok(ns&&ns.l.length===2&&ns.l[0].at===dep-24*36e5&&ns.l[1].at===dep-3*36e5,'fligh
 await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true)); await p.fill('[data-fl=no]','hello world'); await p.dispatchEvent('[data-fl=no]','change'); await p.waitForTimeout(300);
 x=await p.evaluate(()=>extraGet()); ok(x.flight.no==='JU500','invalid number rejected'); ok((await p.evaluate(()=>window.__T)).some(s=>/JU 500|BA 123/.test(s)),'bad flight toast');
 await p.evaluate(()=>renderPlan());
-ok(/JU500/.test(await p.textContent('[data-sec=flight] summary')),'summary shows flight');
+ok(/JU500/.test(await p.textContent('[data-sec=flight] summary')),'summary shows flight');ok(/JU500/.test(await p.textContent('[data-psheet=flight]')),'tile shows flight');await p.evaluate(()=>planSheetClose());
 // ---- deli plan
 const code=await p.evaluate(()=>planCode());
 ok(/^AT1\./.test(code),'plan code compressed '+code.length+' chars');

@@ -5,7 +5,7 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m); if(!c) process.exitCode=1;}
 (async()=>{const {b,p}=await open(1,1,L);const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.evaluate(()=>{localStorage.setItem('atlas-putovanja-v1-extra',JSON.stringify({next:{code:'JP',date:'2027-03-20'},plan:{days:['Dolazak, Šinjuku','Grad','']},places:[
  {n:'Ichiran ramen',c:'food',d:1,lat:35.69,lon:139.70},{n:'Imperial Palace',c:'sight',d:2,v:true},{n:'Senso-ji',c:'sight',d:3},{n:'Ghibli Museum',c:'museum',lat:35.6962,lon:139.5704,a:'Mitaka, Japan'}]}));localStorage.setItem('atlas-sec-days','1');});
-await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>setPage('plan'));await p.waitForTimeout(300);
+await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>{setPage('plan');planSheetOpen('days');});await p.waitForTimeout(300);
 // znamenitosti ispod dana
 const d1=await p.$$eval('.pday',ds=>ds.map(d=>[...d.querySelectorAll('.pdpl li')].map(l=>l.textContent.trim())));
 ok(d1.length===3&&/Ichiran/.test(d1[0][0])&&/Imperial/.test(d1[1][0])&&/Senso/.test(d1[2][0]),'places under days '+JSON.stringify(d1));

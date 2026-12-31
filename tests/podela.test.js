@@ -4,7 +4,7 @@ const L=process.argv[2]||'sr';
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m); if(!c) process.exitCode=1;};
 (async()=>{const {b,p}=await open(1,1,L);const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.evaluate(()=>{localStorage.setItem('atlas-putovanja-v1-extra',JSON.stringify({next:{code:'JP',date:'2027-03-20'},exp:{items:[],budget:0,cur:'EUR'}}));localStorage.setItem('atlas-sec-exp','1');});
-await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>setPage('plan'));await p.waitForTimeout(300);
+await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>{setPage('plan');planSheetOpen('exp');});await p.waitForTimeout(300);
 ok(await p.$('.split [data-sp-form]')!==null,'people form');
 ok(await p.$('[data-ex-form] [name=p]')===null,'no payer select alone');
 for(const n of ['Ana','Marko']){ await p.fill('[data-sp-form] [name=n]',n); await p.click('[data-sp-form] [type=submit]'); await p.waitForTimeout(200); }

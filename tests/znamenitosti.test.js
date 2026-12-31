@@ -11,7 +11,7 @@ let calls=[], fail=false;
 await p.route(/photon\.komoot\.io/,r=>{calls.push(r.request().url()); if(fail) return r.abort(); r.fulfill({contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(FEAT)});});
 await p.evaluate(()=>{localStorage.setItem('atlas-putovanja-v1-extra',JSON.stringify({next:{code:'JP',date:'2027-03-20'},plan:{days:['Dolazak','Grad','Izlet']}}));localStorage.setItem('atlas-sec-places','1');});
 await p.reload();await p.waitForTimeout(1500);
-await p.evaluate(()=>{window.__T=[];window.toast=(m)=>window.__T.push(m);setPage('plan');});await p.waitForTimeout(300);
+await p.evaluate(()=>{window.__T=[];window.toast=(m)=>window.__T.push(m);setPage('plan');planSheetOpen('places');});await p.waitForTimeout(300);
 ok(await p.$('[data-sec=places]')!==null,'section shown');
 const sum=await p.textContent('[data-sec=places] summary');
 ok(L==='sr'?/Znamenitosti/.test(sum):/Places to visit/.test(sum),'title: '+sum.trim());
@@ -70,13 +70,13 @@ ok(pre.note&&(L==='sr'?/Posećena mesta: Ichiran ramen/:/Places visited: Ichiran
 const nx=await p.evaluate(()=>normExtra({next:{code:'JP',date:'2027-03-20'},places:[{n:'  A  b ',c:'zzz',d:99,lat:200,lon:5},{n:''},{n:'X',lat:0,lon:0},null]}).places);
 ok(nx.length===2&&nx[0].n==='A b'&&nx[0].c==='other'&&!nx[0].d&&nx[0].lat==null&&nx[1].lat==null,'normalize '+JSON.stringify(nx));
 // brisanje putovanja briše mesta
-await p.click('[data-nx=del]'); await p.waitForTimeout(300);
+await p.evaluate(()=>planSheetClose());await p.click('[data-nx=del]'); await p.waitForTimeout(300);
 ok(!(await p.evaluate(()=>extraGet().places)),'delete trip clears places');
 // mali ekran: bez horizontalnog skrola
 await p.evaluate(()=>{localStorage.setItem('atlas-putovanja-v1-extra',JSON.stringify({next:{code:'JP',date:'2027-03-20'},plan:{days:['a','b']},places:[{n:'Veoma dugačak naziv mesta koje ima mnogo reči u sebi',c:'museum',d:1,lat:35.7,lon:139.7,a:'Tokyo, Japan'},{n:'B',c:'food',lat:35.6,lon:139.8}]}));renderPlan();});
 await p.setViewportSize({width:280,height:640}); await p.waitForTimeout(300);
 const ov=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
 ok(ov<=0,'no overflow at 280px ('+ov+')');
-await p.$eval('[data-sec=places]',e=>e.scrollIntoView()); await p.screenshot({path:path.join(OUT,'znamenitosti-'+L+'.png')});
+await p.evaluate(()=>{renderPlan();planSheetOpen('places');});await p.waitForTimeout(300);await p.screenshot({path:path.join(OUT,'znamenitosti-'+L+'.png')});
 ok(errs.length===0,'no errors '+errs.join(' | '));
 await b.close();})();
