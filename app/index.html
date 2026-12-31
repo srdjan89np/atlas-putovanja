@@ -1534,11 +1534,11 @@ const T = {
   qScore:"Tačnih odgovora: {s} od {n}", qMyT:"Tvoji rezultati", qStStreak:"dana zaredom", qStLong:"najduži niz", qStBest:"najviše poena", qBest:"Najbolji rezultat: {s} poena", qNoBest:"Još nije igrano", qAgain:"Igraj ponovo", qOther:"Druga vrsta kviza", qProg:"Pitanje {i} od {n}", qQuit:"Prekini",
   howTo:"Kako radi", adLabel:"Reklama · 320×50", adAria:"Reklama", skip:"Preskoči", back:"Nazad", next:"Dalje", start:"Počni",
   o1t:"Dobro došli u Atlas putovanja", o1p:"Vodi evidenciju o svim posećenim državama i onima koje tek želiš da vidiš. Svih 195 država na jednom mestu.",
-  o2t:"Označi države", o2p:"Zvezdica znači da želiš da posetiš državu, a kvačica da si već bio tamo. Ponovni dodir briše oznaku.",
+  o2t:"Označi države", o2p:"Zvezdica znači da želiš da posetiš državu, a kvačica da je država posećena. Ponovni dodir briše oznaku. Države možeš brzo da označiš i iz slika na telefonu.",
   o3t:"Mapa i globus", o3p:"Na Mapi dodirni državu da je označiš, a Mapa / Globus menja prikaz. Kartica države ima osnovne podatke, Pre puta (utičnica, vreme, napojnica), osnovne fraze i konvertor valuta.",
-  o4t:"Dnevnik i Plan", o4p:"Dnevnik čuva svako putovanje kao pečat, sa gradovima, datumima, troškovima i galerijom slika. U Planu su sledeće putovanje sa planom po danima, troškovima, spiskom za put, dokumentima i letom, a plan možeš da podeliš sa saputnikom.",
-  o5t:"Kviz", o5p:"Pogađaj zastave, glavne gradove, oblike država i države na mapi, po regionima ili na vreme. Dnevni izazov je isti za sve, a duelom izazoveš prijatelja.",
-  o6t:"Ja i podešavanja", o6p:"Na stranici Ja su statistika, mapa kroz godine, godišnji pregled, dostignuća i poređenje sa prijateljem. U Podešavanjima biraš temu i jezik i praviš rezervnu kopiju. Dodaj i widget na početni ekran telefona."},
+  o4t:"Dnevnik i Plan", o4p:"Dnevnik čuva svako putovanje kao pečat, sa gradovima, datumima, troškovima, galerijom i rutom. Dodir na pečat otvara sliku za deljenje. Plan je kontrolna tabla za sledeće putovanje: let, plan po danima, znamenitosti, troškovi sa podelom, spisak za put i dokumenta. Zajednički plan uređuješ sa do 10 saputnika.",
+  o5t:"Kviz", o5p:"Pogađaj zastave, glavne gradove i oblike država, po regionima ili u brzoj rundi. Dnevni izazov je isti za sve i čuva tvoj niz dana, a duelom izazoveš prijatelja.",
+  o6t:"Ja i podešavanja", o6p:"Na stranici Ja su statistika, mapa kroz godine, poster za štampu, godišnji pregled, medalje i nivoi u Dostignućima i poređenje sa prijateljem. U Podešavanjima biraš temu i jezik i praviš rezervnu kopiju. Dodaj i widget na početni ekran telefona."},
  en:{eyebrow:"195 countries · ISO 3166", title:"Travel Atlas", visited:"visited", ofWorld:"of all countries", onWish:"on wish list",
   worldMap:"World map", mapAria:"World map with marked countries", loadingMap:"Loading map…", mapFail:"The map can't load right now. The list below still works.",
   zoomIn:"Zoom in", zoomOut:"Zoom out", zoomAll:"Whole map", been:"Visited", want:"Want to go", all:"All", hint:"Tap a country on the map to mark it.", share:"Share map",
@@ -1609,11 +1609,11 @@ const T = {
   qScore:"Correct answers: {s} of {n}", qMyT:"Your results", qStStreak:"day streak", qStLong:"longest streak", qStBest:"best score", qBest:"Best score: {s} points", qNoBest:"Not played yet", qAgain:"Play again", qOther:"Change quiz type", qProg:"Question {i} of {n}", qQuit:"Quit",
   howTo:"How it works", adLabel:"Ad · 320×50", adAria:"Advertisement", skip:"Skip", back:"Back", next:"Next", start:"Get started",
   o1t:"Welcome to Travel Atlas", o1p:"Keep track of every country you've visited and the ones you still want to see. All 195 countries in one place.",
-  o2t:"Mark countries", o2p:"A star means you want to go, a tick means you've been there. Tap again to clear the mark.",
+  o2t:"Mark countries", o2p:"A star means you want to go, a tick means you've been there. Tap again to clear the mark. You can also add countries quickly from the photos on your phone.",
   o3t:"Map and globe", o3p:"On the Map, tap a country to mark it; Map / Globe switches the view. The country card has key facts, Before you go (plugs, time, tipping), basic phrases and a currency converter.",
-  o4t:"Journal and Plan", o4p:"Journal keeps every trip as a stamp, with cities, dates, costs and a photo gallery. Plan holds your next trip with a day-by-day plan, costs, packing list, documents and flight, and you can share it with a travel buddy.",
-  o5t:"Quiz", o5p:"Guess flags, capitals, country shapes and countries on the map, by region or against the clock. The daily challenge is the same for everyone, and a duel lets you challenge a friend.",
-  o6t:"Me and settings", o6p:"The Me page has your stats, map through the years, year in review, achievements and comparing with a friend. Settings let you pick the theme and language and make a backup. You can also add a widget to your home screen."}
+  o4t:"Journal and Plan", o4p:"Journal keeps every trip as a stamp, with cities, dates, costs, a photo gallery and the route. Tap a stamp to get an image to share. Plan is a dashboard for your next trip: flight, day-by-day plan, places, costs with splitting, packing list and documents. A shared plan can be edited with up to 10 travel buddies.",
+  o5t:"Quiz", o5p:"Guess flags, capitals and country shapes, by region or in a speed round. The daily challenge is the same for everyone and keeps your day streak, and a duel lets you challenge a friend.",
+  o6t:"Me and settings", o6p:"The Me page has your stats, map through the years, a print poster, year in review, medals and levels in Achievements and comparing with a friend. Settings let you pick the theme and language and make a backup. You can also add a widget to your home screen."}
 };
 const CONT = {sr:{E:"Evropa",A:"Azija",F:"Afrika",N:"Severna Amerika",S:"Južna Amerika",O:"Okeanija"},
               en:{E:"Europe",A:"Asia",F:"Africa",N:"North America",S:"South America",O:"Oceania"}};
@@ -4473,11 +4473,21 @@ const DEMO_DATA = {
     EG:{trips:[{year:"2017",cities:"Kairo, Hurgada"}]}},
   prio: {JP:3,IS:3,NO:2,MA:2,PE:1,AU:1}
 };
+// demo na engleskom: gradovi i beleške na engleskom
+const DEMO_NOTE_EN = {"Prvo veliko putovanje sa prijateljima.":"First big trip with friends.","Gondola u sumrak.":"A gondola at dusk.","Sunce, plaže i tapas.":"Sun, beaches and tapas.","Tramvaj 28 i pasteis de nata.":"Tram 28 and pastéis de nata.","Najlepše more do sada.":"The most beautiful sea so far.","Ajfelov toranj noću.":"The Eiffel Tower at night.","Božićni vašar.":"Christmas market.","Bosfor i čaj na svakom ćošku.":"The Bosphorus and tea on every corner.","Hrana za pamćenje.":"Food to remember.","Central park u jesen.":"Central Park in autumn."};
+function demoNotesEn(){
+  const n = JSON.parse(JSON.stringify(DEMO_DATA.notes));
+  for(const code in n) for(const tr of n[code].trips){
+    if(tr.cities) tr.cities = tr.cities.split(/,\s*/).map(c=>{ const x = (CITY[fold(c)] || []).find(y=>y.cc===code); return x ? x.en : c; }).join(", ");
+    if(tr.note && DEMO_NOTE_EN[tr.note]) tr.note = DEMO_NOTE_EN[tr.note];
+  }
+  return n;
+}
 function enterDemo(){
   if(DEMO) return;
   demoBackup = {marks:{...marks}, notes:cloneNotes(savedNotes), prio:{...prio}};
   DEMO = true; openJ = null; jStart = null;
-  marks = {...DEMO_DATA.marks}; setNotes(DEMO_DATA.notes); prio = {...DEMO_DATA.prio};
+  marks = {...DEMO_DATA.marks}; setNotes(lang==="en" ? demoNotesEn() : DEMO_DATA.notes); prio = {...DEMO_DATA.prio};
   document.body.classList.add("demo"); $("demobar").hidden = false;
   render(); setPage("home");
 }
@@ -4686,6 +4696,7 @@ function bigTextCheck(){ try{
 }catch(e){} }
 addEventListener("resize", bigTextCheck);
 function applyLang(){
+  if(typeof DEMO!=="undefined" && DEMO) setNotes(lang==="en" ? demoNotesEn() : DEMO_DATA.notes);
   bigTextCheck(); requestAnimationFrame(fitTabs); applyTheme(); skyTick(); try{ accRender(); }catch(e){} try{ cityChip(); }catch(e){} try{ widgetSync(); }catch(e){}
   // kratak datum (npr. „Sre, 25. nov“ / „Wed, 25 Nov“) da stane u zaglavlje i na uskim ekranima
   try{ const now = new Date(), loc = lang==="en" ? "en-GB" : "sr-Latn";
