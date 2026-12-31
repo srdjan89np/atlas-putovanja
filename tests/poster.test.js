@@ -3,8 +3,9 @@ const {open,OUT}=require('./harness.js');const path=require('path');const fs=req
 const L=process.argv[2]||'sr';
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m); if(!c) process.exitCode=1;};
 (async()=>{const {b,p}=await open(1,1,L);const errs=[];p.on('pageerror',e=>errs.push(e.message));
-ok(await p.$('#shareMenu [data-openposter]')!==null,'poster in share menu');
-await p.click('#shareBtn');await p.waitForTimeout(200);await p.click('#shareMenu [data-openposter]');await p.waitForTimeout(500);
+ok(await p.$('#shareMenu [data-openposter]')===null&&await p.$('#maptools #posterBtn')!==null,'poster button next to share and compare');
+const bt=await p.$$eval('#maptools > .savebtn:not([hidden]), #maptools .sharewrap > .savebtn',b=>b.map(x=>{const r=x.getBoundingClientRect();return [Math.round(r.top),Math.round(r.right)];}));ok(bt.every(x=>x[1]<=390),'buttons fit '+JSON.stringify(bt));
+await p.click('#posterBtn');await p.waitForTimeout(500);
 ok(await p.isVisible('#poster .poster-card'),'dialog opens');
 ok(await p.evaluate(()=>$('shareMenu').hidden),'share menu closed');
 ok(await p.evaluate(()=>document.activeElement&&document.activeElement.dataset.pst!==undefined),'focus in dialog');

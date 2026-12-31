@@ -192,6 +192,13 @@ const bridge = `<script>
   var REWARD = ${JSON.stringify(REWARD)};
   var REWARD_ON = ${JSON.stringify(TESTING || !!REAL_REWARD)};
   if (AD) {
+    // dok je tastatura otvorena baner se sklanja (inače stoji iznad tastature i zauzima pola ekrana)
+    var adShown = false, adKb = false;
+    window.addEventListener("atlaskb", function (e) {
+      adKb = !!(e && e.detail); if (!adShown) return;
+      if (adKb) { if (AD.hideBanner) AD.hideBanner().catch(function () {}); }
+      else if (AD.resumeBanner) AD.resumeBanner().catch(function () {});
+    });
     AD.addListener("bannerAdSizeChanged", function (s) { setH(s && s.height); });
     AD.addListener("bannerAdFailedToLoad", function () { setH(0); });
     AD.initialize({ initializeForTesting: TESTING })
@@ -225,7 +232,8 @@ const bridge = `<script>
           });
         };
         if (REWARD_ON) window.dispatchEvent(new Event("adreward"));
-        return AD.showBanner({ adId: BANNER, adSize: "ADAPTIVE_BANNER", position: "BOTTOM_CENTER", margin: 0, isTesting: TESTING });
+        return AD.showBanner({ adId: BANNER, adSize: "ADAPTIVE_BANNER", position: "BOTTOM_CENTER", margin: 0, isTesting: TESTING })
+          .then(function () { adShown = true; if (adKb && AD.hideBanner) AD.hideBanner().catch(function () {}); });
       })
       .catch(function () { setH(0); });
   }
